@@ -1,0 +1,37 @@
+{
+  "sample_id": "S125",
+  "file": "invoices/kaveri-hardware-mart-pvt-ltd/S125.pdf",
+  "format": "pdf",
+  "layout": "boxed",
+  "client_gstin": "29DKQPK1681H1ZM",
+  "fields": {
+    "supplier_name": "Western Ghats Printing Press",
+    "supplier_gstin": "30RIRFW5040R1ZN",
+    "buyer_name": "Kaveri Hardware Mart Pvt Ltd",
+    "buyer_gstin": "29DKQPK1681H1ZM",
+    "invoice_number": "WGP/26-27/0220",
+    "invoice_date": "2026-09-25",
+    "place_of_supply": "29",
+    "reverse_charge": false,
+    "taxable_value": "304.25",
+    "cgst": "0.00",
+    "sgst": "0.00",
+    "igst": "54.77",
+    "cess": "0.00",
+    "round_off": "-0.02",
+    "total": "359.00",
+    "line_items": [
+      {
+        "description": "Caustic soda flakes (per kg)",
+        "hsn_sac": "2815",
+        "quantity": 5,
+        "unit_price": "60.85",
+        "taxable_value": "304.25",
+        "gst_rate": 18.0
+      }
+    ]
+  },
+  "planted_errors": [],
+  "planted_error_descriptions": [],
+  "duplicate_of": null
+}

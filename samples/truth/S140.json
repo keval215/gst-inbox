@@ -1,0 +1,45 @@
+{
+  "sample_id": "S140",
+  "file": "invoices/sabarmati-textiles-llp/S140.jpg",
+  "format": "image",
+  "layout": "classic",
+  "client_gstin": "24TTRFS9380R1ZD",
+  "fields": {
+    "supplier_name": "Indus Office Furniture",
+    "supplier_gstin": "07DUWFI7690W1ZH",
+    "buyer_name": "Sabarmati Textiles LLP",
+    "buyer_gstin": "24TTRFS9380R1ZD",
+    "invoice_number": "IOF/26-27/0093",
+    "invoice_date": "2026-07-25",
+    "place_of_supply": "24",
+    "reverse_charge": false,
+    "taxable_value": "4808.60",
+    "cgst": "0.00",
+    "sgst": "0.00",
+    "igst": "783.73",
+    "cess": "0.00",
+    "round_off": "-0.33",
+    "total": "5592.00",
+    "line_items": [
+      {
+        "description": "A4 copier paper 75 GSM (ream)",
+        "hsn_sac": "4802",
+        "quantity": 5,
+        "unit_price": "272.72",
+        "taxable_value": "1363.60",
+        "gst_rate": 12.0
+      },
+      {
+        "description": "PVC granules (per kg)",
+        "hsn_sac": "3904",
+        "quantity": 25,
+        "unit_price": "137.80",
+        "taxable_value": "3445.00",
+        "gst_rate": 18.0
+      }
+    ]
+  },
+  "planted_errors": [],
+  "planted_error_descriptions": [],
+  "duplicate_of": null
+}

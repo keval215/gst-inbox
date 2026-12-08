@@ -1,0 +1,53 @@
+{
+  "sample_id": "S041",
+  "file": "invoices/kaveri-hardware-mart-pvt-ltd/S041.pdf",
+  "format": "pdf",
+  "layout": "compact",
+  "client_gstin": "29DKQPK1681H1ZM",
+  "fields": {
+    "supplier_name": "Kaveri Logistics",
+    "supplier_gstin": "29TNPCK7898H1Z5",
+    "buyer_name": "Kaveri Hardware Mart Pvt Ltd",
+    "buyer_gstin": "29DKQPK1681H1ZM",
+    "invoice_number": "KL/26-27/0137",
+    "invoice_date": "2026-10-05",
+    "place_of_supply": "29",
+    "reverse_charge": false,
+    "taxable_value": "76222.89",
+    "cgst": "6860.06",
+    "sgst": "6860.06",
+    "igst": "0.00",
+    "cess": "0.00",
+    "round_off": "-0.01",
+    "total": "89943.00",
+    "line_items": [
+      {
+        "description": "Hex bolt M10 x 50 (box of 100)",
+        "hsn_sac": "7318",
+        "quantity": 3,
+        "unit_price": "861.19",
+        "taxable_value": "2583.57",
+        "gst_rate": 18.0
+      },
+      {
+        "description": "Caustic soda flakes (per kg)",
+        "hsn_sac": "2815",
+        "quantity": 20,
+        "unit_price": "51.93",
+        "taxable_value": "1038.60",
+        "gst_rate": 18.0
+      },
+      {
+        "description": "Cordless drill 18V",
+        "hsn_sac": "8467",
+        "quantity": 12,
+        "unit_price": "6050.06",
+        "taxable_value": "72600.72",
+        "gst_rate": 18.0
+      }
+    ]
+  },
+  "planted_errors": [],
+  "planted_error_descriptions": [],
+  "duplicate_of": null
+}

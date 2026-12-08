@@ -1,0 +1,41 @@
+{
+  "sample_id": "S087",
+  "file": "invoices/deccan-office-supplies/S087.jpg",
+  "format": "image",
+  "layout": "boxed",
+  "client_gstin": "27XYYFD9609O1ZB",
+  "fields": {
+    "supplier_name": "Sahyadri Steel Works",
+    "supplier_gstin": "27HATCS1814J1ZR",
+    "buyer_name": "Deccan Office Supplies",
+    "buyer_gstin": "27XYYFD9609O1ZB",
+    "invoice_number": "SSW/26-27/0059",
+    "invoice_date": "2026-11-05",
+    "place_of_supply": "27",
+    "reverse_charge": false,
+    "taxable_value": "639.10",
+    "cgst": "57.52",
+    "sgst": "62.52",
+    "igst": "0.00",
+    "cess": "0.00",
+    "round_off": "-0.14",
+    "total": "759.00",
+    "line_items": [
+      {
+        "description": "PVC granules (per kg)",
+        "hsn_sac": "3904",
+        "quantity": 5,
+        "unit_price": "127.82",
+        "taxable_value": "639.10",
+        "gst_rate": 18.0
+      }
+    ]
+  },
+  "planted_errors": [
+    "tax_split_mismatch"
+  ],
+  "planted_error_descriptions": [
+    "CGST and SGST are not equal on an intra-state invoice."
+  ],
+  "duplicate_of": null
+}

@@ -1,0 +1,37 @@
+{
+  "sample_id": "S108",
+  "file": "invoices/kaveri-hardware-mart-pvt-ltd/S108.pdf",
+  "format": "pdf",
+  "layout": "classic",
+  "client_gstin": "29DKQPK1681H1ZM",
+  "fields": {
+    "supplier_name": "Western Ghats Printing Press",
+    "supplier_gstin": "30RIRFW5040R1ZN",
+    "buyer_name": "Kaveri Hardware Mart Pvt Ltd",
+    "buyer_gstin": "29DKQPK1681H1ZM",
+    "invoice_number": "WGP/26-27/0216",
+    "invoice_date": "2026-05-16",
+    "place_of_supply": "29",
+    "reverse_charge": false,
+    "taxable_value": "721.08",
+    "cgst": "0.00",
+    "sgst": "0.00",
+    "igst": "36.05",
+    "cess": "0.00",
+    "round_off": "-0.13",
+    "total": "757.00",
+    "line_items": [
+      {
+        "description": "Jute sacking bag",
+        "hsn_sac": "6305",
+        "quantity": 12,
+        "unit_price": "60.09",
+        "taxable_value": "721.08",
+        "gst_rate": 5.0
+      }
+    ]
+  },
+  "planted_errors": [],
+  "planted_error_descriptions": [],
+  "duplicate_of": null
+}

@@ -1,0 +1,61 @@
+{
+  "sample_id": "S065",
+  "file": "invoices/deccan-office-supplies/S065.pdf",
+  "format": "pdf",
+  "layout": "boxed",
+  "client_gstin": "27XYYFD9609O1ZB",
+  "fields": {
+    "supplier_name": "Konkan Packaging Co.",
+    "supplier_gstin": "27DOAPK8032V1Z6",
+    "buyer_name": "Deccan Office Supplies",
+    "buyer_gstin": "27XYYFD9609O1ZB",
+    "invoice_number": "KPC/26-27/0198",
+    "invoice_date": "2026-10-11",
+    "place_of_supply": "27",
+    "reverse_charge": false,
+    "taxable_value": "31709.45",
+    "cgst": "2533.22",
+    "sgst": "2533.22",
+    "igst": "0.00",
+    "cess": "0.00",
+    "round_off": "0.11",
+    "total": "36776.00",
+    "line_items": [
+      {
+        "description": "Jute sacking bag",
+        "hsn_sac": "6305",
+        "quantity": 1,
+        "unit_price": "69.15",
+        "taxable_value": "69.15",
+        "gst_rate": 5.0
+      },
+      {
+        "description": "Assam CTC tea (per kg)",
+        "hsn_sac": "0902",
+        "quantity": 10,
+        "unit_price": "273.29",
+        "taxable_value": "2732.90",
+        "gst_rate": 5.0
+      },
+      {
+        "description": "Copper wire 2.5 sq mm (90 m coil)",
+        "hsn_sac": "8544",
+        "quantity": 10,
+        "unit_price": "2429.10",
+        "taxable_value": "24291.00",
+        "gst_rate": 18.0
+      },
+      {
+        "description": "A4 copier paper 75 GSM (ream)",
+        "hsn_sac": "4802",
+        "quantity": 20,
+        "unit_price": "230.82",
+        "taxable_value": "4616.40",
+        "gst_rate": 12.0
+      }
+    ]
+  },
+  "planted_errors": [],
+  "planted_error_descriptions": [],
+  "duplicate_of": null
+}

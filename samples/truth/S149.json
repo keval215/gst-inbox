@@ -1,0 +1,45 @@
+{
+  "sample_id": "S149",
+  "file": "invoices/deccan-office-supplies/S149.jpg",
+  "format": "image",
+  "layout": "boxed",
+  "client_gstin": "27XYYFD9609O1ZB",
+  "fields": {
+    "supplier_name": "Yamuna Paper Mills",
+    "supplier_gstin": "09OEUPY9460J1ZU",
+    "buyer_name": "Deccan Office Supplies",
+    "buyer_gstin": "27XYYFD9609O1ZB",
+    "invoice_number": "YPM/26-27/0309",
+    "invoice_date": "2026-08-11",
+    "place_of_supply": "27",
+    "reverse_charge": false,
+    "taxable_value": "14793.71",
+    "cgst": "0.00",
+    "sgst": "0.00",
+    "igst": "1755.42",
+    "cess": "0.00",
+    "round_off": "-0.13",
+    "total": "16549.00",
+    "line_items": [
+      {
+        "description": "A4 copier paper 75 GSM (ream)",
+        "hsn_sac": "4802",
+        "quantity": 50,
+        "unit_price": "290.21",
+        "taxable_value": "14510.50",
+        "gst_rate": 12.0
+      },
+      {
+        "description": "Assam CTC tea (per kg)",
+        "hsn_sac": "0902",
+        "quantity": 1,
+        "unit_price": "283.21",
+        "taxable_value": "283.21",
+        "gst_rate": 5.0
+      }
+    ]
+  },
+  "planted_errors": [],
+  "planted_error_descriptions": [],
+  "duplicate_of": null
+}

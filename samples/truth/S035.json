@@ -1,0 +1,61 @@
+{
+  "sample_id": "S035",
+  "file": "invoices/kaveri-hardware-mart-pvt-ltd/S035.pdf",
+  "format": "pdf",
+  "layout": "boxed",
+  "client_gstin": "29DKQPK1681H1ZM",
+  "fields": {
+    "supplier_name": "Aravalli Cement Traders",
+    "supplier_gstin": "08NQZPA8045M1ZQ",
+    "buyer_name": "Kaveri Hardware Mart Pvt Ltd",
+    "buyer_gstin": "29DKQPK1681H1ZM",
+    "invoice_number": "ACT/26-27/0161",
+    "invoice_date": "2026-07-18",
+    "place_of_supply": "29",
+    "reverse_charge": false,
+    "taxable_value": "1500051.83",
+    "cgst": "0.00",
+    "sgst": "0.00",
+    "igst": "180687.06",
+    "cess": "0.00",
+    "round_off": "0.11",
+    "total": "1680739.00",
+    "line_items": [
+      {
+        "description": "Copper wire 2.5 sq mm (90 m coil)",
+        "hsn_sac": "8544",
+        "quantity": 3,
+        "unit_price": "2394.45",
+        "taxable_value": "7183.35",
+        "gst_rate": 18.0
+      },
+      {
+        "description": "Goods transport service",
+        "hsn_sac": "996511",
+        "quantity": 100,
+        "unit_price": "14871.62",
+        "taxable_value": "1487162.00",
+        "gst_rate": 12.0
+      },
+      {
+        "description": "Printing of brochures (per 100)",
+        "hsn_sac": "998912",
+        "quantity": 3,
+        "unit_price": "1388.04",
+        "taxable_value": "4164.12",
+        "gst_rate": 18.0
+      },
+      {
+        "description": "LED panel light 18W",
+        "hsn_sac": "9405",
+        "quantity": 2,
+        "unit_price": "771.18",
+        "taxable_value": "1542.36",
+        "gst_rate": 12.0
+      }
+    ]
+  },
+  "planted_errors": [],
+  "planted_error_descriptions": [],
+  "duplicate_of": null
+}

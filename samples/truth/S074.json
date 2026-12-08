@@ -1,0 +1,53 @@
+{
+  "sample_id": "S074",
+  "file": "invoices/deccan-office-supplies/S074.pdf",
+  "format": "pdf",
+  "layout": "boxed",
+  "client_gstin": "27XYYFD9609O1ZB",
+  "fields": {
+    "supplier_name": "Konkan Packaging Co.",
+    "supplier_gstin": "27DOAPK8032V1Z6",
+    "buyer_name": "Deccan Office Supplies",
+    "buyer_gstin": "27XYYFD9609O1ZB",
+    "invoice_number": "KPC/26-27/0203",
+    "invoice_date": "2026-05-02",
+    "place_of_supply": "27",
+    "reverse_charge": false,
+    "taxable_value": "109821.20",
+    "cgst": "6743.96",
+    "sgst": "6743.96",
+    "igst": "0.00",
+    "cess": "0.00",
+    "round_off": "-0.12",
+    "total": "123309.00",
+    "line_items": [
+      {
+        "description": "Goods transport service",
+        "hsn_sac": "996511",
+        "quantity": 10,
+        "unit_price": "10454.82",
+        "taxable_value": "104548.20",
+        "gst_rate": 12.0
+      },
+      {
+        "description": "Corrugated carton 5-ply",
+        "hsn_sac": "4819",
+        "quantity": 5,
+        "unit_price": "23.36",
+        "taxable_value": "116.80",
+        "gst_rate": 12.0
+      },
+      {
+        "description": "Cordless drill 18V",
+        "hsn_sac": "8467",
+        "quantity": 1,
+        "unit_price": "5156.20",
+        "taxable_value": "5156.20",
+        "gst_rate": 18.0
+      }
+    ]
+  },
+  "planted_errors": [],
+  "planted_error_descriptions": [],
+  "duplicate_of": null
+}

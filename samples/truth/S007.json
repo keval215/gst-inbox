@@ -1,0 +1,45 @@
+{
+  "sample_id": "S007",
+  "file": "invoices/deccan-office-supplies/S007.jpg",
+  "format": "image",
+  "layout": "compact",
+  "client_gstin": "27XYYFD9609O1ZB",
+  "fields": {
+    "supplier_name": "Malabar Electricals",
+    "supplier_gstin": "32KGMFM5696L1Z0",
+    "buyer_name": "Deccan Office Supplies",
+    "buyer_gstin": "27XYYFD9609O1ZB",
+    "invoice_number": "ME/26-27/0291",
+    "invoice_date": "2026-11-03",
+    "place_of_supply": "27",
+    "reverse_charge": false,
+    "taxable_value": "453940.85",
+    "cgst": "0.00",
+    "sgst": "0.00",
+    "igst": "81750.44",
+    "cess": "0.00",
+    "round_off": "-0.29",
+    "total": "535691.00",
+    "line_items": [
+      {
+        "description": "Office chair, mesh back",
+        "hsn_sac": "9401",
+        "quantity": 100,
+        "unit_price": "4535.30",
+        "taxable_value": "453530.00",
+        "gst_rate": 18.0
+      },
+      {
+        "description": "Portland cement 53 grade (bag)",
+        "hsn_sac": "2523",
+        "quantity": 1,
+        "unit_price": "410.85",
+        "taxable_value": "410.85",
+        "gst_rate": 28.0
+      }
+    ]
+  },
+  "planted_errors": [],
+  "planted_error_descriptions": [],
+  "duplicate_of": null
+}

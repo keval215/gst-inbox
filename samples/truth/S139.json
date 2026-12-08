@@ -1,0 +1,73 @@
+{
+  "sample_id": "S139",
+  "file": "invoices/deccan-office-supplies/S139.jpg",
+  "format": "image",
+  "layout": "boxed",
+  "client_gstin": "27XYYFD9609O1ZB",
+  "fields": {
+    "supplier_name": "Yamuna Paper Mills",
+    "supplier_gstin": "09OEUPY9460J1ZU",
+    "buyer_name": "Deccan Office Supplies",
+    "buyer_gstin": "27XYYFD9609O1ZB",
+    "invoice_number": "YPM/26-27/0301",
+    "invoice_date": "2026-07-01",
+    "place_of_supply": "27",
+    "reverse_charge": false,
+    "taxable_value": "1321178.16",
+    "cgst": "0.00",
+    "sgst": "0.00",
+    "igst": "237717.31",
+    "cess": "0.00",
+    "round_off": "-0.47",
+    "total": "1559895.00",
+    "line_items": [
+      {
+        "description": "Corrugated carton 5-ply",
+        "hsn_sac": "4819",
+        "quantity": 1,
+        "unit_price": "32.78",
+        "taxable_value": "32.78",
+        "gst_rate": 12.0
+      },
+      {
+        "description": "LED panel light 18W",
+        "hsn_sac": "9405",
+        "quantity": 2,
+        "unit_price": "773.31",
+        "taxable_value": "1546.62",
+        "gst_rate": 12.0
+      },
+      {
+        "description": "Cordless drill 18V",
+        "hsn_sac": "8467",
+        "quantity": 12,
+        "unit_price": "6655.68",
+        "taxable_value": "79868.16",
+        "gst_rate": 18.0
+      },
+      {
+        "description": "Software support, monthly",
+        "hsn_sac": "998314",
+        "quantity": 50,
+        "unit_price": "24784.34",
+        "taxable_value": "1239217.00",
+        "gst_rate": 18.0
+      },
+      {
+        "description": "Caustic soda flakes (per kg)",
+        "hsn_sac": "2815",
+        "quantity": 12,
+        "unit_price": "42.80",
+        "taxable_value": "513.60",
+        "gst_rate": 18.0
+      }
+    ]
+  },
+  "planted_errors": [
+    "wrong_grand_total"
+  ],
+  "planted_error_descriptions": [
+    "Grand total is not taxable value plus taxes plus round-off."
+  ],
+  "duplicate_of": null
+}

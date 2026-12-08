@@ -1,0 +1,61 @@
+{
+  "sample_id": "S056",
+  "file": "invoices/kaveri-hardware-mart-pvt-ltd/S056.pdf",
+  "format": "pdf",
+  "layout": "boxed",
+  "client_gstin": "29DKQPK1681H1ZM",
+  "fields": {
+    "supplier_name": "Sahyadri Steel Works",
+    "supplier_gstin": "27HATCS1814J1ZR",
+    "buyer_name": "Kaveri Hardware Mart Pvt Ltd",
+    "buyer_gstin": "29DKQPK1681H1ZM",
+    "invoice_number": "SSW/26-27/0039",
+    "invoice_date": "2026-07-19",
+    "place_of_supply": "29",
+    "reverse_charge": false,
+    "taxable_value": "207875.75",
+    "cgst": "0.00",
+    "sgst": "0.00",
+    "igst": "34351.01",
+    "cess": "0.00",
+    "round_off": "0.24",
+    "total": "242227.00",
+    "line_items": [
+      {
+        "description": "Office chair, mesh back",
+        "hsn_sac": "9401",
+        "quantity": 25,
+        "unit_price": "5381.34",
+        "taxable_value": "134533.50",
+        "gst_rate": 18.0
+      },
+      {
+        "description": "Goods transport service",
+        "hsn_sac": "996511",
+        "quantity": 10,
+        "unit_price": "5111.05",
+        "taxable_value": "51110.50",
+        "gst_rate": 12.0
+      },
+      {
+        "description": "Software support, monthly",
+        "hsn_sac": "998314",
+        "quantity": 1,
+        "unit_price": "21903.79",
+        "taxable_value": "21903.79",
+        "gst_rate": 18.0
+      },
+      {
+        "description": "PVC granules (per kg)",
+        "hsn_sac": "3904",
+        "quantity": 3,
+        "unit_price": "109.32",
+        "taxable_value": "327.96",
+        "gst_rate": 18.0
+      }
+    ]
+  },
+  "planted_errors": [],
+  "planted_error_descriptions": [],
+  "duplicate_of": null
+}

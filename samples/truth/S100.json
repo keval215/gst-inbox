@@ -1,0 +1,65 @@
+{
+  "sample_id": "S100",
+  "file": "invoices/sabarmati-textiles-llp/S100.pdf",
+  "format": "pdf",
+  "layout": "classic",
+  "client_gstin": "24TTRFS9380R1ZD",
+  "fields": {
+    "supplier_name": "Narmada Polymers Pvt Ltd",
+    "supplier_gstin": "24ZMXPN1250X1ZA",
+    "buyer_name": "Sabarmati Textiles LLP",
+    "buyer_gstin": "24TTRFS9380R1ZD",
+    "invoice_number": "NPP/26-27/0047",
+    "invoice_date": "2026-04-19",
+    "place_of_supply": "24",
+    "reverse_charge": false,
+    "taxable_value": "54601.89",
+    "cgst": "6506.62",
+    "sgst": "6506.62",
+    "igst": "0.00",
+    "cess": "0.00",
+    "round_off": "-0.13",
+    "total": "67615.00",
+    "line_items": [
+      {
+        "description": "Jute sacking bag",
+        "hsn_sac": "6305",
+        "quantity": 50,
+        "unit_price": "60.78",
+        "taxable_value": "3039.00",
+        "gst_rate": 5.0
+      },
+      {
+        "description": "Portland cement 53 grade (bag)",
+        "hsn_sac": "2523",
+        "quantity": 100,
+        "unit_price": "393.29",
+        "taxable_value": "39329.00",
+        "gst_rate": 28.0
+      },
+      {
+        "description": "A4 copier paper 75 GSM (ream)",
+        "hsn_sac": "4802",
+        "quantity": 25,
+        "unit_price": "231.30",
+        "taxable_value": "5882.50",
+        "gst_rate": 12.0
+      },
+      {
+        "description": "MS steel rod 12 mm",
+        "hsn_sac": "7214",
+        "quantity": 1,
+        "unit_price": "6351.39",
+        "taxable_value": "6351.39",
+        "gst_rate": 18.0
+      }
+    ]
+  },
+  "planted_errors": [
+    "line_total_mismatch"
+  ],
+  "planted_error_descriptions": [
+    "A line amount is not quantity times unit price."
+  ],
+  "duplicate_of": null
+}

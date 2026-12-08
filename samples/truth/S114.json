@@ -1,0 +1,61 @@
+{
+  "sample_id": "S114",
+  "file": "invoices/kaveri-hardware-mart-pvt-ltd/S114.jpg",
+  "format": "image",
+  "layout": "classic",
+  "client_gstin": "29DKQPK1681H1ZM",
+  "fields": {
+    "supplier_name": "Malabar Electricals",
+    "supplier_gstin": "32KGMFM5696L1Z0",
+    "buyer_name": "Kaveri Hardware Mart Pvt Ltd",
+    "buyer_gstin": "29DKQPK1681H1ZM",
+    "invoice_number": "ME/26-27/0301",
+    "invoice_date": "2026-10-08",
+    "place_of_supply": "29",
+    "reverse_charge": false,
+    "taxable_value": "96356.10",
+    "cgst": "0.00",
+    "sgst": "0.00",
+    "igst": "12229.87",
+    "cess": "0.00",
+    "round_off": "0.03",
+    "total": "108586.00",
+    "line_items": [
+      {
+        "description": "LED panel light 18W",
+        "hsn_sac": "9405",
+        "quantity": 100,
+        "unit_price": "503.25",
+        "taxable_value": "50325.00",
+        "gst_rate": 12.0
+      },
+      {
+        "description": "A4 copier paper 75 GSM (ream)",
+        "hsn_sac": "4802",
+        "quantity": 100,
+        "unit_price": "291.37",
+        "taxable_value": "29137.00",
+        "gst_rate": 12.0
+      },
+      {
+        "description": "Jute sacking bag",
+        "hsn_sac": "6305",
+        "quantity": 50,
+        "unit_price": "53.31",
+        "taxable_value": "2665.50",
+        "gst_rate": 5.0
+      },
+      {
+        "description": "MS steel rod 12 mm",
+        "hsn_sac": "7214",
+        "quantity": 2,
+        "unit_price": "7114.30",
+        "taxable_value": "14228.60",
+        "gst_rate": 18.0
+      }
+    ]
+  },
+  "planted_errors": [],
+  "planted_error_descriptions": [],
+  "duplicate_of": null
+}

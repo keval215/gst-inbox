@@ -1,0 +1,73 @@
+{
+  "sample_id": "S111",
+  "file": "invoices/sabarmati-textiles-llp/S111.pdf",
+  "format": "pdf",
+  "layout": "boxed",
+  "client_gstin": "24TTRFS9380R1ZD",
+  "fields": {
+    "supplier_name": "Saurashtra Chemicals",
+    "supplier_gstin": "24EBWPS1680W1Z6",
+    "buyer_name": "Sabarmati Textiles LLP",
+    "buyer_gstin": "24TTRFS9380R1ZD",
+    "invoice_number": "SC/26-27/0137",
+    "invoice_date": "2026-05-16",
+    "place_of_supply": "24",
+    "reverse_charge": false,
+    "taxable_value": "822854.97",
+    "cgst": "60658.29",
+    "sgst": "60663.29",
+    "igst": "0.00",
+    "cess": "0.00",
+    "round_off": "0.45",
+    "total": "944177.00",
+    "line_items": [
+      {
+        "description": "Hex bolt M10 x 50 (box of 100)",
+        "hsn_sac": "7318",
+        "quantity": 1,
+        "unit_price": "707.32",
+        "taxable_value": "707.32",
+        "gst_rate": 18.0
+      },
+      {
+        "description": "LED panel light 18W",
+        "hsn_sac": "9405",
+        "quantity": 100,
+        "unit_price": "698.09",
+        "taxable_value": "69809.00",
+        "gst_rate": 12.0
+      },
+      {
+        "description": "Goods transport service",
+        "hsn_sac": "996511",
+        "quantity": 50,
+        "unit_price": "7536.26",
+        "taxable_value": "376813.00",
+        "gst_rate": 12.0
+      },
+      {
+        "description": "MS steel rod 12 mm",
+        "hsn_sac": "7214",
+        "quantity": 50,
+        "unit_price": "6866.68",
+        "taxable_value": "343334.00",
+        "gst_rate": 18.0
+      },
+      {
+        "description": "Cordless drill 18V",
+        "hsn_sac": "8467",
+        "quantity": 5,
+        "unit_price": "6438.33",
+        "taxable_value": "32191.65",
+        "gst_rate": 18.0
+      }
+    ]
+  },
+  "planted_errors": [
+    "tax_split_mismatch"
+  ],
+  "planted_error_descriptions": [
+    "CGST and SGST are not equal on an intra-state invoice."
+  ],
+  "duplicate_of": null
+}

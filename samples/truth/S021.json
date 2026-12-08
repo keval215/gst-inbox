@@ -1,0 +1,57 @@
+{
+  "sample_id": "S021",
+  "file": "invoices/deccan-office-supplies/S021.pdf",
+  "format": "pdf",
+  "layout": "compact",
+  "client_gstin": "27XYYFD9609O1ZB",
+  "fields": {
+    "supplier_name": "Sahyadri Steel Works",
+    "supplier_gstin": "27HATCS1814J1ZR",
+    "buyer_name": "Deccan Office Supplies",
+    "buyer_gstin": "27XYYFD9609O1ZB",
+    "invoice_number": "SSW/26-27/0030",
+    "invoice_date": "2026-09-05",
+    "place_of_supply": "27",
+    "reverse_charge": false,
+    "taxable_value": "28952.25",
+    "cgst": "2401.33",
+    "sgst": "2451.33",
+    "igst": "0.00",
+    "cess": "0.00",
+    "round_off": "0.09",
+    "total": "33805.00",
+    "line_items": [
+      {
+        "description": "PVC granules (per kg)",
+        "hsn_sac": "3904",
+        "quantity": 20,
+        "unit_price": "104.90",
+        "taxable_value": "2098.00",
+        "gst_rate": 18.0
+      },
+      {
+        "description": "A4 copier paper 75 GSM (ream)",
+        "hsn_sac": "4802",
+        "quantity": 25,
+        "unit_price": "272.51",
+        "taxable_value": "6812.75",
+        "gst_rate": 12.0
+      },
+      {
+        "description": "Cordless drill 18V",
+        "hsn_sac": "8467",
+        "quantity": 3,
+        "unit_price": "6680.50",
+        "taxable_value": "20041.50",
+        "gst_rate": 18.0
+      }
+    ]
+  },
+  "planted_errors": [
+    "tax_split_mismatch"
+  ],
+  "planted_error_descriptions": [
+    "CGST and SGST are not equal on an intra-state invoice."
+  ],
+  "duplicate_of": null
+}

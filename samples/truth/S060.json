@@ -1,0 +1,65 @@
+{
+  "sample_id": "S060",
+  "file": "invoices/kaveri-hardware-mart-pvt-ltd/S060.pdf",
+  "format": "pdf",
+  "layout": "boxed",
+  "client_gstin": "29DKQPK1681H1ZM",
+  "fields": {
+    "supplier_name": "Konkan Packaging Co.",
+    "supplier_gstin": "27DOAPK8032V1Z6",
+    "buyer_name": "Kaveri Hardware Mart Pvt Ltd",
+    "buyer_gstin": "29DKQPK1681H1ZM",
+    "invoice_number": "KPC/26-27/0191",
+    "invoice_date": "2026-05-09",
+    "place_of_supply": "29",
+    "reverse_charge": false,
+    "taxable_value": "26671.77",
+    "cgst": "0.00",
+    "sgst": "0.00",
+    "igst": "4801.21",
+    "cess": "0.00",
+    "round_off": "0.02",
+    "total": "31573.00",
+    "line_items": [
+      {
+        "description": "Printing of brochures (per 100)",
+        "hsn_sac": "998912",
+        "quantity": 12,
+        "unit_price": "1071.62",
+        "taxable_value": "12859.44",
+        "gst_rate": 18.0
+      },
+      {
+        "description": "Goods transport service",
+        "hsn_sac": "996511",
+        "quantity": 1,
+        "unit_price": "4931.85",
+        "taxable_value": "4931.85",
+        "gst_rate": 12.0
+      },
+      {
+        "description": "Corrugated carton 5-ply",
+        "hsn_sac": "4819",
+        "quantity": 100,
+        "unit_price": "36.99",
+        "taxable_value": "3699.00",
+        "gst_rate": 12.0
+      },
+      {
+        "description": "Portland cement 53 grade (bag)",
+        "hsn_sac": "2523",
+        "quantity": 12,
+        "unit_price": "431.79",
+        "taxable_value": "5181.48",
+        "gst_rate": 28.0
+      }
+    ]
+  },
+  "planted_errors": [
+    "wrong_grand_total"
+  ],
+  "planted_error_descriptions": [
+    "Grand total is not taxable value plus taxes plus round-off."
+  ],
+  "duplicate_of": null
+}

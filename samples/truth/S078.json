@@ -1,0 +1,37 @@
+{
+  "sample_id": "S078",
+  "file": "invoices/deccan-office-supplies/S078.jpg",
+  "format": "image",
+  "layout": "compact",
+  "client_gstin": "27XYYFD9609O1ZB",
+  "fields": {
+    "supplier_name": "Yamuna Paper Mills",
+    "supplier_gstin": "09OEUPY9460J1ZU",
+    "buyer_name": "Deccan Office Supplies",
+    "buyer_gstin": "27XYYFD9609O1ZB",
+    "invoice_number": "YPM/26-27/0282",
+    "invoice_date": "2026-11-07",
+    "place_of_supply": "27",
+    "reverse_charge": false,
+    "taxable_value": "80650.20",
+    "cgst": "0.00",
+    "sgst": "0.00",
+    "igst": "14517.04",
+    "cess": "0.00",
+    "round_off": "-0.24",
+    "total": "95167.00",
+    "line_items": [
+      {
+        "description": "MS steel rod 12 mm",
+        "hsn_sac": "7214",
+        "quantity": 12,
+        "unit_price": "6720.85",
+        "taxable_value": "80650.20",
+        "gst_rate": 18.0
+      }
+    ]
+  },
+  "planted_errors": [],
+  "planted_error_descriptions": [],
+  "duplicate_of": null
+}

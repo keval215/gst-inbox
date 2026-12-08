@@ -1,0 +1,61 @@
+{
+  "sample_id": "S095",
+  "file": "invoices/sabarmati-textiles-llp/S095.pdf",
+  "format": "pdf",
+  "layout": "compact",
+  "client_gstin": "24TTRFS9380R1ZD",
+  "fields": {
+    "supplier_name": "Malabar Electricals",
+    "supplier_gstin": "32KGMFM5696L1Z0",
+    "buyer_name": "Sabarmati Textiles LLP",
+    "buyer_gstin": "24TTRFS9380R1ZD",
+    "invoice_number": "ME/26-27/0296",
+    "invoice_date": "2026-11-28",
+    "place_of_supply": "24",
+    "reverse_charge": false,
+    "taxable_value": "602816.62",
+    "cgst": "0.00",
+    "sgst": "0.00",
+    "igst": "108443.88",
+    "cess": "0.00",
+    "round_off": "0.50",
+    "total": "711261.00",
+    "line_items": [
+      {
+        "description": "MS steel rod 12 mm",
+        "hsn_sac": "7214",
+        "quantity": 50,
+        "unit_price": "7161.25",
+        "taxable_value": "358062.50",
+        "gst_rate": 18.0
+      },
+      {
+        "description": "Software support, monthly",
+        "hsn_sac": "998314",
+        "quantity": 10,
+        "unit_price": "13852.96",
+        "taxable_value": "138529.60",
+        "gst_rate": 18.0
+      },
+      {
+        "description": "Jute sacking bag",
+        "hsn_sac": "6305",
+        "quantity": 12,
+        "unit_price": "40.46",
+        "taxable_value": "485.52",
+        "gst_rate": 5.0
+      },
+      {
+        "description": "Printing of brochures (per 100)",
+        "hsn_sac": "998912",
+        "quantity": 100,
+        "unit_price": "1057.39",
+        "taxable_value": "105739.00",
+        "gst_rate": 18.0
+      }
+    ]
+  },
+  "planted_errors": [],
+  "planted_error_descriptions": [],
+  "duplicate_of": null
+}

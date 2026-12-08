@@ -1,0 +1,61 @@
+{
+  "sample_id": "S009",
+  "file": "invoices/kaveri-hardware-mart-pvt-ltd/S009.pdf",
+  "format": "pdf",
+  "layout": "compact",
+  "client_gstin": "29DKQPK1681H1ZM",
+  "fields": {
+    "supplier_name": "Tungabhadra Tools",
+    "supplier_gstin": "29KCRPT4786J1Z5",
+    "buyer_name": "Kaveri Hardware Mart Pvt Ltd",
+    "buyer_gstin": "29DKQPK1681H1ZM",
+    "invoice_number": "TT/26-27/0254",
+    "invoice_date": "2026-04-04",
+    "place_of_supply": "29",
+    "reverse_charge": false,
+    "taxable_value": "1635507.54",
+    "cgst": "98408.37",
+    "sgst": "98408.37",
+    "igst": "0.00",
+    "cess": "0.00",
+    "round_off": "-0.28",
+    "total": "1832324.00",
+    "line_items": [
+      {
+        "description": "Portland cement 53 grade (bag)",
+        "hsn_sac": "2523",
+        "quantity": 1,
+        "unit_price": "379.26",
+        "taxable_value": "379.26",
+        "gst_rate": 28.0
+      },
+      {
+        "description": "Copper wire 2.5 sq mm (90 m coil)",
+        "hsn_sac": "8544",
+        "quantity": 1,
+        "unit_price": "2506.21",
+        "taxable_value": "2506.21",
+        "gst_rate": 18.0
+      },
+      {
+        "description": "MS steel rod 12 mm",
+        "hsn_sac": "7214",
+        "quantity": 1,
+        "unit_price": "5746.07",
+        "taxable_value": "5746.07",
+        "gst_rate": 18.0
+      },
+      {
+        "description": "Goods transport service",
+        "hsn_sac": "996511",
+        "quantity": 100,
+        "unit_price": "16268.76",
+        "taxable_value": "1626876.00",
+        "gst_rate": 12.0
+      }
+    ]
+  },
+  "planted_errors": [],
+  "planted_error_descriptions": [],
+  "duplicate_of": null
+}

@@ -1,0 +1,69 @@
+{
+  "sample_id": "S143",
+  "file": "invoices/deccan-office-supplies/S143.jpg",
+  "format": "image",
+  "layout": "classic",
+  "client_gstin": "27XYYFD9609O1ZB",
+  "fields": {
+    "supplier_name": "Yamuna Paper Mills",
+    "supplier_gstin": "09OEUPY9460J1ZU",
+    "buyer_name": "Deccan Office Supplies",
+    "buyer_gstin": "27XYYFD9609O1ZB",
+    "invoice_number": "YPM/26-27/0305",
+    "invoice_date": "2026-10-06",
+    "place_of_supply": "27",
+    "reverse_charge": false,
+    "taxable_value": "186349.07",
+    "cgst": "0.00",
+    "sgst": "0.00",
+    "igst": "33684.13",
+    "cess": "0.00",
+    "round_off": "-0.20",
+    "total": "220033.00",
+    "line_items": [
+      {
+        "description": "A4 copier paper 75 GSM (ream)",
+        "hsn_sac": "4802",
+        "quantity": 1,
+        "unit_price": "292.12",
+        "taxable_value": "292.12",
+        "gst_rate": 12.0
+      },
+      {
+        "description": "Assam CTC tea (per kg)",
+        "hsn_sac": "0902",
+        "quantity": 3,
+        "unit_price": "326.52",
+        "taxable_value": "979.56",
+        "gst_rate": 5.0
+      },
+      {
+        "description": "Portland cement 53 grade (bag)",
+        "hsn_sac": "2523",
+        "quantity": 12,
+        "unit_price": "367.47",
+        "taxable_value": "4409.64",
+        "gst_rate": 28.0
+      },
+      {
+        "description": "Corrugated carton 5-ply",
+        "hsn_sac": "4819",
+        "quantity": 100,
+        "unit_price": "25.80",
+        "taxable_value": "2580.00",
+        "gst_rate": 12.0
+      },
+      {
+        "description": "Cordless drill 18V",
+        "hsn_sac": "8467",
+        "quantity": 25,
+        "unit_price": "7123.51",
+        "taxable_value": "178087.75",
+        "gst_rate": 18.0
+      }
+    ]
+  },
+  "planted_errors": [],
+  "planted_error_descriptions": [],
+  "duplicate_of": null
+}

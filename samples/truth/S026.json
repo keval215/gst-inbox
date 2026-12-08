@@ -1,0 +1,57 @@
+{
+  "sample_id": "S026",
+  "file": "invoices/kaveri-hardware-mart-pvt-ltd/S026.pdf",
+  "format": "pdf",
+  "layout": "compact",
+  "client_gstin": "29DKQPK1681H1ZM",
+  "fields": {
+    "supplier_name": "Kaveri Logistics",
+    "supplier_gstin": "29TNPCK7898H1Z5",
+    "buyer_name": "Kaveri Hardware Mart Pvt Ltd",
+    "buyer_gstin": "29DKQPK1681H1ZM",
+    "invoice_number": "KL/26-27/0129",
+    "invoice_date": "2026-09-17",
+    "place_of_supply": "29",
+    "reverse_charge": false,
+    "taxable_value": "327824.74",
+    "cgst": "19659.99",
+    "sgst": "19659.99",
+    "igst": "0.00",
+    "cess": "0.00",
+    "round_off": "0.28",
+    "total": "367145.00",
+    "line_items": [
+      {
+        "description": "Jute sacking bag",
+        "hsn_sac": "6305",
+        "quantity": 3,
+        "unit_price": "70.38",
+        "taxable_value": "211.14",
+        "gst_rate": 5.0
+      },
+      {
+        "description": "MS steel rod 12 mm",
+        "hsn_sac": "7214",
+        "quantity": 20,
+        "unit_price": "6849.88",
+        "taxable_value": "136997.60",
+        "gst_rate": 18.0
+      },
+      {
+        "description": "Software support, monthly",
+        "hsn_sac": "998314",
+        "quantity": 5,
+        "unit_price": "38123.20",
+        "taxable_value": "190616.00",
+        "gst_rate": 18.0
+      }
+    ]
+  },
+  "planted_errors": [
+    "tax_amount_mismatch"
+  ],
+  "planted_error_descriptions": [
+    "Tax amount does not match taxable value times the printed GST rate."
+  ],
+  "duplicate_of": null
+}

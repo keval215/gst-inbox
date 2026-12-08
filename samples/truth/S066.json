@@ -1,0 +1,69 @@
+{
+  "sample_id": "S066",
+  "file": "invoices/kaveri-hardware-mart-pvt-ltd/S066.jpg",
+  "format": "image",
+  "layout": "classic",
+  "client_gstin": "29DKQPK1681H1ZM",
+  "fields": {
+    "supplier_name": "Brahmaputra Tea Exports",
+    "supplier_gstin": "18QINPB7851Q1Z1",
+    "buyer_name": "Kaveri Hardware Mart Pvt Ltd",
+    "buyer_gstin": "29DKQPK1681H1ZM",
+    "invoice_number": "BTE/26-27/0306",
+    "invoice_date": "2026-08-17",
+    "place_of_supply": "29",
+    "reverse_charge": false,
+    "taxable_value": "24185.77",
+    "cgst": "0.00",
+    "sgst": "0.00",
+    "igst": "4301.07",
+    "cess": "0.00",
+    "round_off": "0.16",
+    "total": "28487.00",
+    "line_items": [
+      {
+        "description": "Corrugated carton 5-ply",
+        "hsn_sac": "4819",
+        "quantity": 5,
+        "unit_price": "33.72",
+        "taxable_value": "168.60",
+        "gst_rate": 12.0
+      },
+      {
+        "description": "Caustic soda flakes (per kg)",
+        "hsn_sac": "2815",
+        "quantity": 5,
+        "unit_price": "52.54",
+        "taxable_value": "262.70",
+        "gst_rate": 18.0
+      },
+      {
+        "description": "Software support, monthly",
+        "hsn_sac": "998314",
+        "quantity": 1,
+        "unit_price": "20650.32",
+        "taxable_value": "20650.32",
+        "gst_rate": 18.0
+      },
+      {
+        "description": "A4 copier paper 75 GSM (ream)",
+        "hsn_sac": "4802",
+        "quantity": 3,
+        "unit_price": "234.72",
+        "taxable_value": "704.16",
+        "gst_rate": 12.0
+      },
+      {
+        "description": "Copper wire 2.5 sq mm (90 m coil)",
+        "hsn_sac": "8544",
+        "quantity": 1,
+        "unit_price": "2399.99",
+        "taxable_value": "2399.99",
+        "gst_rate": 18.0
+      }
+    ]
+  },
+  "planted_errors": [],
+  "planted_error_descriptions": [],
+  "duplicate_of": null
+}

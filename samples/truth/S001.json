@@ -1,0 +1,69 @@
+{
+  "sample_id": "S001",
+  "file": "invoices/deccan-office-supplies/S001.pdf",
+  "format": "pdf",
+  "layout": "classic",
+  "client_gstin": "27XYYFD9609O1ZB",
+  "fields": {
+    "supplier_name": "Kaveri Logistics",
+    "supplier_gstin": "29TNPCK7898H1Z5",
+    "buyer_name": "Deccan Office Supplies",
+    "buyer_gstin": "27XYYFD9609O1ZB",
+    "invoice_number": "KL/26-27/0115",
+    "invoice_date": "2026-05-01",
+    "place_of_supply": "27",
+    "reverse_charge": false,
+    "taxable_value": "80579.52",
+    "cgst": "0.00",
+    "sgst": "0.00",
+    "igst": "14707.29",
+    "cess": "0.00",
+    "round_off": "0.19",
+    "total": "95287.00",
+    "line_items": [
+      {
+        "description": "Corrugated carton 5-ply",
+        "hsn_sac": "4819",
+        "quantity": 100,
+        "unit_price": "32.63",
+        "taxable_value": "3263.00",
+        "gst_rate": 12.0
+      },
+      {
+        "description": "Software support, monthly",
+        "hsn_sac": "998314",
+        "quantity": 2,
+        "unit_price": "12215.21",
+        "taxable_value": "24430.42",
+        "gst_rate": 18.0
+      },
+      {
+        "description": "Portland cement 53 grade (bag)",
+        "hsn_sac": "2523",
+        "quantity": 10,
+        "unit_price": "414.44",
+        "taxable_value": "4144.40",
+        "gst_rate": 28.0
+      },
+      {
+        "description": "Hex bolt M10 x 50 (box of 100)",
+        "hsn_sac": "7318",
+        "quantity": 50,
+        "unit_price": "972.42",
+        "taxable_value": "48621.00",
+        "gst_rate": 18.0
+      },
+      {
+        "description": "Jute sacking bag",
+        "hsn_sac": "6305",
+        "quantity": 2,
+        "unit_price": "60.35",
+        "taxable_value": "120.70",
+        "gst_rate": 5.0
+      }
+    ]
+  },
+  "planted_errors": [],
+  "planted_error_descriptions": [],
+  "duplicate_of": null
+}

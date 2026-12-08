@@ -1,0 +1,69 @@
+{
+  "sample_id": "S042",
+  "file": "invoices/sabarmati-textiles-llp/S042.jpg",
+  "format": "image",
+  "layout": "compact",
+  "client_gstin": "24TTRFS9380R1ZD",
+  "fields": {
+    "supplier_name": "Coromandel Fasteners",
+    "supplier_gstin": "33AWLFC7554N1ZP",
+    "buyer_name": "Sabarmati Textiles LLP",
+    "buyer_gstin": "24TTRFS9380R1ZD",
+    "invoice_number": "CF/26-27/0230",
+    "invoice_date": "2026-06-03",
+    "place_of_supply": "24",
+    "reverse_charge": false,
+    "taxable_value": "389286.63",
+    "cgst": "0.00",
+    "sgst": "0.00",
+    "igst": "69258.49",
+    "cess": "0.00",
+    "round_off": "-0.12",
+    "total": "458545.00",
+    "line_items": [
+      {
+        "description": "A4 copier paper 75 GSM (ream)",
+        "hsn_sac": "4802",
+        "quantity": 50,
+        "unit_price": "269.01",
+        "taxable_value": "13450.50",
+        "gst_rate": 12.0
+      },
+      {
+        "description": "Cordless drill 18V",
+        "hsn_sac": "8467",
+        "quantity": 50,
+        "unit_price": "6800.78",
+        "taxable_value": "340039.00",
+        "gst_rate": 18.0
+      },
+      {
+        "description": "PVC granules (per kg)",
+        "hsn_sac": "3904",
+        "quantity": 20,
+        "unit_price": "138.41",
+        "taxable_value": "2768.20",
+        "gst_rate": 18.0
+      },
+      {
+        "description": "Software support, monthly",
+        "hsn_sac": "998314",
+        "quantity": 1,
+        "unit_price": "32927.68",
+        "taxable_value": "32927.68",
+        "gst_rate": 18.0
+      },
+      {
+        "description": "Corrugated carton 5-ply",
+        "hsn_sac": "4819",
+        "quantity": 3,
+        "unit_price": "33.75",
+        "taxable_value": "101.25",
+        "gst_rate": 12.0
+      }
+    ]
+  },
+  "planted_errors": [],
+  "planted_error_descriptions": [],
+  "duplicate_of": null
+}

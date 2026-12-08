@@ -1,0 +1,69 @@
+{
+  "sample_id": "S005",
+  "file": "invoices/kaveri-hardware-mart-pvt-ltd/S005.pdf",
+  "format": "pdf",
+  "layout": "boxed",
+  "client_gstin": "29DKQPK1681H1ZM",
+  "fields": {
+    "supplier_name": "Malabar Electricals",
+    "supplier_gstin": "32KGMFM5696L1Z0",
+    "buyer_name": "Kaveri Hardware Mart Pvt Ltd",
+    "buyer_gstin": "29DKQPK1681H1ZM",
+    "invoice_number": "ME/26-27/0285",
+    "invoice_date": "2026-10-19",
+    "place_of_supply": "29",
+    "reverse_charge": false,
+    "taxable_value": "50998.24",
+    "cgst": "0.00",
+    "sgst": "0.00",
+    "igst": "8135.64",
+    "cess": "0.00",
+    "round_off": "0.12",
+    "total": "59134.00",
+    "line_items": [
+      {
+        "description": "Hex bolt M10 x 50 (box of 100)",
+        "hsn_sac": "7318",
+        "quantity": 5,
+        "unit_price": "928.76",
+        "taxable_value": "4643.80",
+        "gst_rate": 18.0
+      },
+      {
+        "description": "LED panel light 18W",
+        "hsn_sac": "9405",
+        "quantity": 25,
+        "unit_price": "691.37",
+        "taxable_value": "17284.25",
+        "gst_rate": 12.0
+      },
+      {
+        "description": "Jute sacking bag",
+        "hsn_sac": "6305",
+        "quantity": 1,
+        "unit_price": "53.69",
+        "taxable_value": "53.69",
+        "gst_rate": 5.0
+      },
+      {
+        "description": "Printing of brochures (per 100)",
+        "hsn_sac": "998912",
+        "quantity": 5,
+        "unit_price": "1145.36",
+        "taxable_value": "5726.80",
+        "gst_rate": 18.0
+      },
+      {
+        "description": "Copper wire 2.5 sq mm (90 m coil)",
+        "hsn_sac": "8544",
+        "quantity": 10,
+        "unit_price": "2328.97",
+        "taxable_value": "23289.70",
+        "gst_rate": 18.0
+      }
+    ]
+  },
+  "planted_errors": [],
+  "planted_error_descriptions": [],
+  "duplicate_of": null
+}

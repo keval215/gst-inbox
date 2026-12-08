@@ -1,0 +1,23 @@
+[
+  {
+    "name": "Kaveri Hardware Mart Pvt Ltd",
+    "gstin": "29DKQPK1681H1ZM",
+    "state_code": "29",
+    "address": "14, 3rd Cross, Peenya Industrial Area, Bengaluru 560058",
+    "folder": "invoices/kaveri-hardware-mart-pvt-ltd"
+  },
+  {
+    "name": "Sabarmati Textiles LLP",
+    "gstin": "24TTRFS9380R1ZD",
+    "state_code": "24",
+    "address": "Plot 22, Naroda GIDC, Ahmedabad 382330",
+    "folder": "invoices/sabarmati-textiles-llp"
+  },
+  {
+    "name": "Deccan Office Supplies",
+    "gstin": "27XYYFD9609O1ZB",
+    "state_code": "27",
+    "address": "Shop 5, Laxmi Road, Pune 411030",
+    "folder": "invoices/deccan-office-supplies"
+  }
+]

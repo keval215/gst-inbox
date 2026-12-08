@@ -1,0 +1,57 @@
+{
+  "sample_id": "S020",
+  "file": "invoices/deccan-office-supplies/S020.pdf",
+  "format": "pdf",
+  "layout": "classic",
+  "client_gstin": "27XYYFD9609O1ZB",
+  "fields": {
+    "supplier_name": "Sahyadri Steel Works",
+    "supplier_gstin": "27HATCS1814J1ZR",
+    "buyer_name": "Deccan Office Supplies",
+    "buyer_gstin": "27XYYFD9609O1ZB",
+    "invoice_number": "SSW/26-27/0025",
+    "invoice_date": "2026-07-04",
+    "place_of_supply": "27",
+    "reverse_charge": false,
+    "taxable_value": "146722.91",
+    "cgst": "13241.60",
+    "sgst": "13291.60",
+    "igst": "0.00",
+    "cess": "0.00",
+    "round_off": "-0.11",
+    "total": "173256.00",
+    "line_items": [
+      {
+        "description": "Copper wire 2.5 sq mm (90 m coil)",
+        "hsn_sac": "8544",
+        "quantity": 50,
+        "unit_price": "2899.56",
+        "taxable_value": "144978.00",
+        "gst_rate": 18.0
+      },
+      {
+        "description": "Portland cement 53 grade (bag)",
+        "hsn_sac": "2523",
+        "quantity": 3,
+        "unit_price": "370.36",
+        "taxable_value": "1111.08",
+        "gst_rate": 28.0
+      },
+      {
+        "description": "LED panel light 18W",
+        "hsn_sac": "9405",
+        "quantity": 1,
+        "unit_price": "633.83",
+        "taxable_value": "633.83",
+        "gst_rate": 12.0
+      }
+    ]
+  },
+  "planted_errors": [
+    "tax_split_mismatch"
+  ],
+  "planted_error_descriptions": [
+    "CGST and SGST are not equal on an intra-state invoice."
+  ],
+  "duplicate_of": null
+}

@@ -1,0 +1,57 @@
+{
+  "sample_id": "S048",
+  "file": "invoices/kaveri-hardware-mart-pvt-ltd/S048.pdf",
+  "format": "pdf",
+  "layout": "compact",
+  "client_gstin": "29DKQPK1681H1ZM",
+  "fields": {
+    "supplier_name": "Indus Office Furniture",
+    "supplier_gstin": "07DUWFI7690W1ZH",
+    "buyer_name": "Kaveri Hardware Mart Pvt Ltd",
+    "buyer_gstin": "29DKQPK1681H1ZM",
+    "invoice_number": "IOF/26-27/0067",
+    "invoice_date": "2026-09-23",
+    "place_of_supply": "29",
+    "reverse_charge": false,
+    "taxable_value": "7470.36",
+    "cgst": "0.00",
+    "sgst": "0.00",
+    "igst": "905.90",
+    "cess": "0.00",
+    "round_off": "-0.26",
+    "total": "8376.00",
+    "line_items": [
+      {
+        "description": "A4 copier paper 75 GSM (ream)",
+        "hsn_sac": "4802",
+        "quantity": 1,
+        "unit_price": "241.36",
+        "taxable_value": "241.36",
+        "gst_rate": 12.0
+      },
+      {
+        "description": "Cordless drill 18V",
+        "hsn_sac": "8467",
+        "quantity": 1,
+        "unit_price": "6789.89",
+        "taxable_value": "6789.89",
+        "gst_rate": 18.0
+      },
+      {
+        "description": "Portland cement 53 grade (bag)",
+        "hsn_sac": "2523",
+        "quantity": 1,
+        "unit_price": "439.11",
+        "taxable_value": "439.11",
+        "gst_rate": 28.0
+      }
+    ]
+  },
+  "planted_errors": [
+    "tax_amount_mismatch"
+  ],
+  "planted_error_descriptions": [
+    "Tax amount does not match taxable value times the printed GST rate."
+  ],
+  "duplicate_of": null
+}

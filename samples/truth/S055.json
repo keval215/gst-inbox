@@ -1,0 +1,37 @@
+{
+  "sample_id": "S055",
+  "file": "invoices/deccan-office-supplies/S055.jpg",
+  "format": "image",
+  "layout": "boxed",
+  "client_gstin": "27XYYFD9609O1ZB",
+  "fields": {
+    "supplier_name": "Golconda IT Services",
+    "supplier_gstin": "36CMSPG8166D1ZO",
+    "buyer_name": "Deccan Office Supplies",
+    "buyer_gstin": "27XYYFD9609O1ZB",
+    "invoice_number": "GIS/26-27/0189",
+    "invoice_date": "2026-10-06",
+    "place_of_supply": "27",
+    "reverse_charge": false,
+    "taxable_value": "1255.00",
+    "cgst": "0.00",
+    "sgst": "0.00",
+    "igst": "62.75",
+    "cess": "0.00",
+    "round_off": "0.25",
+    "total": "1318.00",
+    "line_items": [
+      {
+        "description": "Jute sacking bag",
+        "hsn_sac": "6305",
+        "quantity": 25,
+        "unit_price": "50.20",
+        "taxable_value": "1255.00",
+        "gst_rate": 5.0
+      }
+    ]
+  },
+  "planted_errors": [],
+  "planted_error_descriptions": [],
+  "duplicate_of": null
+}

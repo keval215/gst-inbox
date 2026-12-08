@@ -1,0 +1,41 @@
+{
+  "sample_id": "S092",
+  "file": "invoices/deccan-office-supplies/S092.pdf",
+  "format": "pdf",
+  "layout": "boxed",
+  "client_gstin": "27XYYFD9609O1ZB",
+  "fields": {
+    "supplier_name": "Brahmaputra Tea Exports",
+    "supplier_gstin": "18QINPB7851Q1ZL",
+    "buyer_name": "Deccan Office Supplies",
+    "buyer_gstin": "27XYYFD9609O1ZB",
+    "invoice_number": "BTE/26-27/0324",
+    "invoice_date": "2026-08-04",
+    "place_of_supply": "27",
+    "reverse_charge": false,
+    "taxable_value": "525892.00",
+    "cgst": "0.00",
+    "sgst": "0.00",
+    "igst": "94660.56",
+    "cess": "0.00",
+    "round_off": "0.44",
+    "total": "620553.00",
+    "line_items": [
+      {
+        "description": "Software support, monthly",
+        "hsn_sac": "998314",
+        "quantity": 20,
+        "unit_price": "26294.60",
+        "taxable_value": "525892.00",
+        "gst_rate": 18.0
+      }
+    ]
+  },
+  "planted_errors": [
+    "gstin_checksum"
+  ],
+  "planted_error_descriptions": [
+    "Supplier GSTIN has a wrong check character."
+  ],
+  "duplicate_of": null
+}

@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}GST Invoice Inbox{% endblock %}</title>
+  <link rel="stylesheet" href="/static/app.css">
+  {# Set before first paint so the page does not jump. #}
+  <script>try { if (localStorage.getItem("rail") === "collapsed") document.documentElement.classList.add("rail-collapsed"); } catch (e) {}</script>
+</head>
+<body>
+<svg class="icon-sprite" aria-hidden="true">
+  <symbol id="i-rail" viewBox="0 0 20 20"><rect x="2.75" y="3.75" width="14.5" height="12.5" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M7.5 4v12" stroke="currentColor" stroke-width="1.5"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 16 16"><path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
+  <symbol id="i-back" viewBox="0 0 16 16"><path d="M10 3.5 5.5 8l4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-open" viewBox="0 0 16 16"><path d="M9 3h4v4M13 3 7.5 8.5M11.5 9.5V13h-8.5V4.5H6.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+<div class="shell">
+  <nav class="rail" id="rail" aria-label="Clients">
+    <div class="rail-top">
+      <a class="rail-brand" href="/" title="GST Invoice Inbox"><span class="rail-mark" aria-hidden="true">GST</span><span class="rail-label">Invoice Inbox</span></a>
+      <button class="rail-toggle" type="button" aria-controls="rail" aria-expanded="true" hidden
+              title="Collapse the client list ( [ )">
+        <svg aria-hidden="true"><use href="#i-rail"/></svg><span class="visually-hidden">Collapse the client list</span>
+      </button>
+    </div>
+    <h2 class="rail-heading rail-label" id="clients-heading">Clients</h2>
+    {% if clients %}
+    <ul class="rail-list" aria-labelledby="clients-heading">
+      {% for c in clients %}
+      {% set n = client_counts.get(c.id, 0) %}
+      <li><a href="/?client_id={{ c.id }}" title="{{ c.name }} · {{ c.gstin }} · {{ n }} invoice{{ 's' if n != 1 }}"
+             {% if c.id == current_id %}aria-current="page"{% endif %}>
+        <span class="monogram" aria-hidden="true">{{ c.name.split()[:2]|map("first")|join|upper }}</span>
+        <span class="rail-label client-name">{{ c.name }}</span>
+        <span class="rail-label count"><span class="visually-hidden">, </span>{{ n }}<span class="visually-hidden"> invoices</span></span>
+        <span class="rail-label gstin">{{ c.gstin }}</span>
+      </a></li>
+      {% endfor %}
+    </ul>
+    {% else %}
+    <p class="rail-empty rail-label">No clients yet.</p>
+    {% endif %}
+    <details class="rail-add"{% if not clients %} open{% endif %}>
+      <summary title="Add a client"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg><span class="rail-label">Add a client</span></summary>
+      <form method="post" action="/clients">
+        <div>
+          <label for="client_name">Business name</label>
+          <input id="client_name" type="text" name="name" required maxlength="200" autocomplete="organization">
+        </div>
+        <div>
+          <label for="client_gstin">GSTIN</label>
+          <input id="client_gstin" type="text" name="gstin" required minlength="15" maxlength="15"
+                 class="mono gstin-input" placeholder="27AAPFU0939F1ZV" spellcheck="false" autocomplete="off">
+        </div>
+        <button class="button quiet" type="submit">Add client</button>
+      </form>
+    </details>
+  </nav>
+  <main class="work" id="main">
+    {% if error %}<div class="message error" role="alert">{{ error }}</div>{% endif %}
+    {% if notice %}<div class="message notice" role="status">{{ notice }}</div>{% endif %}
+    {% block content %}{% endblock %}
+  </main>
+</div>
+<script>
+  // Collapsible client rail; without JavaScript it stays open.
+  (function () {
+    var root = document.documentElement, button = document.querySelector(".rail-toggle");
+    if (!button) return;
+    button.hidden = false;
+    function set(collapsed) {
+      root.classList.toggle("rail-collapsed", collapsed);
+      button.setAttribute("aria-expanded", String(!collapsed));
+      var label = collapsed ? "Expand the client list" : "Collapse the client list";
+      button.title = label + " ( [ )";
+      button.querySelector(".visually-hidden").textContent = label;
+      try { localStorage.setItem("rail", collapsed ? "collapsed" : "open"); } catch (e) {}
+    }
+    set(root.classList.contains("rail-collapsed"));
+    button.addEventListener("click", function () { set(!root.classList.contains("rail-collapsed")); });
+    document.addEventListener("keydown", function (e) {
+      var t = e.target.tagName;
+      if (e.key === "[" && !e.ctrlKey && !e.metaKey && !e.altKey && t !== "INPUT" && t !== "TEXTAREA" && t !== "SELECT") {
+        set(!root.classList.contains("rail-collapsed"));
+      }
+    });
+    var add = document.querySelector(".rail-add");
+    if (add) add.addEventListener("toggle", function () { if (add.open) set(false); });
+  })();
+</script>
+</body>
+</html>

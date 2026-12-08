@@ -1,0 +1,61 @@
+{
+  "sample_id": "S002",
+  "file": "invoices/kaveri-hardware-mart-pvt-ltd/S002.jpg",
+  "format": "image",
+  "layout": "boxed",
+  "client_gstin": "29DKQPK1681H1ZM",
+  "fields": {
+    "supplier_name": "Brahmaputra Tea Exports",
+    "supplier_gstin": "18QINPB7851Q1Z1",
+    "buyer_name": "Kaveri Hardware Mart Pvt Ltd",
+    "buyer_gstin": "29DKQPK1681H1ZM",
+    "invoice_number": "BTE/26-27/0273",
+    "invoice_date": "2026-04-22",
+    "place_of_supply": "29",
+    "reverse_charge": false,
+    "taxable_value": "561214.33",
+    "cgst": "0.00",
+    "sgst": "0.00",
+    "igst": "99880.92",
+    "cess": "0.00",
+    "round_off": "-0.25",
+    "total": "661095.00",
+    "line_items": [
+      {
+        "description": "A4 copier paper 75 GSM (ream)",
+        "hsn_sac": "4802",
+        "quantity": 50,
+        "unit_price": "255.06",
+        "taxable_value": "12753.00",
+        "gst_rate": 12.0
+      },
+      {
+        "description": "Printing of brochures (per 100)",
+        "hsn_sac": "998912",
+        "quantity": 25,
+        "unit_price": "1440.06",
+        "taxable_value": "36001.50",
+        "gst_rate": 18.0
+      },
+      {
+        "description": "LED panel light 18W",
+        "hsn_sac": "9405",
+        "quantity": 12,
+        "unit_price": "517.34",
+        "taxable_value": "6208.08",
+        "gst_rate": 12.0
+      },
+      {
+        "description": "Software support, monthly",
+        "hsn_sac": "998314",
+        "quantity": 25,
+        "unit_price": "20250.07",
+        "taxable_value": "506251.75",
+        "gst_rate": 18.0
+      }
+    ]
+  },
+  "planted_errors": [],
+  "planted_error_descriptions": [],
+  "duplicate_of": null
+}

@@ -1,0 +1,53 @@
+{
+  "sample_id": "S024",
+  "file": "invoices/sabarmati-textiles-llp/S024.pdf",
+  "format": "pdf",
+  "layout": "compact",
+  "client_gstin": "24TTRFS9380R1ZD",
+  "fields": {
+    "supplier_name": "Coromandel Fasteners",
+    "supplier_gstin": "33AWLFC7554N1ZP",
+    "buyer_name": "Sabarmati Textiles LLP",
+    "buyer_gstin": "24TTRFS9380R1ZD",
+    "invoice_number": "CF/26-27/0222",
+    "invoice_date": "2026-10-01",
+    "place_of_supply": "24",
+    "reverse_charge": false,
+    "taxable_value": "1521903.00",
+    "cgst": "0.00",
+    "sgst": "0.00",
+    "igst": "182628.36",
+    "cess": "0.00",
+    "round_off": "-0.36",
+    "total": "1704531.00",
+    "line_items": [
+      {
+        "description": "Goods transport service",
+        "hsn_sac": "996511",
+        "quantity": 100,
+        "unit_price": "14874.28",
+        "taxable_value": "1487428.00",
+        "gst_rate": 12.0
+      },
+      {
+        "description": "A4 copier paper 75 GSM (ream)",
+        "hsn_sac": "4802",
+        "quantity": 100,
+        "unit_price": "299.41",
+        "taxable_value": "29941.00",
+        "gst_rate": 12.0
+      },
+      {
+        "description": "Corrugated carton 5-ply",
+        "hsn_sac": "4819",
+        "quantity": 100,
+        "unit_price": "45.34",
+        "taxable_value": "4534.00",
+        "gst_rate": 12.0
+      }
+    ]
+  },
+  "planted_errors": [],
+  "planted_error_descriptions": [],
+  "duplicate_of": null
+}

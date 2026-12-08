@@ -1,0 +1,57 @@
+{
+  "sample_id": "S150",
+  "file": "invoices/kaveri-hardware-mart-pvt-ltd/S150.pdf",
+  "format": "pdf",
+  "layout": "compact",
+  "client_gstin": "29DKQPK1681H1ZM",
+  "fields": {
+    "supplier_name": "Coromandel Fasteners",
+    "supplier_gstin": "33AWLFC7554N1ZP",
+    "buyer_name": "Kaveri Hardware Mart Pvt Ltd",
+    "buyer_gstin": "29DKQPK1681H1ZM",
+    "invoice_number": "CF/26-27/0271",
+    "invoice_date": "2026-07-08",
+    "place_of_supply": "29",
+    "reverse_charge": false,
+    "taxable_value": "191440.45",
+    "cgst": "18222.41",
+    "sgst": "18222.42",
+    "igst": "0.00",
+    "cess": "0.00",
+    "round_off": "-0.28",
+    "total": "227885.00",
+    "line_items": [
+      {
+        "description": "Portland cement 53 grade (bag)",
+        "hsn_sac": "2523",
+        "quantity": 50,
+        "unit_price": "397.11",
+        "taxable_value": "19855.50",
+        "gst_rate": 28.0
+      },
+      {
+        "description": "Printing of brochures (per 100)",
+        "hsn_sac": "998912",
+        "quantity": 25,
+        "unit_price": "1215.39",
+        "taxable_value": "30384.75",
+        "gst_rate": 18.0
+      },
+      {
+        "description": "Cordless drill 18V",
+        "hsn_sac": "8467",
+        "quantity": 20,
+        "unit_price": "7060.01",
+        "taxable_value": "141200.20",
+        "gst_rate": 18.0
+      }
+    ]
+  },
+  "planted_errors": [
+    "wrong_tax_type"
+  ],
+  "planted_error_descriptions": [
+    "IGST charged although supplier state equals place of supply (or CGST+SGST on an inter-state supply)."
+  ],
+  "duplicate_of": null
+}

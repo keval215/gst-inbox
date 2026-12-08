@@ -1,0 +1,37 @@
+{
+  "sample_id": "S058",
+  "file": "invoices/kaveri-hardware-mart-pvt-ltd/S058.pdf",
+  "format": "pdf",
+  "layout": "classic",
+  "client_gstin": "29DKQPK1681H1ZM",
+  "fields": {
+    "supplier_name": "Yamuna Paper Mills",
+    "supplier_gstin": "09OEUPY9460J1ZU",
+    "buyer_name": "Kaveri Hardware Mart Pvt Ltd",
+    "buyer_gstin": "29DKQPK1681H1ZM",
+    "invoice_number": "YPM/26-27/0267",
+    "invoice_date": "2026-04-22",
+    "place_of_supply": "29",
+    "reverse_charge": false,
+    "taxable_value": "382.68",
+    "cgst": "0.00",
+    "sgst": "0.00",
+    "igst": "68.88",
+    "cess": "0.00",
+    "round_off": "0.44",
+    "total": "452.00",
+    "line_items": [
+      {
+        "description": "PVC granules (per kg)",
+        "hsn_sac": "3904",
+        "quantity": 3,
+        "unit_price": "127.56",
+        "taxable_value": "382.68",
+        "gst_rate": 18.0
+      }
+    ]
+  },
+  "planted_errors": [],
+  "planted_error_descriptions": [],
+  "duplicate_of": null
+}

@@ -1,0 +1,65 @@
+{
+  "sample_id": "S063",
+  "file": "invoices/sabarmati-textiles-llp/S063.pdf",
+  "format": "pdf",
+  "layout": "classic",
+  "client_gstin": "24TTRFS9380R1ZD",
+  "fields": {
+    "supplier_name": "Narmada Polymers Pvt Ltd",
+    "supplier_gstin": "24ZMXPN1250X1ZT",
+    "buyer_name": "Sabarmati Textiles LLP",
+    "buyer_gstin": "24TTRFS9380R1ZD",
+    "invoice_number": "NPP/26-27/0025",
+    "invoice_date": "2026-08-14",
+    "place_of_supply": "24",
+    "reverse_charge": false,
+    "taxable_value": "128837.24",
+    "cgst": "11632.59",
+    "sgst": "11632.59",
+    "igst": "0.00",
+    "cess": "0.00",
+    "round_off": "-0.42",
+    "total": "152102.00",
+    "line_items": [
+      {
+        "description": "Portland cement 53 grade (bag)",
+        "hsn_sac": "2523",
+        "quantity": 5,
+        "unit_price": "403.19",
+        "taxable_value": "2015.95",
+        "gst_rate": 28.0
+      },
+      {
+        "description": "MS steel rod 12 mm",
+        "hsn_sac": "7214",
+        "quantity": 20,
+        "unit_price": "6260.57",
+        "taxable_value": "125211.40",
+        "gst_rate": 18.0
+      },
+      {
+        "description": "Caustic soda flakes (per kg)",
+        "hsn_sac": "2815",
+        "quantity": 12,
+        "unit_price": "52.67",
+        "taxable_value": "632.04",
+        "gst_rate": 18.0
+      },
+      {
+        "description": "Assam CTC tea (per kg)",
+        "hsn_sac": "0902",
+        "quantity": 3,
+        "unit_price": "325.95",
+        "taxable_value": "977.85",
+        "gst_rate": 5.0
+      }
+    ]
+  },
+  "planted_errors": [
+    "gstin_checksum"
+  ],
+  "planted_error_descriptions": [
+    "Supplier GSTIN has a wrong check character."
+  ],
+  "duplicate_of": null
+}

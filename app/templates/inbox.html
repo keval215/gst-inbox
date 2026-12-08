@@ -1,0 +1,111 @@
+{% extends "base.html" %}
+{% from "_macros.html" import stamp, amount %}
+{% block title %}{{ current.name ~ " · " if current }}GST Invoice Inbox{% endblock %}
+
+{% block content %}
+{% if not current %}
+<div class="sheet empty">
+  <h1 class="section-title">Add your first client</h1>
+  <p>Each client gets its own inbox. Use <strong>Add a client</strong> in the left column with the client's business name and GSTIN.</p>
+</div>
+{% else %}
+
+<div class="page-head">
+  <h1 class="page-title">{{ current.name }}</h1>
+  <span class="mono muted">{{ current.gstin }}</span>
+</div>
+<p class="page-sub">{{ STATE_CODES.get(current.state_code, "") }} · purchase invoices</p>
+
+<nav class="tabs" aria-label="Filter by status">
+  {% for key, label in tabs %}
+  <a href="/?client_id={{ current.id }}&amp;status={{ key }}"
+     {% if key == status %}aria-current="page"{% endif %}
+     {% if key == "unreadable" and tab_counts[key] %}class="alert"{% endif %}>
+    <b>{{ tab_counts[key] }}</b>{{ label }}
+  </a>
+  {% endfor %}
+</nav>
+
+<form class="upload" method="post" action="/clients/{{ current.id }}/upload" enctype="multipart/form-data">
+  <label class="visually-hidden" for="files">Invoice files</label>
+  <input id="files" type="file" name="files" multiple required
+         accept=".pdf,.jpg,.jpeg,.png,.tif,.tiff,.webp,application/pdf,image/*">
+  <button class="button" type="submit">Upload and extract</button>
+  <p class="hint small muted">PDFs, scans or phone photos (PDF, JPEG, PNG, TIFF, WebP), up to {{ max_mb }} MB each. Choose several at once, or drop them on Choose Files.</p>
+</form>
+
+{% if status == "unreadable" %}
+<section class="sheet" aria-labelledby="unreadable-heading">
+  <h2 class="visually-hidden" id="unreadable-heading">Documents that could not be read</h2>
+  {% if failed %}
+  <div class="table-scroll">
+  <table class="table">
+    <thead><tr><th class="stamp-cell">Status</th><th>File</th><th>Reason</th><th>Uploaded</th></tr></thead>
+    <tbody>
+    {% for d in failed %}
+      <tr>
+        <td>{{ stamp("failed", d.uploaded_at) }}</td>
+        <td>{{ d.original_filename }}</td>
+        <td>{{ d.error }}</td>
+        <td class="muted">{{ d.uploaded_at|ist }}</td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  </div>
+  {% else %}
+  <div class="empty"><p>Every document for {{ current.name }} was read.</p></div>
+  {% endif %}
+</section>
+
+{% else %}
+<section class="sheet" aria-labelledby="invoices-heading">
+  <h2 class="visually-hidden" id="invoices-heading">Invoices</h2>
+  {% if invoices %}
+  <div class="table-scroll">
+  <table class="table">
+    <thead>
+      <tr>
+        <th class="stamp-cell">Status</th>
+        <th>Supplier</th>
+        <th>Invoice no.</th>
+        <th>Date</th>
+        <th class="num">Taxable value</th>
+        <th class="num hide-narrow">GST</th>
+        <th class="num">Total</th>
+      </tr>
+    </thead>
+    <tbody>
+    {% for inv in invoices %}
+      {% set look = attention(inv) %}
+      <tr{% if look.not_read or look.unsure %} class="needs-look"{% endif %}>
+        <td>{{ stamp(inv.status, inv.updated_at, seed=inv.id) }}</td>
+        <td>
+          <a class="row-link" href="/invoices/{{ inv.id }}">{% if supplier_name_read(inv.supplier_name) %}{{ inv.supplier_name }}{% else %}<span class="not-read">Supplier not read</span>{% endif %}</a>
+          <span class="sub-line">{{ inv.supplier_gstin or "GSTIN not read" }}</span>
+          {% if look.not_read %}<span class="look">Not read: {{ look.not_read|join(", ") }}</span>{% endif %}
+          {% if look.unsure %}<span class="look">Check: {{ look.unsure|join(", ") }}</span>{% endif %}
+        </td>
+        <td class="mono">{{ inv.invoice_number or "—" }}</td>
+        <td class="nowrap">{{ inv.invoice_date.strftime("%d %b %Y") if inv.invoice_date else "—" }}</td>
+        <td class="num">{{ amount(inv.taxable_paise) }}</td>
+        <td class="num hide-narrow">{{ amount(gst_total(inv)) }}</td>
+        <td class="num">{{ amount(inv.total_paise) }}</td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  </div>
+  {% elif status == "all" %}
+  <div class="empty">
+    <h2 class="section-title">No invoices for {{ current.name }} yet</h2>
+    <p>Upload PDFs, scans or phone photos above. Each one is read, its GST fields are extracted, and it is stamped Received.</p>
+  </div>
+  {% else %}
+  <div class="empty"><p>No invoices with this status. <a href="/?client_id={{ current.id }}">Show all invoices</a></p></div>
+  {% endif %}
+</section>
+{% endif %}
+
+{% endif %}
+{% endblock %}

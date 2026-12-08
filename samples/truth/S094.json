@@ -1,0 +1,45 @@
+{
+  "sample_id": "S094",
+  "file": "invoices/kaveri-hardware-mart-pvt-ltd/S094.jpg",
+  "format": "image",
+  "layout": "classic",
+  "client_gstin": "29DKQPK1681H1ZM",
+  "fields": {
+    "supplier_name": "Indus Office Furniture",
+    "supplier_gstin": "07DUWFI7690W1ZH",
+    "buyer_name": "Kaveri Hardware Mart Pvt Ltd",
+    "buyer_gstin": "29DKQPK1681H1ZM",
+    "invoice_number": "IOF/26-27/0074",
+    "invoice_date": "2026-10-24",
+    "place_of_supply": "29",
+    "reverse_charge": false,
+    "taxable_value": "17276.99",
+    "cgst": "0.00",
+    "sgst": "0.00",
+    "igst": "883.73",
+    "cess": "0.00",
+    "round_off": "0.28",
+    "total": "18161.00",
+    "line_items": [
+      {
+        "description": "A4 copier paper 75 GSM (ream)",
+        "hsn_sac": "4802",
+        "quantity": 1,
+        "unit_price": "283.99",
+        "taxable_value": "283.99",
+        "gst_rate": 12.0
+      },
+      {
+        "description": "Assam CTC tea (per kg)",
+        "hsn_sac": "0902",
+        "quantity": 50,
+        "unit_price": "339.86",
+        "taxable_value": "16993.00",
+        "gst_rate": 5.0
+      }
+    ]
+  },
+  "planted_errors": [],
+  "planted_error_descriptions": [],
+  "duplicate_of": null
+}

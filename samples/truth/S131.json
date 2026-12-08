@@ -1,0 +1,69 @@
+{
+  "sample_id": "S131",
+  "file": "invoices/deccan-office-supplies/S131.jpg",
+  "format": "image",
+  "layout": "boxed",
+  "client_gstin": "27XYYFD9609O1ZB",
+  "fields": {
+    "supplier_name": "Western Ghats Printing Press",
+    "supplier_gstin": "30RIRFW5040R1ZN",
+    "buyer_name": "Deccan Office Supplies",
+    "buyer_gstin": "27XYYFD9609O1ZB",
+    "invoice_number": "WGP/26-27/0228",
+    "invoice_date": "2026-04-16",
+    "place_of_supply": "27",
+    "reverse_charge": false,
+    "taxable_value": "7570.02",
+    "cgst": "0.00",
+    "sgst": "0.00",
+    "igst": "1481.56",
+    "cess": "0.00",
+    "round_off": "0.42",
+    "total": "9052.00",
+    "line_items": [
+      {
+        "description": "Caustic soda flakes (per kg)",
+        "hsn_sac": "2815",
+        "quantity": 12,
+        "unit_price": "49.67",
+        "taxable_value": "596.04",
+        "gst_rate": 18.0
+      },
+      {
+        "description": "Portland cement 53 grade (bag)",
+        "hsn_sac": "2523",
+        "quantity": 5,
+        "unit_price": "423.67",
+        "taxable_value": "2118.35",
+        "gst_rate": 28.0
+      },
+      {
+        "description": "A4 copier paper 75 GSM (ream)",
+        "hsn_sac": "4802",
+        "quantity": 5,
+        "unit_price": "302.02",
+        "taxable_value": "1510.10",
+        "gst_rate": 12.0
+      },
+      {
+        "description": "PVC granules (per kg)",
+        "hsn_sac": "3904",
+        "quantity": 25,
+        "unit_price": "132.30",
+        "taxable_value": "3307.50",
+        "gst_rate": 18.0
+      },
+      {
+        "description": "Corrugated carton 5-ply",
+        "hsn_sac": "4819",
+        "quantity": 1,
+        "unit_price": "38.03",
+        "taxable_value": "38.03",
+        "gst_rate": 12.0
+      }
+    ]
+  },
+  "planted_errors": [],
+  "planted_error_descriptions": [],
+  "duplicate_of": null
+}

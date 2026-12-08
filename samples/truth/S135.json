@@ -1,0 +1,37 @@
+{
+  "sample_id": "S135",
+  "file": "invoices/kaveri-hardware-mart-pvt-ltd/S135.pdf",
+  "format": "pdf",
+  "layout": "compact",
+  "client_gstin": "29DKQPK1681H1ZM",
+  "fields": {
+    "supplier_name": "Malabar Electricals",
+    "supplier_gstin": "32KGMFM5696L1Z0",
+    "buyer_name": "Kaveri Hardware Mart Pvt Ltd",
+    "buyer_gstin": "29DKQPK1681H1ZM",
+    "invoice_number": "ME/26-27/0306",
+    "invoice_date": "2026-06-04",
+    "place_of_supply": "29",
+    "reverse_charge": false,
+    "taxable_value": "649.44",
+    "cgst": "0.00",
+    "sgst": "0.00",
+    "igst": "32.47",
+    "cess": "0.00",
+    "round_off": "0.09",
+    "total": "682.00",
+    "line_items": [
+      {
+        "description": "Assam CTC tea (per kg)",
+        "hsn_sac": "0902",
+        "quantity": 3,
+        "unit_price": "216.48",
+        "taxable_value": "649.44",
+        "gst_rate": 5.0
+      }
+    ]
+  },
+  "planted_errors": [],
+  "planted_error_descriptions": [],
+  "duplicate_of": null
+}

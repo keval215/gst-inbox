@@ -1,0 +1,37 @@
+{
+  "sample_id": "S117",
+  "file": "invoices/sabarmati-textiles-llp/S117.pdf",
+  "format": "pdf",
+  "layout": "compact",
+  "client_gstin": "24TTRFS9380R1ZD",
+  "fields": {
+    "supplier_name": "Coromandel Fasteners",
+    "supplier_gstin": "33AWLFC7554N1ZP",
+    "buyer_name": "Sabarmati Textiles LLP",
+    "buyer_gstin": "24TTRFS9380R1ZD",
+    "invoice_number": "CF/26-27/0246",
+    "invoice_date": "2026-10-13",
+    "place_of_supply": "24",
+    "reverse_charge": false,
+    "taxable_value": "55409.40",
+    "cgst": "0.00",
+    "sgst": "0.00",
+    "igst": "9973.69",
+    "cess": "0.00",
+    "round_off": "-0.09",
+    "total": "65383.00",
+    "line_items": [
+      {
+        "description": "Copper wire 2.5 sq mm (90 m coil)",
+        "hsn_sac": "8544",
+        "quantity": 20,
+        "unit_price": "2770.47",
+        "taxable_value": "55409.40",
+        "gst_rate": 18.0
+      }
+    ]
+  },
+  "planted_errors": [],
+  "planted_error_descriptions": [],
+  "duplicate_of": null
+}

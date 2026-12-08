@@ -1,0 +1,61 @@
+{
+  "sample_id": "S010",
+  "file": "invoices/sabarmati-textiles-llp/S010.jpg",
+  "format": "image",
+  "layout": "boxed",
+  "client_gstin": "24TTRFS9380R1ZD",
+  "fields": {
+    "supplier_name": "Yamuna Paper Mills",
+    "supplier_gstin": "09OEUPY9460J1ZU",
+    "buyer_name": "Sabarmati Textiles LLP",
+    "buyer_gstin": "24TTRFS9380R1ZD",
+    "invoice_number": "YPM/26-27/0244",
+    "invoice_date": "2026-11-23",
+    "place_of_supply": "24",
+    "reverse_charge": false,
+    "taxable_value": "67373.50",
+    "cgst": "0.00",
+    "sgst": "0.00",
+    "igst": "8998.78",
+    "cess": "0.00",
+    "round_off": "-0.28",
+    "total": "76372.00",
+    "line_items": [
+      {
+        "description": "Jute sacking bag",
+        "hsn_sac": "6305",
+        "quantity": 20,
+        "unit_price": "55.45",
+        "taxable_value": "1109.00",
+        "gst_rate": 5.0
+      },
+      {
+        "description": "Assam CTC tea (per kg)",
+        "hsn_sac": "0902",
+        "quantity": 100,
+        "unit_price": "229.56",
+        "taxable_value": "22956.00",
+        "gst_rate": 5.0
+      },
+      {
+        "description": "PVC granules (per kg)",
+        "hsn_sac": "3904",
+        "quantity": 100,
+        "unit_price": "125.65",
+        "taxable_value": "12565.00",
+        "gst_rate": 18.0
+      },
+      {
+        "description": "Printing of brochures (per 100)",
+        "hsn_sac": "998912",
+        "quantity": 25,
+        "unit_price": "1229.74",
+        "taxable_value": "30743.50",
+        "gst_rate": 18.0
+      }
+    ]
+  },
+  "planted_errors": [],
+  "planted_error_descriptions": [],
+  "duplicate_of": null
+}

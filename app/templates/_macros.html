@@ -1,0 +1,19 @@
+{# Status stamp: one ink per status, dated in IST. #}
+{% set STAMPS = {
+  "needs_review": ("received", "Received"),
+  "ready": ("checked", "Checked"),
+  "approved": ("approved", "Approved"),
+  "rejected": ("rejected", "Rejected"),
+  "query": ("query", "Query"),
+  "failed": ("unreadable", "Unreadable"),
+} %}
+
+{# seed varies the angle slightly per row, like a hand stamp. #}
+{% macro stamp(status, when, large=false, seed=0) -%}
+  {%- set kind, label = STAMPS.get(status, ("received", status)) -%}
+  <span class="stamp {{ kind }}{{ ' large' if large }}"{% if seed %} style="--tilt: {{ (seed * 7 % 5 - 3) * 0.6 }}deg"{% endif %}>{{ label }}{% if when %}<time datetime="{{ when.isoformat() }}">{{ when|stampdate }}</time>{% endif %}</span>
+{%- endmacro %}
+
+{% macro amount(paise) -%}
+  {%- if paise is none %}<span class="not-read">not read</span>{% else %}{{ paise|inr }}{% endif -%}
+{%- endmacro %}

@@ -1,0 +1,49 @@
+{
+  "sample_id": "S136",
+  "file": "invoices/sabarmati-textiles-llp/S136.pdf",
+  "format": "pdf",
+  "layout": "classic",
+  "client_gstin": "24TTRFS9380R1ZD",
+  "fields": {
+    "supplier_name": "Malabar Electricals",
+    "supplier_gstin": "32KGMFM5696L1ZX",
+    "buyer_name": "Sabarmati Textiles LLP",
+    "buyer_gstin": "24TTRFS9380R1ZD",
+    "invoice_number": "ME/26-27/0309",
+    "invoice_date": "2026-06-19",
+    "place_of_supply": "24",
+    "reverse_charge": false,
+    "taxable_value": "7443.96",
+    "cgst": "0.00",
+    "sgst": "0.00",
+    "igst": "1339.91",
+    "cess": "0.00",
+    "round_off": "0.13",
+    "total": "8784.00",
+    "line_items": [
+      {
+        "description": "PVC granules (per kg)",
+        "hsn_sac": "3904",
+        "quantity": 3,
+        "unit_price": "111.12",
+        "taxable_value": "333.36",
+        "gst_rate": 18.0
+      },
+      {
+        "description": "Hex bolt M10 x 50 (box of 100)",
+        "hsn_sac": "7318",
+        "quantity": 10,
+        "unit_price": "711.06",
+        "taxable_value": "7110.60",
+        "gst_rate": 18.0
+      }
+    ]
+  },
+  "planted_errors": [
+    "gstin_checksum"
+  ],
+  "planted_error_descriptions": [
+    "Supplier GSTIN has a wrong check character."
+  ],
+  "duplicate_of": null
+}

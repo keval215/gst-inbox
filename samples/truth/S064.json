@@ -1,0 +1,69 @@
+{
+  "sample_id": "S064",
+  "file": "invoices/deccan-office-supplies/S064.pdf",
+  "format": "pdf",
+  "layout": "boxed",
+  "client_gstin": "27XYYFD9609O1ZB",
+  "fields": {
+    "supplier_name": "Tungabhadra Tools",
+    "supplier_gstin": "29KCRPT4786J1Z5",
+    "buyer_name": "Deccan Office Supplies",
+    "buyer_gstin": "27XYYFD9609O1ZB",
+    "invoice_number": "TT/26-27/0265",
+    "invoice_date": "2026-04-29",
+    "place_of_supply": "27",
+    "reverse_charge": false,
+    "taxable_value": "1115083.02",
+    "cgst": "0.00",
+    "sgst": "0.00",
+    "igst": "200222.00",
+    "cess": "0.00",
+    "round_off": "-0.02",
+    "total": "1315305.00",
+    "line_items": [
+      {
+        "description": "Cordless drill 18V",
+        "hsn_sac": "8467",
+        "quantity": 10,
+        "unit_price": "6468.41",
+        "taxable_value": "64684.10",
+        "gst_rate": 18.0
+      },
+      {
+        "description": "MS steel rod 12 mm",
+        "hsn_sac": "7214",
+        "quantity": 100,
+        "unit_price": "5821.86",
+        "taxable_value": "582186.00",
+        "gst_rate": 18.0
+      },
+      {
+        "description": "PVC granules (per kg)",
+        "hsn_sac": "3904",
+        "quantity": 100,
+        "unit_price": "122.56",
+        "taxable_value": "12256.00",
+        "gst_rate": 18.0
+      },
+      {
+        "description": "Assam CTC tea (per kg)",
+        "hsn_sac": "0902",
+        "quantity": 12,
+        "unit_price": "315.99",
+        "taxable_value": "3791.88",
+        "gst_rate": 5.0
+      },
+      {
+        "description": "Software support, monthly",
+        "hsn_sac": "998314",
+        "quantity": 12,
+        "unit_price": "37680.42",
+        "taxable_value": "452165.04",
+        "gst_rate": 18.0
+      }
+    ]
+  },
+  "planted_errors": [],
+  "planted_error_descriptions": [],
+  "duplicate_of": null
+}

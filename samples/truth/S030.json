@@ -1,0 +1,73 @@
+{
+  "sample_id": "S030",
+  "file": "invoices/sabarmati-textiles-llp/S030.pdf",
+  "format": "pdf",
+  "layout": "boxed",
+  "client_gstin": "24TTRFS9380R1ZD",
+  "fields": {
+    "supplier_name": "Indus Office Furniture",
+    "supplier_gstin": "07DUWFI7690W1ZB",
+    "buyer_name": "Sabarmati Textiles LLP",
+    "buyer_gstin": "24TTRFS9380R1ZD",
+    "invoice_number": "IOF/26-27/0052",
+    "invoice_date": "2026-09-22",
+    "place_of_supply": "24",
+    "reverse_charge": false,
+    "taxable_value": "82559.74",
+    "cgst": "0.00",
+    "sgst": "0.00",
+    "igst": "13886.34",
+    "cess": "0.00",
+    "round_off": "-0.08",
+    "total": "96446.00",
+    "line_items": [
+      {
+        "description": "Assam CTC tea (per kg)",
+        "hsn_sac": "0902",
+        "quantity": 25,
+        "unit_price": "307.62",
+        "taxable_value": "7690.50",
+        "gst_rate": 5.0
+      },
+      {
+        "description": "Cordless drill 18V",
+        "hsn_sac": "8467",
+        "quantity": 10,
+        "unit_price": "7364.99",
+        "taxable_value": "73649.90",
+        "gst_rate": 18.0
+      },
+      {
+        "description": "Caustic soda flakes (per kg)",
+        "hsn_sac": "2815",
+        "quantity": 10,
+        "unit_price": "55.91",
+        "taxable_value": "559.10",
+        "gst_rate": 18.0
+      },
+      {
+        "description": "Corrugated carton 5-ply",
+        "hsn_sac": "4819",
+        "quantity": 10,
+        "unit_price": "25.42",
+        "taxable_value": "254.20",
+        "gst_rate": 12.0
+      },
+      {
+        "description": "Portland cement 53 grade (bag)",
+        "hsn_sac": "2523",
+        "quantity": 1,
+        "unit_price": "406.04",
+        "taxable_value": "406.04",
+        "gst_rate": 28.0
+      }
+    ]
+  },
+  "planted_errors": [
+    "gstin_checksum"
+  ],
+  "planted_error_descriptions": [
+    "Supplier GSTIN has a wrong check character."
+  ],
+  "duplicate_of": null
+}

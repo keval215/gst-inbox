@@ -1,0 +1,53 @@
+{
+  "sample_id": "S123",
+  "file": "invoices/deccan-office-supplies/S123.jpg",
+  "format": "image",
+  "layout": "boxed",
+  "client_gstin": "27XYYFD9609O1ZB",
+  "fields": {
+    "supplier_name": "Aravalli Cement Traders",
+    "supplier_gstin": "08NQZPA8045M1ZQ",
+    "buyer_name": "Deccan Office Supplies",
+    "buyer_gstin": "27XYYFD9609O1ZB",
+    "invoice_number": "ACT/26-27/0193",
+    "invoice_date": "2026-07-04",
+    "place_of_supply": "27",
+    "reverse_charge": false,
+    "taxable_value": "26054.79",
+    "cgst": "0.00",
+    "sgst": "0.00",
+    "igst": "4689.86",
+    "cess": "0.00",
+    "round_off": "0.35",
+    "total": "30745.00",
+    "line_items": [
+      {
+        "description": "Office chair, mesh back",
+        "hsn_sac": "9401",
+        "quantity": 2,
+        "unit_price": "5119.61",
+        "taxable_value": "10239.22",
+        "gst_rate": 18.0
+      },
+      {
+        "description": "Printing of brochures (per 100)",
+        "hsn_sac": "998912",
+        "quantity": 2,
+        "unit_price": "1598.91",
+        "taxable_value": "3197.82",
+        "gst_rate": 18.0
+      },
+      {
+        "description": "Copper wire 2.5 sq mm (90 m coil)",
+        "hsn_sac": "8544",
+        "quantity": 5,
+        "unit_price": "2523.55",
+        "taxable_value": "12617.75",
+        "gst_rate": 18.0
+      }
+    ]
+  },
+  "planted_errors": [],
+  "planted_error_descriptions": [],
+  "duplicate_of": null
+}

@@ -1,0 +1,61 @@
+{
+  "sample_id": "S017",
+  "file": "invoices/deccan-office-supplies/S017.jpg",
+  "format": "image",
+  "layout": "compact",
+  "client_gstin": "27XYYFD9609O1ZB",
+  "fields": {
+    "supplier_name": "Brahmaputra Tea Exports",
+    "supplier_gstin": "18QINPB7851Q1Z1",
+    "buyer_name": "Deccan Office Supplies",
+    "buyer_gstin": "27XYYFD9609O1ZB",
+    "invoice_number": "BTE/26-27/0279",
+    "invoice_date": "2026-05-11",
+    "place_of_supply": "27",
+    "reverse_charge": false,
+    "taxable_value": "37676.47",
+    "cgst": "0.00",
+    "sgst": "0.00",
+    "igst": "6616.90",
+    "cess": "0.00",
+    "round_off": "-0.37",
+    "total": "44293.00",
+    "line_items": [
+      {
+        "description": "Hex bolt M10 x 50 (box of 100)",
+        "hsn_sac": "7318",
+        "quantity": 25,
+        "unit_price": "917.60",
+        "taxable_value": "22940.00",
+        "gst_rate": 18.0
+      },
+      {
+        "description": "Cordless drill 18V",
+        "hsn_sac": "8467",
+        "quantity": 1,
+        "unit_price": "5704.77",
+        "taxable_value": "5704.77",
+        "gst_rate": 18.0
+      },
+      {
+        "description": "MS steel rod 12 mm",
+        "hsn_sac": "7214",
+        "quantity": 1,
+        "unit_price": "6283.90",
+        "taxable_value": "6283.90",
+        "gst_rate": 18.0
+      },
+      {
+        "description": "A4 copier paper 75 GSM (ream)",
+        "hsn_sac": "4802",
+        "quantity": 10,
+        "unit_price": "274.78",
+        "taxable_value": "2747.80",
+        "gst_rate": 12.0
+      }
+    ]
+  },
+  "planted_errors": [],
+  "planted_error_descriptions": [],
+  "duplicate_of": null
+}

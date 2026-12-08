@@ -1,0 +1,37 @@
+{
+  "sample_id": "S086",
+  "file": "invoices/kaveri-hardware-mart-pvt-ltd/S086.jpg",
+  "format": "image",
+  "layout": "boxed",
+  "client_gstin": "29DKQPK1681H1ZM",
+  "fields": {
+    "supplier_name": "Brahmaputra Tea Exports",
+    "supplier_gstin": "18QINPB7851Q1Z1",
+    "buyer_name": "Kaveri Hardware Mart Pvt Ltd",
+    "buyer_gstin": "29DKQPK1681H1ZM",
+    "invoice_number": "BTE/26-27/0319",
+    "invoice_date": "2026-10-14",
+    "place_of_supply": "29",
+    "reverse_charge": false,
+    "taxable_value": "115214.00",
+    "cgst": "0.00",
+    "sgst": "0.00",
+    "igst": "20738.52",
+    "cess": "0.00",
+    "round_off": "0.48",
+    "total": "135953.00",
+    "line_items": [
+      {
+        "description": "Copper wire 2.5 sq mm (90 m coil)",
+        "hsn_sac": "8544",
+        "quantity": 50,
+        "unit_price": "2304.28",
+        "taxable_value": "115214.00",
+        "gst_rate": 18.0
+      }
+    ]
+  },
+  "planted_errors": [],
+  "planted_error_descriptions": [],
+  "duplicate_of": null
+}

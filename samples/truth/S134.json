@@ -1,0 +1,65 @@
+{
+  "sample_id": "S134",
+  "file": "invoices/deccan-office-supplies/S134.pdf",
+  "format": "pdf",
+  "layout": "boxed",
+  "client_gstin": "27XYYFD9609O1ZB",
+  "fields": {
+    "supplier_name": "Golconda IT Services",
+    "supplier_gstin": "36CMSPG8166D1ZO",
+    "buyer_name": "Deccan Office Supplies",
+    "buyer_gstin": "27XYYFD9609O1ZB",
+    "invoice_number": "GIS/26-27/0212",
+    "invoice_date": "2026-07-13",
+    "place_of_supply": "27",
+    "reverse_charge": false,
+    "taxable_value": "30277.33",
+    "cgst": "0.00",
+    "sgst": "0.00",
+    "igst": "4819.20",
+    "cess": "0.00",
+    "round_off": "0.47",
+    "total": "35097.00",
+    "line_items": [
+      {
+        "description": "Assam CTC tea (per kg)",
+        "hsn_sac": "0902",
+        "quantity": 20,
+        "unit_price": "242.01",
+        "taxable_value": "4840.20",
+        "gst_rate": 5.0
+      },
+      {
+        "description": "Cordless drill 18V",
+        "hsn_sac": "8467",
+        "quantity": 2,
+        "unit_price": "5974.43",
+        "taxable_value": "20948.86",
+        "gst_rate": 18.0
+      },
+      {
+        "description": "Corrugated carton 5-ply",
+        "hsn_sac": "4819",
+        "quantity": 1,
+        "unit_price": "24.77",
+        "taxable_value": "24.77",
+        "gst_rate": 12.0
+      },
+      {
+        "description": "Hex bolt M10 x 50 (box of 100)",
+        "hsn_sac": "7318",
+        "quantity": 5,
+        "unit_price": "892.70",
+        "taxable_value": "4463.50",
+        "gst_rate": 18.0
+      }
+    ]
+  },
+  "planted_errors": [
+    "line_total_mismatch"
+  ],
+  "planted_error_descriptions": [
+    "A line amount is not quantity times unit price."
+  ],
+  "duplicate_of": null
+}

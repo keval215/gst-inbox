@@ -1,0 +1,57 @@
+{
+  "sample_id": "S096",
+  "file": "invoices/deccan-office-supplies/S096.pdf",
+  "format": "pdf",
+  "layout": "classic",
+  "client_gstin": "27XYYFD9609O1ZB",
+  "fields": {
+    "supplier_name": "Hooghly Jute Products",
+    "supplier_gstin": "19QZAPH3678Y1ZR",
+    "buyer_name": "Deccan Office Supplies",
+    "buyer_gstin": "27XYYFD9609O1ZB",
+    "invoice_number": "HJP/26-27/0303",
+    "invoice_date": "2026-04-03",
+    "place_of_supply": "27",
+    "reverse_charge": false,
+    "taxable_value": "3102.76",
+    "cgst": "269.50",
+    "sgst": "269.51",
+    "igst": "0.00",
+    "cess": "0.00",
+    "round_off": "0.23",
+    "total": "3642.00",
+    "line_items": [
+      {
+        "description": "PVC granules (per kg)",
+        "hsn_sac": "3904",
+        "quantity": 20,
+        "unit_price": "138.90",
+        "taxable_value": "2778.00",
+        "gst_rate": 18.0
+      },
+      {
+        "description": "A4 copier paper 75 GSM (ream)",
+        "hsn_sac": "4802",
+        "quantity": 1,
+        "unit_price": "297.21",
+        "taxable_value": "297.21",
+        "gst_rate": 12.0
+      },
+      {
+        "description": "Corrugated carton 5-ply",
+        "hsn_sac": "4819",
+        "quantity": 1,
+        "unit_price": "27.55",
+        "taxable_value": "27.55",
+        "gst_rate": 12.0
+      }
+    ]
+  },
+  "planted_errors": [
+    "wrong_tax_type"
+  ],
+  "planted_error_descriptions": [
+    "IGST charged although supplier state equals place of supply (or CGST+SGST on an inter-state supply)."
+  ],
+  "duplicate_of": null
+}

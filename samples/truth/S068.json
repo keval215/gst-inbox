@@ -1,0 +1,41 @@
+{
+  "sample_id": "S068",
+  "file": "invoices/kaveri-hardware-mart-pvt-ltd/S068.pdf",
+  "format": "pdf",
+  "layout": "compact",
+  "client_gstin": "29DKQPK1681H1ZM",
+  "fields": {
+    "supplier_name": "Tungabhadra Tools",
+    "supplier_gstin": "29KCRPT4786J1Z5",
+    "buyer_name": "Kaveri Hardware Mart Pvt Ltd",
+    "buyer_gstin": "29DKQPK1681H1ZM",
+    "invoice_number": "TT/26-27/0274",
+    "invoice_date": "2026-10-06",
+    "place_of_supply": "29",
+    "reverse_charge": false,
+    "taxable_value": "3249.36",
+    "cgst": "81.23",
+    "sgst": "181.23",
+    "igst": "0.00",
+    "cess": "0.00",
+    "round_off": "0.18",
+    "total": "3512.00",
+    "line_items": [
+      {
+        "description": "Assam CTC tea (per kg)",
+        "hsn_sac": "0902",
+        "quantity": 12,
+        "unit_price": "270.78",
+        "taxable_value": "3249.36",
+        "gst_rate": 5.0
+      }
+    ]
+  },
+  "planted_errors": [
+    "tax_split_mismatch"
+  ],
+  "planted_error_descriptions": [
+    "CGST and SGST are not equal on an intra-state invoice."
+  ],
+  "duplicate_of": null
+}

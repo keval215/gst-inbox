@@ -1,0 +1,73 @@
+{
+  "sample_id": "S129",
+  "file": "invoices/deccan-office-supplies/S129.jpg",
+  "format": "image",
+  "layout": "compact",
+  "client_gstin": "27XYYFD9609O1ZB",
+  "fields": {
+    "supplier_name": "Yamuna Paper Mills",
+    "supplier_gstin": "09OEUPY9460J1ZU",
+    "buyer_name": "Deccan Office Supplies",
+    "buyer_gstin": "27XYYFD9609O1ZB",
+    "invoice_number": "YPM/26-27/0297",
+    "invoice_date": "2026-10-28",
+    "place_of_supply": "27",
+    "reverse_charge": false,
+    "taxable_value": "2710975.19",
+    "cgst": "0.00",
+    "sgst": "0.00",
+    "igst": "486787.49",
+    "cess": "0.00",
+    "round_off": "0.32",
+    "total": "3197763.00",
+    "line_items": [
+      {
+        "description": "MS steel rod 12 mm",
+        "hsn_sac": "7214",
+        "quantity": 100,
+        "unit_price": "6721.21",
+        "taxable_value": "672121.00",
+        "gst_rate": 18.0
+      },
+      {
+        "description": "Software support, monthly",
+        "hsn_sac": "998314",
+        "quantity": 50,
+        "unit_price": "40382.42",
+        "taxable_value": "2019121.00",
+        "gst_rate": 18.0
+      },
+      {
+        "description": "LED panel light 18W",
+        "hsn_sac": "9405",
+        "quantity": 20,
+        "unit_price": "770.36",
+        "taxable_value": "15407.20",
+        "gst_rate": 12.0
+      },
+      {
+        "description": "Jute sacking bag",
+        "hsn_sac": "6305",
+        "quantity": 1,
+        "unit_price": "57.91",
+        "taxable_value": "57.91",
+        "gst_rate": 5.0
+      },
+      {
+        "description": "A4 copier paper 75 GSM (ream)",
+        "hsn_sac": "4802",
+        "quantity": 12,
+        "unit_price": "272.34",
+        "taxable_value": "4268.08",
+        "gst_rate": 12.0
+      }
+    ]
+  },
+  "planted_errors": [
+    "line_total_mismatch"
+  ],
+  "planted_error_descriptions": [
+    "A line amount is not quantity times unit price."
+  ],
+  "duplicate_of": null
+}

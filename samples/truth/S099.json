@@ -1,0 +1,49 @@
+{
+  "sample_id": "S099",
+  "file": "invoices/sabarmati-textiles-llp/S099.pdf",
+  "format": "pdf",
+  "layout": "classic",
+  "client_gstin": "24TTRFS9380R1ZD",
+  "fields": {
+    "supplier_name": "Konkan Packaging Co.",
+    "supplier_gstin": "27DOAPK8032V1Z6",
+    "buyer_name": "Sabarmati Textiles LLP",
+    "buyer_gstin": "24TTRFS9380R1ZD",
+    "invoice_number": "KPC/26-27/0204",
+    "invoice_date": "2026-07-21",
+    "place_of_supply": "24",
+    "reverse_charge": false,
+    "taxable_value": "3206.40",
+    "cgst": "0.00",
+    "sgst": "0.00",
+    "igst": "223.28",
+    "cess": "0.00",
+    "round_off": "0.32",
+    "total": "3430.00",
+    "line_items": [
+      {
+        "description": "Caustic soda flakes (per kg)",
+        "hsn_sac": "2815",
+        "quantity": 20,
+        "unit_price": "44.97",
+        "taxable_value": "899.40",
+        "gst_rate": 18.0
+      },
+      {
+        "description": "Corrugated carton 5-ply",
+        "hsn_sac": "4819",
+        "quantity": 100,
+        "unit_price": "23.07",
+        "taxable_value": "2307.00",
+        "gst_rate": 12.0
+      }
+    ]
+  },
+  "planted_errors": [
+    "tax_amount_mismatch"
+  ],
+  "planted_error_descriptions": [
+    "Tax amount does not match taxable value times the printed GST rate."
+  ],
+  "duplicate_of": null
+}

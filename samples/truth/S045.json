@@ -1,0 +1,45 @@
+{
+  "sample_id": "S045",
+  "file": "invoices/deccan-office-supplies/S045.jpg",
+  "format": "image",
+  "layout": "boxed",
+  "client_gstin": "27XYYFD9609O1ZB",
+  "fields": {
+    "supplier_name": "Golconda IT Services",
+    "supplier_gstin": "36CMSPG8166D1ZO",
+    "buyer_name": "Deccan Office Supplies",
+    "buyer_gstin": "27XYYFD9609O1ZB",
+    "invoice_number": "GIS/26-27/0184",
+    "invoice_date": "2026-11-25",
+    "place_of_supply": "27",
+    "reverse_charge": false,
+    "taxable_value": "11572.09",
+    "cgst": "0.00",
+    "sgst": "0.00",
+    "igst": "2082.98",
+    "cess": "0.00",
+    "round_off": "-0.07",
+    "total": "13655.00",
+    "line_items": [
+      {
+        "description": "Caustic soda flakes (per kg)",
+        "hsn_sac": "2815",
+        "quantity": 5,
+        "unit_price": "45.73",
+        "taxable_value": "228.65",
+        "gst_rate": 18.0
+      },
+      {
+        "description": "MS steel rod 12 mm",
+        "hsn_sac": "7214",
+        "quantity": 2,
+        "unit_price": "5671.72",
+        "taxable_value": "11343.44",
+        "gst_rate": 18.0
+      }
+    ]
+  },
+  "planted_errors": [],
+  "planted_error_descriptions": [],
+  "duplicate_of": null
+}

@@ -1,0 +1,69 @@
+{
+  "sample_id": "S133",
+  "file": "invoices/sabarmati-textiles-llp/S133.jpg",
+  "format": "image",
+  "layout": "boxed",
+  "client_gstin": "24TTRFS9380R1ZD",
+  "fields": {
+    "supplier_name": "Saurashtra Chemicals",
+    "supplier_gstin": "24EBWPS1680W1Z6",
+    "buyer_name": "Sabarmati Textiles LLP",
+    "buyer_gstin": "24TTRFS9380R1ZD",
+    "invoice_number": "SC/26-27/0152",
+    "invoice_date": "2026-07-31",
+    "place_of_supply": "24",
+    "reverse_charge": false,
+    "taxable_value": "336197.95",
+    "cgst": "29413.61",
+    "sgst": "29413.61",
+    "igst": "0.00",
+    "cess": "0.00",
+    "round_off": "-0.17",
+    "total": "395025.00",
+    "line_items": [
+      {
+        "description": "LED panel light 18W",
+        "hsn_sac": "9405",
+        "quantity": 50,
+        "unit_price": "537.37",
+        "taxable_value": "26868.50",
+        "gst_rate": 12.0
+      },
+      {
+        "description": "MS steel rod 12 mm",
+        "hsn_sac": "7214",
+        "quantity": 50,
+        "unit_price": "6060.52",
+        "taxable_value": "303026.00",
+        "gst_rate": 18.0
+      },
+      {
+        "description": "Corrugated carton 5-ply",
+        "hsn_sac": "4819",
+        "quantity": 25,
+        "unit_price": "25.82",
+        "taxable_value": "645.50",
+        "gst_rate": 12.0
+      },
+      {
+        "description": "Copper wire 2.5 sq mm (90 m coil)",
+        "hsn_sac": "8544",
+        "quantity": 2,
+        "unit_price": "2684.49",
+        "taxable_value": "5368.98",
+        "gst_rate": 18.0
+      },
+      {
+        "description": "Assam CTC tea (per kg)",
+        "hsn_sac": "0902",
+        "quantity": 1,
+        "unit_price": "288.97",
+        "taxable_value": "288.97",
+        "gst_rate": 5.0
+      }
+    ]
+  },
+  "planted_errors": [],
+  "planted_error_descriptions": [],
+  "duplicate_of": null
+}

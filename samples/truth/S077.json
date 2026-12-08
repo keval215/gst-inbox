@@ -1,0 +1,69 @@
+{
+  "sample_id": "S077",
+  "file": "invoices/sabarmati-textiles-llp/S077.pdf",
+  "format": "pdf",
+  "layout": "boxed",
+  "client_gstin": "24TTRFS9380R1ZD",
+  "fields": {
+    "supplier_name": "Hooghly Jute Products",
+    "supplier_gstin": "19QZAPH3678Y1ZR",
+    "buyer_name": "Sabarmati Textiles LLP",
+    "buyer_gstin": "24TTRFS9380R1ZD",
+    "invoice_number": "HJP/26-27/0286",
+    "invoice_date": "2026-10-08",
+    "place_of_supply": "24",
+    "reverse_charge": false,
+    "taxable_value": "244951.20",
+    "cgst": "0.00",
+    "sgst": "0.00",
+    "igst": "42205.94",
+    "cess": "0.00",
+    "round_off": "-0.14",
+    "total": "287157.00",
+    "line_items": [
+      {
+        "description": "Cordless drill 18V",
+        "hsn_sac": "8467",
+        "quantity": 20,
+        "unit_price": "7361.64",
+        "taxable_value": "147232.80",
+        "gst_rate": 18.0
+      },
+      {
+        "description": "MS steel rod 12 mm",
+        "hsn_sac": "7214",
+        "quantity": 12,
+        "unit_price": "5663.29",
+        "taxable_value": "67959.48",
+        "gst_rate": 18.0
+      },
+      {
+        "description": "A4 copier paper 75 GSM (ream)",
+        "hsn_sac": "4802",
+        "quantity": 100,
+        "unit_price": "283.34",
+        "taxable_value": "28334.00",
+        "gst_rate": 12.0
+      },
+      {
+        "description": "Jute sacking bag",
+        "hsn_sac": "6305",
+        "quantity": 10,
+        "unit_price": "52.87",
+        "taxable_value": "528.70",
+        "gst_rate": 5.0
+      },
+      {
+        "description": "Assam CTC tea (per kg)",
+        "hsn_sac": "0902",
+        "quantity": 3,
+        "unit_price": "298.74",
+        "taxable_value": "896.22",
+        "gst_rate": 5.0
+      }
+    ]
+  },
+  "planted_errors": [],
+  "planted_error_descriptions": [],
+  "duplicate_of": null
+}

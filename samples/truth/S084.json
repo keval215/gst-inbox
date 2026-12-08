@@ -1,0 +1,69 @@
+{
+  "sample_id": "S084",
+  "file": "invoices/deccan-office-supplies/S084.pdf",
+  "format": "pdf",
+  "layout": "boxed",
+  "client_gstin": "27XYYFD9609O1ZB",
+  "fields": {
+    "supplier_name": "Western Ghats Printing Press",
+    "supplier_gstin": "30RIRFW5040R1ZN",
+    "buyer_name": "Deccan Office Supplies",
+    "buyer_gstin": "27XYYFD9609O1ZB",
+    "invoice_number": "WGP/26-27/0208",
+    "invoice_date": "2026-06-07",
+    "place_of_supply": "27",
+    "reverse_charge": false,
+    "taxable_value": "85978.30",
+    "cgst": "0.00",
+    "sgst": "0.00",
+    "igst": "16863.45",
+    "cess": "0.00",
+    "round_off": "0.25",
+    "total": "102842.00",
+    "line_items": [
+      {
+        "description": "Portland cement 53 grade (bag)",
+        "hsn_sac": "2523",
+        "quantity": 50,
+        "unit_price": "436.19",
+        "taxable_value": "21809.50",
+        "gst_rate": 28.0
+      },
+      {
+        "description": "MS steel rod 12 mm",
+        "hsn_sac": "7214",
+        "quantity": 5,
+        "unit_price": "6761.08",
+        "taxable_value": "33805.40",
+        "gst_rate": 18.0
+      },
+      {
+        "description": "Jute sacking bag",
+        "hsn_sac": "6305",
+        "quantity": 5,
+        "unit_price": "56.83",
+        "taxable_value": "284.15",
+        "gst_rate": 5.0
+      },
+      {
+        "description": "Hex bolt M10 x 50 (box of 100)",
+        "hsn_sac": "7318",
+        "quantity": 25,
+        "unit_price": "698.73",
+        "taxable_value": "17468.25",
+        "gst_rate": 18.0
+      },
+      {
+        "description": "LED panel light 18W",
+        "hsn_sac": "9405",
+        "quantity": 25,
+        "unit_price": "504.44",
+        "taxable_value": "12611.00",
+        "gst_rate": 12.0
+      }
+    ]
+  },
+  "planted_errors": [],
+  "planted_error_descriptions": [],
+  "duplicate_of": null
+}

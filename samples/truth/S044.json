@@ -1,0 +1,57 @@
+{
+  "sample_id": "S044",
+  "file": "invoices/kaveri-hardware-mart-pvt-ltd/S044.pdf",
+  "format": "pdf",
+  "layout": "boxed",
+  "client_gstin": "29DKQPK1681H1ZM",
+  "fields": {
+    "supplier_name": "Aravalli Cement Traders",
+    "supplier_gstin": "08NQZPA8045M1Z2",
+    "buyer_name": "Kaveri Hardware Mart Pvt Ltd",
+    "buyer_gstin": "29DKQPK1681H1ZM",
+    "invoice_number": "ACT/26-27/0167",
+    "invoice_date": "2026-04-22",
+    "place_of_supply": "29",
+    "reverse_charge": false,
+    "taxable_value": "244846.64",
+    "cgst": "0.00",
+    "sgst": "0.00",
+    "igst": "44020.58",
+    "cess": "0.00",
+    "round_off": "-0.22",
+    "total": "288867.00",
+    "line_items": [
+      {
+        "description": "A4 copier paper 75 GSM (ream)",
+        "hsn_sac": "4802",
+        "quantity": 3,
+        "unit_price": "287.88",
+        "taxable_value": "863.64",
+        "gst_rate": 12.0
+      },
+      {
+        "description": "Printing of brochures (per 100)",
+        "hsn_sac": "998912",
+        "quantity": 100,
+        "unit_price": "1051.63",
+        "taxable_value": "105163.00",
+        "gst_rate": 18.0
+      },
+      {
+        "description": "MS steel rod 12 mm",
+        "hsn_sac": "7214",
+        "quantity": 20,
+        "unit_price": "6941.00",
+        "taxable_value": "138820.00",
+        "gst_rate": 18.0
+      }
+    ]
+  },
+  "planted_errors": [
+    "gstin_checksum"
+  ],
+  "planted_error_descriptions": [
+    "Supplier GSTIN has a wrong check character."
+  ],
+  "duplicate_of": null
+}

@@ -1,0 +1,41 @@
+{
+  "sample_id": "S103",
+  "file": "invoices/sabarmati-textiles-llp/S103.pdf",
+  "format": "pdf",
+  "layout": "boxed",
+  "client_gstin": "24TTRFS9380R1ZD",
+  "fields": {
+    "supplier_name": "Coromandel Fasteners",
+    "supplier_gstin": "33AWLFC7554N1ZP",
+    "buyer_name": "Sabarmati Textiles LLP",
+    "buyer_gstin": "24TTRFS9380R1ZD",
+    "invoice_number": "CF/26-27/0241",
+    "invoice_date": "2026-09-30",
+    "place_of_supply": "24",
+    "reverse_charge": false,
+    "taxable_value": "21492.60",
+    "cgst": "0.00",
+    "sgst": "0.00",
+    "igst": "2579.11",
+    "cess": "0.00",
+    "round_off": "0.29",
+    "total": "24072.00",
+    "line_items": [
+      {
+        "description": "Office chair, mesh back",
+        "hsn_sac": "9401",
+        "quantity": 5,
+        "unit_price": "4298.52",
+        "taxable_value": "21492.60",
+        "gst_rate": 18.0
+      }
+    ]
+  },
+  "planted_errors": [
+    "tax_amount_mismatch"
+  ],
+  "planted_error_descriptions": [
+    "Tax amount does not match taxable value times the printed GST rate."
+  ],
+  "duplicate_of": null
+}

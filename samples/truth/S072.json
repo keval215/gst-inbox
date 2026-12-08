@@ -1,0 +1,45 @@
+{
+  "sample_id": "S072",
+  "file": "invoices/sabarmati-textiles-llp/S072.jpg",
+  "format": "image",
+  "layout": "compact",
+  "client_gstin": "24TTRFS9380R1ZD",
+  "fields": {
+    "supplier_name": "Yamuna Paper Mills",
+    "supplier_gstin": "09OEUPY9460J1ZU",
+    "buyer_name": "Sabarmati Textiles LLP",
+    "buyer_gstin": "24TTRFS9380R1ZD",
+    "invoice_number": "YPM/26-27/0273",
+    "invoice_date": "2026-10-12",
+    "place_of_supply": "24",
+    "reverse_charge": false,
+    "taxable_value": "319340.85",
+    "cgst": "0.00",
+    "sgst": "0.00",
+    "igst": "57481.35",
+    "cess": "0.00",
+    "round_off": "-0.20",
+    "total": "376822.00",
+    "line_items": [
+      {
+        "description": "Office chair, mesh back",
+        "hsn_sac": "9401",
+        "quantity": 1,
+        "unit_price": "4109.35",
+        "taxable_value": "4109.35",
+        "gst_rate": 18.0
+      },
+      {
+        "description": "Cordless drill 18V",
+        "hsn_sac": "8467",
+        "quantity": 50,
+        "unit_price": "6304.63",
+        "taxable_value": "315231.50",
+        "gst_rate": 18.0
+      }
+    ]
+  },
+  "planted_errors": [],
+  "planted_error_descriptions": [],
+  "duplicate_of": null
+}

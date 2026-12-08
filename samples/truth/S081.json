@@ -1,0 +1,53 @@
+{
+  "sample_id": "S081",
+  "file": "invoices/deccan-office-supplies/S081.pdf",
+  "format": "pdf",
+  "layout": "classic",
+  "client_gstin": "27XYYFD9609O1ZB",
+  "fields": {
+    "supplier_name": "Brahmaputra Tea Exports",
+    "supplier_gstin": "18QINPB7851Q1Z1",
+    "buyer_name": "Deccan Office Supplies",
+    "buyer_gstin": "27XYYFD9609O1ZB",
+    "invoice_number": "BTE/26-27/0311",
+    "invoice_date": "2026-10-15",
+    "place_of_supply": "27",
+    "reverse_charge": false,
+    "taxable_value": "180390.22",
+    "cgst": "0.00",
+    "sgst": "0.00",
+    "igst": "32470.24",
+    "cess": "0.00",
+    "round_off": "-0.46",
+    "total": "212860.00",
+    "line_items": [
+      {
+        "description": "Cordless drill 18V",
+        "hsn_sac": "8467",
+        "quantity": 10,
+        "unit_price": "7683.13",
+        "taxable_value": "76831.30",
+        "gst_rate": 18.0
+      },
+      {
+        "description": "Office chair, mesh back",
+        "hsn_sac": "9401",
+        "quantity": 1,
+        "unit_price": "4419.92",
+        "taxable_value": "4419.92",
+        "gst_rate": 18.0
+      },
+      {
+        "description": "Software support, monthly",
+        "hsn_sac": "998314",
+        "quantity": 5,
+        "unit_price": "19827.80",
+        "taxable_value": "99139.00",
+        "gst_rate": 18.0
+      }
+    ]
+  },
+  "planted_errors": [],
+  "planted_error_descriptions": [],
+  "duplicate_of": null
+}

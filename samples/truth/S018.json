@@ -1,0 +1,45 @@
+{
+  "sample_id": "S018",
+  "file": "invoices/kaveri-hardware-mart-pvt-ltd/S018.jpg",
+  "format": "image",
+  "layout": "boxed",
+  "client_gstin": "29DKQPK1681H1ZM",
+  "fields": {
+    "supplier_name": "Coromandel Fasteners",
+    "supplier_gstin": "33AWLFC7554N1ZP",
+    "buyer_name": "Kaveri Hardware Mart Pvt Ltd",
+    "buyer_gstin": "29DKQPK1681H1ZM",
+    "invoice_number": "CF/26-27/0213",
+    "invoice_date": "2026-08-11",
+    "place_of_supply": "29",
+    "reverse_charge": false,
+    "taxable_value": "657.96",
+    "cgst": "0.00",
+    "sgst": "0.00",
+    "igst": "94.18",
+    "cess": "0.00",
+    "round_off": "-0.14",
+    "total": "752.00",
+    "line_items": [
+      {
+        "description": "PVC granules (per kg)",
+        "hsn_sac": "3904",
+        "quantity": 2,
+        "unit_price": "126.88",
+        "taxable_value": "253.76",
+        "gst_rate": 18.0
+      },
+      {
+        "description": "Corrugated carton 5-ply",
+        "hsn_sac": "4819",
+        "quantity": 10,
+        "unit_price": "40.42",
+        "taxable_value": "404.20",
+        "gst_rate": 12.0
+      }
+    ]
+  },
+  "planted_errors": [],
+  "planted_error_descriptions": [],
+  "duplicate_of": null
+}

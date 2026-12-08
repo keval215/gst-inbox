@@ -1,0 +1,41 @@
+{
+  "sample_id": "S067",
+  "file": "invoices/sabarmati-textiles-llp/S067.pdf",
+  "format": "pdf",
+  "layout": "compact",
+  "client_gstin": "24TTRFS9380R1ZD",
+  "fields": {
+    "supplier_name": "Narmada Polymers Pvt Ltd",
+    "supplier_gstin": "24ZMXPN1250X1ZA",
+    "buyer_name": "Sabarmati Textiles LLP",
+    "buyer_gstin": "24TTRFS9380R1ZD",
+    "invoice_number": "NPP/26-27/0032",
+    "invoice_date": "2026-05-29",
+    "place_of_supply": "24",
+    "reverse_charge": false,
+    "taxable_value": "467.07",
+    "cgst": "28.02",
+    "sgst": "128.02",
+    "igst": "0.00",
+    "cess": "0.00",
+    "round_off": "-0.11",
+    "total": "623.00",
+    "line_items": [
+      {
+        "description": "LED panel light 18W",
+        "hsn_sac": "9405",
+        "quantity": 1,
+        "unit_price": "467.07",
+        "taxable_value": "467.07",
+        "gst_rate": 12.0
+      }
+    ]
+  },
+  "planted_errors": [
+    "tax_split_mismatch"
+  ],
+  "planted_error_descriptions": [
+    "CGST and SGST are not equal on an intra-state invoice."
+  ],
+  "duplicate_of": null
+}

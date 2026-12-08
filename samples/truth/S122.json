@@ -1,0 +1,65 @@
+{
+  "sample_id": "S122",
+  "file": "invoices/sabarmati-textiles-llp/S122.pdf",
+  "format": "pdf",
+  "layout": "boxed",
+  "client_gstin": "24TTRFS9380R1ZD",
+  "fields": {
+    "supplier_name": "Brahmaputra Tea Exports",
+    "supplier_gstin": "18QINPB7851Q1Z1",
+    "buyer_name": "Sabarmati Textiles LLP",
+    "buyer_gstin": "24TTRFS9380R1ZD",
+    "invoice_number": "BTE/26-27/0275",
+    "invoice_date": "2026-08-19",
+    "place_of_supply": "24",
+    "reverse_charge": false,
+    "taxable_value": "58251.25",
+    "cgst": "0.00",
+    "sgst": "0.00",
+    "igst": "7042.09",
+    "cess": "0.00",
+    "round_off": "-0.34",
+    "total": "65293.00",
+    "line_items": [
+      {
+        "description": "Corrugated carton 5-ply",
+        "hsn_sac": "4819",
+        "quantity": 1,
+        "unit_price": "44.55",
+        "taxable_value": "44.55",
+        "gst_rate": 12.0
+      },
+      {
+        "description": "PVC granules (per kg)",
+        "hsn_sac": "3904",
+        "quantity": 25,
+        "unit_price": "98.94",
+        "taxable_value": "2473.50",
+        "gst_rate": 18.0
+      },
+      {
+        "description": "Jute sacking bag",
+        "hsn_sac": "6305",
+        "quantity": 20,
+        "unit_price": "68.91",
+        "taxable_value": "1378.20",
+        "gst_rate": 5.0
+      },
+      {
+        "description": "LED panel light 18W",
+        "hsn_sac": "9405",
+        "quantity": 100,
+        "unit_price": "543.55",
+        "taxable_value": "54355.00",
+        "gst_rate": 12.0
+      }
+    ]
+  },
+  "planted_errors": [
+    "duplicate"
+  ],
+  "planted_error_descriptions": [
+    "Same supplier GSTIN and invoice number as an earlier invoice for this client."
+  ],
+  "duplicate_of": "S004"
+}

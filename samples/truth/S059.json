@@ -1,0 +1,45 @@
+{
+  "sample_id": "S059",
+  "file": "invoices/sabarmati-textiles-llp/S059.jpg",
+  "format": "image",
+  "layout": "compact",
+  "client_gstin": "24TTRFS9380R1ZD",
+  "fields": {
+    "supplier_name": "Hooghly Jute Products",
+    "supplier_gstin": "19QZAPH3678Y1ZR",
+    "buyer_name": "Sabarmati Textiles LLP",
+    "buyer_gstin": "24TTRFS9380R1ZD",
+    "invoice_number": "HJP/26-27/0277",
+    "invoice_date": "2026-07-16",
+    "place_of_supply": "24",
+    "reverse_charge": false,
+    "taxable_value": "915.93",
+    "cgst": "0.00",
+    "sgst": "0.00",
+    "igst": "159.41",
+    "cess": "0.00",
+    "round_off": "-0.34",
+    "total": "1075.00",
+    "line_items": [
+      {
+        "description": "Jute sacking bag",
+        "hsn_sac": "6305",
+        "quantity": 1,
+        "unit_price": "41.96",
+        "taxable_value": "41.96",
+        "gst_rate": 5.0
+      },
+      {
+        "description": "Hex bolt M10 x 50 (box of 100)",
+        "hsn_sac": "7318",
+        "quantity": 1,
+        "unit_price": "873.97",
+        "taxable_value": "873.97",
+        "gst_rate": 18.0
+      }
+    ]
+  },
+  "planted_errors": [],
+  "planted_error_descriptions": [],
+  "duplicate_of": null
+}

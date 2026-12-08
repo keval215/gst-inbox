@@ -1,0 +1,57 @@
+{
+  "sample_id": "S012",
+  "file": "invoices/deccan-office-supplies/S012.jpg",
+  "format": "image",
+  "layout": "compact",
+  "client_gstin": "27XYYFD9609O1ZB",
+  "fields": {
+    "supplier_name": "Golconda IT Services",
+    "supplier_gstin": "36CMSPG8166D1ZO",
+    "buyer_name": "Deccan Office Supplies",
+    "buyer_gstin": "27XYYFD9609O1ZB",
+    "invoice_number": "GIS/26-27/0182",
+    "invoice_date": "2026-07-25",
+    "place_of_supply": "27",
+    "reverse_charge": false,
+    "taxable_value": "50531.32",
+    "cgst": "0.00",
+    "sgst": "0.00",
+    "igst": "9095.64",
+    "cess": "0.00",
+    "round_off": "0.04",
+    "total": "59627.00",
+    "line_items": [
+      {
+        "description": "PVC granules (per kg)",
+        "hsn_sac": "3904",
+        "quantity": 50,
+        "unit_price": "108.98",
+        "taxable_value": "5449.00",
+        "gst_rate": 18.0
+      },
+      {
+        "description": "Cordless drill 18V",
+        "hsn_sac": "8467",
+        "quantity": 2,
+        "unit_price": "7899.91",
+        "taxable_value": "15799.82",
+        "gst_rate": 18.0
+      },
+      {
+        "description": "Printing of brochures (per 100)",
+        "hsn_sac": "998912",
+        "quantity": 25,
+        "unit_price": "1171.30",
+        "taxable_value": "29282.50",
+        "gst_rate": 18.0
+      }
+    ]
+  },
+  "planted_errors": [
+    "duplicate"
+  ],
+  "planted_error_descriptions": [
+    "Same supplier GSTIN and invoice number as an earlier invoice for this client."
+  ],
+  "duplicate_of": "S003"
+}

@@ -1,0 +1,73 @@
+{
+  "sample_id": "S071",
+  "file": "invoices/kaveri-hardware-mart-pvt-ltd/S071.pdf",
+  "format": "pdf",
+  "layout": "boxed",
+  "client_gstin": "29DKQPK1681H1ZM",
+  "fields": {
+    "supplier_name": "Yamuna Paper Mills",
+    "supplier_gstin": "09OEUPY9460J1ZU",
+    "buyer_name": "Kaveri Hardware Mart Pvt Ltd",
+    "buyer_gstin": "29DKQPK1681H1ZM",
+    "invoice_number": "YPM/26-27/0269",
+    "invoice_date": "2026-06-17",
+    "place_of_supply": "29",
+    "reverse_charge": false,
+    "taxable_value": "415040.13",
+    "cgst": "0.00",
+    "sgst": "0.00",
+    "igst": "57090.55",
+    "cess": "0.00",
+    "round_off": "0.32",
+    "total": "472131.00",
+    "line_items": [
+      {
+        "description": "PVC granules (per kg)",
+        "hsn_sac": "3904",
+        "quantity": 3,
+        "unit_price": "133.00",
+        "taxable_value": "1399.00",
+        "gst_rate": 18.0
+      },
+      {
+        "description": "Goods transport service",
+        "hsn_sac": "996511",
+        "quantity": 25,
+        "unit_price": "11792.24",
+        "taxable_value": "294806.00",
+        "gst_rate": 12.0
+      },
+      {
+        "description": "Portland cement 53 grade (bag)",
+        "hsn_sac": "2523",
+        "quantity": 2,
+        "unit_price": "373.99",
+        "taxable_value": "747.98",
+        "gst_rate": 28.0
+      },
+      {
+        "description": "Corrugated carton 5-ply",
+        "hsn_sac": "4819",
+        "quantity": 2,
+        "unit_price": "25.95",
+        "taxable_value": "51.90",
+        "gst_rate": 12.0
+      },
+      {
+        "description": "Office chair, mesh back",
+        "hsn_sac": "9401",
+        "quantity": 25,
+        "unit_price": "4721.41",
+        "taxable_value": "118035.25",
+        "gst_rate": 18.0
+      }
+    ]
+  },
+  "planted_errors": [
+    "line_total_mismatch"
+  ],
+  "planted_error_descriptions": [
+    "A line amount is not quantity times unit price."
+  ],
+  "duplicate_of": null
+}

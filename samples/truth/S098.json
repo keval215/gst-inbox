@@ -1,0 +1,49 @@
+{
+  "sample_id": "S098",
+  "file": "invoices/kaveri-hardware-mart-pvt-ltd/S098.jpg",
+  "format": "image",
+  "layout": "classic",
+  "client_gstin": "29DKQPK1681H1ZM",
+  "fields": {
+    "supplier_name": "Golconda IT Services",
+    "supplier_gstin": "36CMSPG8166D1ZO",
+    "buyer_name": "Kaveri Hardware Mart Pvt Ltd",
+    "buyer_gstin": "29DKQPK1681H1ZM",
+    "invoice_number": "GIS/26-27/0198",
+    "invoice_date": "2026-05-13",
+    "place_of_supply": "29",
+    "reverse_charge": false,
+    "taxable_value": "39233.28",
+    "cgst": "0.00",
+    "sgst": "0.00",
+    "igst": "7553.10",
+    "cess": "0.00",
+    "round_off": "-0.38",
+    "total": "47786.00",
+    "line_items": [
+      {
+        "description": "Copper wire 2.5 sq mm (90 m coil)",
+        "hsn_sac": "8544",
+        "quantity": 12,
+        "unit_price": "2860.18",
+        "taxable_value": "34322.16",
+        "gst_rate": 18.0
+      },
+      {
+        "description": "Portland cement 53 grade (bag)",
+        "hsn_sac": "2523",
+        "quantity": 12,
+        "unit_price": "409.26",
+        "taxable_value": "4911.12",
+        "gst_rate": 28.0
+      }
+    ]
+  },
+  "planted_errors": [
+    "wrong_grand_total"
+  ],
+  "planted_error_descriptions": [
+    "Grand total is not taxable value plus taxes plus round-off."
+  ],
+  "duplicate_of": null
+}

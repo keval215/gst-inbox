@@ -1,0 +1,53 @@
+{
+  "sample_id": "S097",
+  "file": "invoices/kaveri-hardware-mart-pvt-ltd/S097.jpg",
+  "format": "image",
+  "layout": "compact",
+  "client_gstin": "29DKQPK1681H1ZM",
+  "fields": {
+    "supplier_name": "Yamuna Paper Mills",
+    "supplier_gstin": "09OEUPY9460J1ZU",
+    "buyer_name": "Kaveri Hardware Mart Pvt Ltd",
+    "buyer_gstin": "29DKQPK1681H1ZM",
+    "invoice_number": "YPM/26-27/0289",
+    "invoice_date": "2026-08-30",
+    "place_of_supply": "29",
+    "reverse_charge": false,
+    "taxable_value": "1542867.60",
+    "cgst": "0.00",
+    "sgst": "0.00",
+    "igst": "191499.71",
+    "cess": "0.00",
+    "round_off": "-0.31",
+    "total": "1734367.00",
+    "line_items": [
+      {
+        "description": "Goods transport service",
+        "hsn_sac": "996511",
+        "quantity": 100,
+        "unit_price": "14369.41",
+        "taxable_value": "1436941.00",
+        "gst_rate": 12.0
+      },
+      {
+        "description": "Office chair, mesh back",
+        "hsn_sac": "9401",
+        "quantity": 25,
+        "unit_price": "4135.12",
+        "taxable_value": "103378.00",
+        "gst_rate": 18.0
+      },
+      {
+        "description": "PVC granules (per kg)",
+        "hsn_sac": "3904",
+        "quantity": 20,
+        "unit_price": "127.43",
+        "taxable_value": "2548.60",
+        "gst_rate": 18.0
+      }
+    ]
+  },
+  "planted_errors": [],
+  "planted_error_descriptions": [],
+  "duplicate_of": null
+}

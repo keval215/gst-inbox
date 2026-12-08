@@ -1,0 +1,49 @@
+{
+  "sample_id": "S104",
+  "file": "invoices/deccan-office-supplies/S104.pdf",
+  "format": "pdf",
+  "layout": "compact",
+  "client_gstin": "27XYYFD9609O1ZB",
+  "fields": {
+    "supplier_name": "Saurashtra Chemicals",
+    "supplier_gstin": "24EBWPS1680W1Z6",
+    "buyer_name": "Deccan Office Supplies",
+    "buyer_gstin": "27XYYFD9609O1ZB",
+    "invoice_number": "SC/26-27/0130",
+    "invoice_date": "2026-09-21",
+    "place_of_supply": "27",
+    "reverse_charge": false,
+    "taxable_value": "19236.00",
+    "cgst": "0.00",
+    "sgst": "0.00",
+    "igst": "5013.16",
+    "cess": "0.00",
+    "round_off": "-0.16",
+    "total": "24249.00",
+    "line_items": [
+      {
+        "description": "Portland cement 53 grade (bag)",
+        "hsn_sac": "2523",
+        "quantity": 20,
+        "unit_price": "395.26",
+        "taxable_value": "16905.20",
+        "gst_rate": 28.0
+      },
+      {
+        "description": "LED panel light 18W",
+        "hsn_sac": "9405",
+        "quantity": 5,
+        "unit_price": "466.16",
+        "taxable_value": "2330.80",
+        "gst_rate": 12.0
+      }
+    ]
+  },
+  "planted_errors": [
+    "line_total_mismatch"
+  ],
+  "planted_error_descriptions": [
+    "A line amount is not quantity times unit price."
+  ],
+  "duplicate_of": null
+}

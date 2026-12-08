@@ -1,0 +1,57 @@
+{
+  "sample_id": "S040",
+  "file": "invoices/deccan-office-supplies/S040.pdf",
+  "format": "pdf",
+  "layout": "classic",
+  "client_gstin": "27XYYFD9609O1ZB",
+  "fields": {
+    "supplier_name": "Golconda IT Services",
+    "supplier_gstin": "36CMSPG8166D1ZO",
+    "buyer_name": "Deccan Office Supplies",
+    "buyer_gstin": "27XYYFD9609O1ZB",
+    "invoice_number": "GIS/26-27/0183",
+    "invoice_date": "2026-05-10",
+    "place_of_supply": "27",
+    "reverse_charge": false,
+    "taxable_value": "22419.82",
+    "cgst": "0.00",
+    "sgst": "0.00",
+    "igst": "2683.82",
+    "cess": "0.00",
+    "round_off": "0.36",
+    "total": "25104.00",
+    "line_items": [
+      {
+        "description": "Hex bolt M10 x 50 (box of 100)",
+        "hsn_sac": "7318",
+        "quantity": 12,
+        "unit_price": "710.20",
+        "taxable_value": "8522.40",
+        "gst_rate": 18.0
+      },
+      {
+        "description": "MS steel rod 12 mm",
+        "hsn_sac": "7214",
+        "quantity": 2,
+        "unit_price": "6901.86",
+        "taxable_value": "13803.72",
+        "gst_rate": 18.0
+      },
+      {
+        "description": "Corrugated carton 5-ply",
+        "hsn_sac": "4819",
+        "quantity": 5,
+        "unit_price": "18.74",
+        "taxable_value": "93.70",
+        "gst_rate": 12.0
+      }
+    ]
+  },
+  "planted_errors": [
+    "tax_amount_mismatch"
+  ],
+  "planted_error_descriptions": [
+    "Tax amount does not match taxable value times the printed GST rate."
+  ],
+  "duplicate_of": null
+}

@@ -1,0 +1,37 @@
+{
+  "sample_id": "S141",
+  "file": "invoices/kaveri-hardware-mart-pvt-ltd/S141.pdf",
+  "format": "pdf",
+  "layout": "classic",
+  "client_gstin": "29DKQPK1681H1ZM",
+  "fields": {
+    "supplier_name": "Narmada Polymers Pvt Ltd",
+    "supplier_gstin": "24ZMXPN1250X1ZA",
+    "buyer_name": "Kaveri Hardware Mart Pvt Ltd",
+    "buyer_gstin": "29DKQPK1681H1ZM",
+    "invoice_number": "NPP/26-27/0061",
+    "invoice_date": "2026-05-24",
+    "place_of_supply": "29",
+    "reverse_charge": false,
+    "taxable_value": "3370.00",
+    "cgst": "0.00",
+    "sgst": "0.00",
+    "igst": "168.50",
+    "cess": "0.00",
+    "round_off": "0.50",
+    "total": "3539.00",
+    "line_items": [
+      {
+        "description": "Jute sacking bag",
+        "hsn_sac": "6305",
+        "quantity": 50,
+        "unit_price": "67.40",
+        "taxable_value": "3370.00",
+        "gst_rate": 5.0
+      }
+    ]
+  },
+  "planted_errors": [],
+  "planted_error_descriptions": [],
+  "duplicate_of": null
+}

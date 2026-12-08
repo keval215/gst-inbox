@@ -1,0 +1,57 @@
+{
+  "sample_id": "S132",
+  "file": "invoices/kaveri-hardware-mart-pvt-ltd/S132.pdf",
+  "format": "pdf",
+  "layout": "compact",
+  "client_gstin": "29DKQPK1681H1ZM",
+  "fields": {
+    "supplier_name": "Indus Office Furniture",
+    "supplier_gstin": "07DUWFI7690W1ZH",
+    "buyer_name": "Kaveri Hardware Mart Pvt Ltd",
+    "buyer_gstin": "29DKQPK1681H1ZM",
+    "invoice_number": "IOF/26-27/0087",
+    "invoice_date": "2026-05-23",
+    "place_of_supply": "29",
+    "reverse_charge": false,
+    "taxable_value": "150709.83",
+    "cgst": "13555.81",
+    "sgst": "13555.82",
+    "igst": "0.00",
+    "cess": "0.00",
+    "round_off": "-0.46",
+    "total": "177821.00",
+    "line_items": [
+      {
+        "description": "Printing of brochures (per 100)",
+        "hsn_sac": "998912",
+        "quantity": 10,
+        "unit_price": "1596.01",
+        "taxable_value": "15960.10",
+        "gst_rate": 18.0
+      },
+      {
+        "description": "A4 copier paper 75 GSM (ream)",
+        "hsn_sac": "4802",
+        "quantity": 1,
+        "unit_price": "268.93",
+        "taxable_value": "268.93",
+        "gst_rate": 12.0
+      },
+      {
+        "description": "MS steel rod 12 mm",
+        "hsn_sac": "7214",
+        "quantity": 20,
+        "unit_price": "6724.04",
+        "taxable_value": "134480.80",
+        "gst_rate": 18.0
+      }
+    ]
+  },
+  "planted_errors": [
+    "wrong_tax_type"
+  ],
+  "planted_error_descriptions": [
+    "IGST charged although supplier state equals place of supply (or CGST+SGST on an inter-state supply)."
+  ],
+  "duplicate_of": null
+}

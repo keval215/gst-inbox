@@ -1,0 +1,45 @@
+{
+  "sample_id": "S079",
+  "file": "invoices/kaveri-hardware-mart-pvt-ltd/S079.jpg",
+  "format": "image",
+  "layout": "classic",
+  "client_gstin": "29DKQPK1681H1ZM",
+  "fields": {
+    "supplier_name": "Tungabhadra Tools",
+    "supplier_gstin": "29KCRPT4786J1Z5",
+    "buyer_name": "Kaveri Hardware Mart Pvt Ltd",
+    "buyer_gstin": "29DKQPK1681H1ZM",
+    "invoice_number": "TT/26-27/0278",
+    "invoice_date": "2026-07-18",
+    "place_of_supply": "29",
+    "reverse_charge": false,
+    "taxable_value": "73695.42",
+    "cgst": "6632.59",
+    "sgst": "6632.59",
+    "igst": "0.00",
+    "cess": "0.00",
+    "round_off": "0.40",
+    "total": "86961.00",
+    "line_items": [
+      {
+        "description": "Copper wire 2.5 sq mm (90 m coil)",
+        "hsn_sac": "8544",
+        "quantity": 3,
+        "unit_price": "2703.14",
+        "taxable_value": "8109.42",
+        "gst_rate": 18.0
+      },
+      {
+        "description": "Hex bolt M10 x 50 (box of 100)",
+        "hsn_sac": "7318",
+        "quantity": 100,
+        "unit_price": "655.86",
+        "taxable_value": "65586.00",
+        "gst_rate": 18.0
+      }
+    ]
+  },
+  "planted_errors": [],
+  "planted_error_descriptions": [],
+  "duplicate_of": null
+}

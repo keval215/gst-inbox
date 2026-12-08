@@ -1,0 +1,49 @@
+{
+  "sample_id": "S146",
+  "file": "invoices/kaveri-hardware-mart-pvt-ltd/S146.jpg",
+  "format": "image",
+  "layout": "classic",
+  "client_gstin": "29DKQPK1681H1ZM",
+  "fields": {
+    "supplier_name": "Coromandel Fasteners",
+    "supplier_gstin": "33AWLFC7554N1ZP",
+    "buyer_name": "Kaveri Hardware Mart Pvt Ltd",
+    "buyer_gstin": "29DKQPK1681H1ZM",
+    "invoice_number": "CF/26-27/0263",
+    "invoice_date": "2026-06-23",
+    "place_of_supply": "29",
+    "reverse_charge": false,
+    "taxable_value": "65912.75",
+    "cgst": "0.00",
+    "sgst": "0.00",
+    "igst": "11864.30",
+    "cess": "0.00",
+    "round_off": "-0.05",
+    "total": "78777.00",
+    "line_items": [
+      {
+        "description": "Caustic soda flakes (per kg)",
+        "hsn_sac": "2815",
+        "quantity": 3,
+        "unit_price": "59.25",
+        "taxable_value": "177.75",
+        "gst_rate": 18.0
+      },
+      {
+        "description": "Hex bolt M10 x 50 (box of 100)",
+        "hsn_sac": "7318",
+        "quantity": 100,
+        "unit_price": "657.35",
+        "taxable_value": "65735.00",
+        "gst_rate": 18.0
+      }
+    ]
+  },
+  "planted_errors": [
+    "wrong_grand_total"
+  ],
+  "planted_error_descriptions": [
+    "Grand total is not taxable value plus taxes plus round-off."
+  ],
+  "duplicate_of": null
+}

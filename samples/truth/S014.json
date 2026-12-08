@@ -1,0 +1,65 @@
+{
+  "sample_id": "S014",
+  "file": "invoices/kaveri-hardware-mart-pvt-ltd/S014.pdf",
+  "format": "pdf",
+  "layout": "compact",
+  "client_gstin": "29DKQPK1681H1ZM",
+  "fields": {
+    "supplier_name": "Sahyadri Steel Works",
+    "supplier_gstin": "27HATCS1814J1ZR",
+    "buyer_name": "Kaveri Hardware Mart Pvt Ltd",
+    "buyer_gstin": "29DKQPK1681H1ZM",
+    "invoice_number": "SSW/26-27/0023",
+    "invoice_date": "2026-08-17",
+    "place_of_supply": "29",
+    "reverse_charge": false,
+    "taxable_value": "1778258.25",
+    "cgst": "0.00",
+    "sgst": "0.00",
+    "igst": "213437.04",
+    "cess": "0.00",
+    "round_off": "-0.29",
+    "total": "1991695.00",
+    "line_items": [
+      {
+        "description": "Goods transport service",
+        "hsn_sac": "996511",
+        "quantity": 100,
+        "unit_price": "16949.75",
+        "taxable_value": "1694975.00",
+        "gst_rate": 12.0
+      },
+      {
+        "description": "Hex bolt M10 x 50 (box of 100)",
+        "hsn_sac": "7318",
+        "quantity": 1,
+        "unit_price": "767.50",
+        "taxable_value": "767.50",
+        "gst_rate": 18.0
+      },
+      {
+        "description": "A4 copier paper 75 GSM (ream)",
+        "hsn_sac": "4802",
+        "quantity": 25,
+        "unit_price": "233.11",
+        "taxable_value": "6827.75",
+        "gst_rate": 12.0
+      },
+      {
+        "description": "LED panel light 18W",
+        "hsn_sac": "9405",
+        "quantity": 100,
+        "unit_price": "756.88",
+        "taxable_value": "75688.00",
+        "gst_rate": 12.0
+      }
+    ]
+  },
+  "planted_errors": [
+    "line_total_mismatch"
+  ],
+  "planted_error_descriptions": [
+    "A line amount is not quantity times unit price."
+  ],
+  "duplicate_of": null
+}

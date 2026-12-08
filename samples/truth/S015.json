@@ -1,0 +1,49 @@
+{
+  "sample_id": "S015",
+  "file": "invoices/deccan-office-supplies/S015.pdf",
+  "format": "pdf",
+  "layout": "compact",
+  "client_gstin": "27XYYFD9609O1ZB",
+  "fields": {
+    "supplier_name": "Yamuna Paper Mills",
+    "supplier_gstin": "09OEUPY9460J1ZU",
+    "buyer_name": "Deccan Office Supplies",
+    "buyer_gstin": "27XYYFD9609O1ZB",
+    "invoice_number": "YPM/26-27/0245",
+    "invoice_date": "2026-09-08",
+    "place_of_supply": "27",
+    "reverse_charge": false,
+    "taxable_value": "13280.77",
+    "cgst": "0.00",
+    "sgst": "0.00",
+    "igst": "1593.69",
+    "cess": "0.00",
+    "round_off": "-0.46",
+    "total": "14874.00",
+    "line_items": [
+      {
+        "description": "Caustic soda flakes (per kg)",
+        "hsn_sac": "2815",
+        "quantity": 3,
+        "unit_price": "62.83",
+        "taxable_value": "188.49",
+        "gst_rate": 18.0
+      },
+      {
+        "description": "MS steel rod 12 mm",
+        "hsn_sac": "7214",
+        "quantity": 2,
+        "unit_price": "6546.14",
+        "taxable_value": "13092.28",
+        "gst_rate": 18.0
+      }
+    ]
+  },
+  "planted_errors": [
+    "tax_amount_mismatch"
+  ],
+  "planted_error_descriptions": [
+    "Tax amount does not match taxable value times the printed GST rate."
+  ],
+  "duplicate_of": null
+}

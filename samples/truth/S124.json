@@ -1,0 +1,73 @@
+{
+  "sample_id": "S124",
+  "file": "invoices/sabarmati-textiles-llp/S124.pdf",
+  "format": "pdf",
+  "layout": "boxed",
+  "client_gstin": "24TTRFS9380R1ZD",
+  "fields": {
+    "supplier_name": "Kaveri Logistics",
+    "supplier_gstin": "29TNPCK7898H1Z5",
+    "buyer_name": "Sabarmati Textiles LLP",
+    "buyer_gstin": "24TTRFS9380R1ZD",
+    "invoice_number": "KL/26-27/0149",
+    "invoice_date": "2026-07-15",
+    "place_of_supply": "24",
+    "reverse_charge": false,
+    "taxable_value": "316740.76",
+    "cgst": "0.00",
+    "sgst": "0.00",
+    "igst": "32637.33",
+    "cess": "0.00",
+    "round_off": "-0.09",
+    "total": "349378.00",
+    "line_items": [
+      {
+        "description": "Assam CTC tea (per kg)",
+        "hsn_sac": "0902",
+        "quantity": 100,
+        "unit_price": "311.80",
+        "taxable_value": "31180.00",
+        "gst_rate": 5.0
+      },
+      {
+        "description": "LED panel light 18W",
+        "hsn_sac": "9405",
+        "quantity": 25,
+        "unit_price": "499.04",
+        "taxable_value": "12476.00",
+        "gst_rate": 12.0
+      },
+      {
+        "description": "Copper wire 2.5 sq mm (90 m coil)",
+        "hsn_sac": "8544",
+        "quantity": 100,
+        "unit_price": "2502.43",
+        "taxable_value": "250243.00",
+        "gst_rate": 18.0
+      },
+      {
+        "description": "Jute sacking bag",
+        "hsn_sac": "6305",
+        "quantity": 100,
+        "unit_price": "46.56",
+        "taxable_value": "4656.00",
+        "gst_rate": 5.0
+      },
+      {
+        "description": "Goods transport service",
+        "hsn_sac": "996511",
+        "quantity": 3,
+        "unit_price": "6061.92",
+        "taxable_value": "18185.76",
+        "gst_rate": 12.0
+      }
+    ]
+  },
+  "planted_errors": [
+    "tax_amount_mismatch"
+  ],
+  "planted_error_descriptions": [
+    "Tax amount does not match taxable value times the printed GST rate."
+  ],
+  "duplicate_of": null
+}

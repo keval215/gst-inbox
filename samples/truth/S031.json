@@ -1,0 +1,69 @@
+{
+  "sample_id": "S031",
+  "file": "invoices/deccan-office-supplies/S031.pdf",
+  "format": "pdf",
+  "layout": "compact",
+  "client_gstin": "27XYYFD9609O1ZB",
+  "fields": {
+    "supplier_name": "Aravalli Cement Traders",
+    "supplier_gstin": "08NQZPA8045M1ZQ",
+    "buyer_name": "Deccan Office Supplies",
+    "buyer_gstin": "27XYYFD9609O1ZB",
+    "invoice_number": "ACT/26-27/0159",
+    "invoice_date": "2026-11-23",
+    "place_of_supply": "27",
+    "reverse_charge": false,
+    "taxable_value": "398230.39",
+    "cgst": "0.00",
+    "sgst": "0.00",
+    "igst": "71681.47",
+    "cess": "0.00",
+    "round_off": "0.14",
+    "total": "469912.00",
+    "line_items": [
+      {
+        "description": "Copper wire 2.5 sq mm (90 m coil)",
+        "hsn_sac": "8544",
+        "quantity": 12,
+        "unit_price": "2765.89",
+        "taxable_value": "33190.68",
+        "gst_rate": 18.0
+      },
+      {
+        "description": "MS steel rod 12 mm",
+        "hsn_sac": "7214",
+        "quantity": 25,
+        "unit_price": "5831.57",
+        "taxable_value": "145789.25",
+        "gst_rate": 18.0
+      },
+      {
+        "description": "Cordless drill 18V",
+        "hsn_sac": "8467",
+        "quantity": 25,
+        "unit_price": "5907.70",
+        "taxable_value": "147692.50",
+        "gst_rate": 18.0
+      },
+      {
+        "description": "PVC granules (per kg)",
+        "hsn_sac": "3904",
+        "quantity": 5,
+        "unit_price": "135.02",
+        "taxable_value": "675.10",
+        "gst_rate": 18.0
+      },
+      {
+        "description": "Software support, monthly",
+        "hsn_sac": "998314",
+        "quantity": 2,
+        "unit_price": "35441.43",
+        "taxable_value": "70882.86",
+        "gst_rate": 18.0
+      }
+    ]
+  },
+  "planted_errors": [],
+  "planted_error_descriptions": [],
+  "duplicate_of": null
+}

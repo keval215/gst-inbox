@@ -1,0 +1,61 @@
+{
+  "sample_id": "S025",
+  "file": "invoices/sabarmati-textiles-llp/S025.pdf",
+  "format": "pdf",
+  "layout": "boxed",
+  "client_gstin": "24TTRFS9380R1ZD",
+  "fields": {
+    "supplier_name": "Yamuna Paper Mills",
+    "supplier_gstin": "09OEUPY9460J1ZU",
+    "buyer_name": "Sabarmati Textiles LLP",
+    "buyer_gstin": "24TTRFS9380R1ZD",
+    "invoice_number": "YPM/26-27/0246",
+    "invoice_date": "2026-11-23",
+    "place_of_supply": "24",
+    "reverse_charge": false,
+    "taxable_value": "172147.05",
+    "cgst": "0.00",
+    "sgst": "0.00",
+    "igst": "31773.73",
+    "cess": "0.00",
+    "round_off": "0.22",
+    "total": "203921.00",
+    "line_items": [
+      {
+        "description": "A4 copier paper 75 GSM (ream)",
+        "hsn_sac": "4802",
+        "quantity": 5,
+        "unit_price": "240.69",
+        "taxable_value": "1203.45",
+        "gst_rate": 12.0
+      },
+      {
+        "description": "MS steel rod 12 mm",
+        "hsn_sac": "7214",
+        "quantity": 10,
+        "unit_price": "7017.68",
+        "taxable_value": "70176.80",
+        "gst_rate": 18.0
+      },
+      {
+        "description": "Hex bolt M10 x 50 (box of 100)",
+        "hsn_sac": "7318",
+        "quantity": 100,
+        "unit_price": "921.72",
+        "taxable_value": "92172.00",
+        "gst_rate": 18.0
+      },
+      {
+        "description": "Portland cement 53 grade (bag)",
+        "hsn_sac": "2523",
+        "quantity": 20,
+        "unit_price": "429.74",
+        "taxable_value": "8594.80",
+        "gst_rate": 28.0
+      }
+    ]
+  },
+  "planted_errors": [],
+  "planted_error_descriptions": [],
+  "duplicate_of": null
+}

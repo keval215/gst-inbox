@@ -1,0 +1,41 @@
+{
+  "sample_id": "S145",
+  "file": "invoices/deccan-office-supplies/S145.pdf",
+  "format": "pdf",
+  "layout": "boxed",
+  "client_gstin": "27XYYFD9609O1ZB",
+  "fields": {
+    "supplier_name": "Konkan Packaging Co.",
+    "supplier_gstin": "27DOAPK8032V1Z6",
+    "buyer_name": "Deccan Office Supplies",
+    "buyer_gstin": "27XYYFD9609O1ZB",
+    "invoice_number": "KPC/26-27/0205",
+    "invoice_date": "2026-08-07",
+    "place_of_supply": "27",
+    "reverse_charge": false,
+    "taxable_value": "843.25",
+    "cgst": "50.60",
+    "sgst": "55.60",
+    "igst": "0.00",
+    "cess": "0.00",
+    "round_off": "-0.45",
+    "total": "949.00",
+    "line_items": [
+      {
+        "description": "Corrugated carton 5-ply",
+        "hsn_sac": "4819",
+        "quantity": 25,
+        "unit_price": "33.73",
+        "taxable_value": "843.25",
+        "gst_rate": 12.0
+      }
+    ]
+  },
+  "planted_errors": [
+    "tax_split_mismatch"
+  ],
+  "planted_error_descriptions": [
+    "CGST and SGST are not equal on an intra-state invoice."
+  ],
+  "duplicate_of": null
+}

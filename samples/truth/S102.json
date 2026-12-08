@@ -1,0 +1,69 @@
+{
+  "sample_id": "S102",
+  "file": "invoices/deccan-office-supplies/S102.jpg",
+  "format": "image",
+  "layout": "compact",
+  "client_gstin": "27XYYFD9609O1ZB",
+  "fields": {
+    "supplier_name": "Hooghly Jute Products",
+    "supplier_gstin": "19QZAPH3678Y1ZR",
+    "buyer_name": "Deccan Office Supplies",
+    "buyer_gstin": "27XYYFD9609O1ZB",
+    "invoice_number": "HJP/26-27/0305",
+    "invoice_date": "2026-10-24",
+    "place_of_supply": "27",
+    "reverse_charge": false,
+    "taxable_value": "74088.34",
+    "cgst": "0.00",
+    "sgst": "0.00",
+    "igst": "13105.90",
+    "cess": "0.00",
+    "round_off": "-0.24",
+    "total": "87194.00",
+    "line_items": [
+      {
+        "description": "Copper wire 2.5 sq mm (90 m coil)",
+        "hsn_sac": "8544",
+        "quantity": 25,
+        "unit_price": "2274.66",
+        "taxable_value": "56866.50",
+        "gst_rate": 18.0
+      },
+      {
+        "description": "Hex bolt M10 x 50 (box of 100)",
+        "hsn_sac": "7318",
+        "quantity": 3,
+        "unit_price": "913.91",
+        "taxable_value": "2741.73",
+        "gst_rate": 18.0
+      },
+      {
+        "description": "Corrugated carton 5-ply",
+        "hsn_sac": "4819",
+        "quantity": 100,
+        "unit_price": "20.69",
+        "taxable_value": "2069.00",
+        "gst_rate": 12.0
+      },
+      {
+        "description": "Assam CTC tea (per kg)",
+        "hsn_sac": "0902",
+        "quantity": 3,
+        "unit_price": "271.43",
+        "taxable_value": "814.29",
+        "gst_rate": 5.0
+      },
+      {
+        "description": "MS steel rod 12 mm",
+        "hsn_sac": "7214",
+        "quantity": 2,
+        "unit_price": "5798.41",
+        "taxable_value": "11596.82",
+        "gst_rate": 18.0
+      }
+    ]
+  },
+  "planted_errors": [],
+  "planted_error_descriptions": [],
+  "duplicate_of": null
+}

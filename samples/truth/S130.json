@@ -1,0 +1,37 @@
+{
+  "sample_id": "S130",
+  "file": "invoices/sabarmati-textiles-llp/S130.pdf",
+  "format": "pdf",
+  "layout": "compact",
+  "client_gstin": "24TTRFS9380R1ZD",
+  "fields": {
+    "supplier_name": "Golconda IT Services",
+    "supplier_gstin": "36CMSPG8166D1ZO",
+    "buyer_name": "Sabarmati Textiles LLP",
+    "buyer_gstin": "24TTRFS9380R1ZD",
+    "invoice_number": "GIS/26-27/0205",
+    "invoice_date": "2026-07-19",
+    "place_of_supply": "24",
+    "reverse_charge": false,
+    "taxable_value": "49284.20",
+    "cgst": "0.00",
+    "sgst": "0.00",
+    "igst": "8871.16",
+    "cess": "0.00",
+    "round_off": "-0.36",
+    "total": "58155.00",
+    "line_items": [
+      {
+        "description": "Office chair, mesh back",
+        "hsn_sac": "9401",
+        "quantity": 10,
+        "unit_price": "4928.42",
+        "taxable_value": "49284.20",
+        "gst_rate": 18.0
+      }
+    ]
+  },
+  "planted_errors": [],
+  "planted_error_descriptions": [],
+  "duplicate_of": null
+}

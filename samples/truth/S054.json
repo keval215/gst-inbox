@@ -1,0 +1,61 @@
+{
+  "sample_id": "S054",
+  "file": "invoices/deccan-office-supplies/S054.pdf",
+  "format": "pdf",
+  "layout": "boxed",
+  "client_gstin": "27XYYFD9609O1ZB",
+  "fields": {
+    "supplier_name": "Coromandel Fasteners",
+    "supplier_gstin": "33AWLFC7554N1ZP",
+    "buyer_name": "Deccan Office Supplies",
+    "buyer_gstin": "27XYYFD9609O1ZB",
+    "invoice_number": "CF/26-27/0236",
+    "invoice_date": "2026-11-08",
+    "place_of_supply": "27",
+    "reverse_charge": false,
+    "taxable_value": "50056.58",
+    "cgst": "0.00",
+    "sgst": "0.00",
+    "igst": "9348.66",
+    "cess": "0.00",
+    "round_off": "-0.24",
+    "total": "59405.00",
+    "line_items": [
+      {
+        "description": "Cordless drill 18V",
+        "hsn_sac": "8467",
+        "quantity": 1,
+        "unit_price": "5824.40",
+        "taxable_value": "5824.40",
+        "gst_rate": 18.0
+      },
+      {
+        "description": "LED panel light 18W",
+        "hsn_sac": "9405",
+        "quantity": 5,
+        "unit_price": "531.30",
+        "taxable_value": "2656.50",
+        "gst_rate": 12.0
+      },
+      {
+        "description": "Portland cement 53 grade (bag)",
+        "hsn_sac": "2523",
+        "quantity": 12,
+        "unit_price": "414.89",
+        "taxable_value": "4978.68",
+        "gst_rate": 28.0
+      },
+      {
+        "description": "Hex bolt M10 x 50 (box of 100)",
+        "hsn_sac": "7318",
+        "quantity": 50,
+        "unit_price": "731.94",
+        "taxable_value": "36597.00",
+        "gst_rate": 18.0
+      }
+    ]
+  },
+  "planted_errors": [],
+  "planted_error_descriptions": [],
+  "duplicate_of": null
+}

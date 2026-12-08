@@ -1,0 +1,41 @@
+{
+  "sample_id": "S076",
+  "file": "invoices/deccan-office-supplies/S076.pdf",
+  "format": "pdf",
+  "layout": "boxed",
+  "client_gstin": "27XYYFD9609O1ZB",
+  "fields": {
+    "supplier_name": "Sahyadri Steel Works",
+    "supplier_gstin": "27HATCS1814J1ZR",
+    "buyer_name": "Deccan Office Supplies",
+    "buyer_gstin": "27XYYFD9609O1ZB",
+    "invoice_number": "SSW/26-27/0045",
+    "invoice_date": "2026-05-22",
+    "place_of_supply": "27",
+    "reverse_charge": false,
+    "taxable_value": "48.36",
+    "cgst": "0.00",
+    "sgst": "0.00",
+    "igst": "2.42",
+    "cess": "0.00",
+    "round_off": "0.22",
+    "total": "51.00",
+    "line_items": [
+      {
+        "description": "Jute sacking bag",
+        "hsn_sac": "6305",
+        "quantity": 1,
+        "unit_price": "48.36",
+        "taxable_value": "48.36",
+        "gst_rate": 5.0
+      }
+    ]
+  },
+  "planted_errors": [
+    "wrong_tax_type"
+  ],
+  "planted_error_descriptions": [
+    "IGST charged although supplier state equals place of supply (or CGST+SGST on an inter-state supply)."
+  ],
+  "duplicate_of": null
+}

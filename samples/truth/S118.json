@@ -1,0 +1,41 @@
+{
+  "sample_id": "S118",
+  "file": "invoices/deccan-office-supplies/S118.pdf",
+  "format": "pdf",
+  "layout": "compact",
+  "client_gstin": "27XYYFD9609O1ZB",
+  "fields": {
+    "supplier_name": "Yamuna Paper Mills",
+    "supplier_gstin": "09OEUPY9460J1ZU",
+    "buyer_name": "Deccan Office Supplies",
+    "buyer_gstin": "27XYYFD9609O1ZB",
+    "invoice_number": "YPM/26-27/0291",
+    "invoice_date": "2026-11-22",
+    "place_of_supply": "27",
+    "reverse_charge": false,
+    "taxable_value": "495.17",
+    "cgst": "29.71",
+    "sgst": "29.71",
+    "igst": "0.00",
+    "cess": "0.00",
+    "round_off": "0.41",
+    "total": "555.00",
+    "line_items": [
+      {
+        "description": "LED panel light 18W",
+        "hsn_sac": "9405",
+        "quantity": 1,
+        "unit_price": "495.17",
+        "taxable_value": "495.17",
+        "gst_rate": 12.0
+      }
+    ]
+  },
+  "planted_errors": [
+    "wrong_tax_type"
+  ],
+  "planted_error_descriptions": [
+    "IGST charged although supplier state equals place of supply (or CGST+SGST on an inter-state supply)."
+  ],
+  "duplicate_of": null
+}

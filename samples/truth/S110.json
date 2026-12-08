@@ -1,0 +1,73 @@
+{
+  "sample_id": "S110",
+  "file": "invoices/sabarmati-textiles-llp/S110.jpg",
+  "format": "image",
+  "layout": "boxed",
+  "client_gstin": "24TTRFS9380R1ZD",
+  "fields": {
+    "supplier_name": "Aravalli Cement Traders",
+    "supplier_gstin": "08NQZPA8045M1ZQ",
+    "buyer_name": "Sabarmati Textiles LLP",
+    "buyer_gstin": "24TTRFS9380R1ZD",
+    "invoice_number": "ACT/26-27/0186",
+    "invoice_date": "2026-08-22",
+    "place_of_supply": "24",
+    "reverse_charge": false,
+    "taxable_value": "24214.44",
+    "cgst": "1647.52",
+    "sgst": "1647.53",
+    "igst": "0.00",
+    "cess": "0.00",
+    "round_off": "-0.49",
+    "total": "27509.00",
+    "line_items": [
+      {
+        "description": "A4 copier paper 75 GSM (ream)",
+        "hsn_sac": "4802",
+        "quantity": 12,
+        "unit_price": "244.00",
+        "taxable_value": "2928.00",
+        "gst_rate": 12.0
+      },
+      {
+        "description": "MS steel rod 12 mm",
+        "hsn_sac": "7214",
+        "quantity": 2,
+        "unit_price": "5588.84",
+        "taxable_value": "11177.68",
+        "gst_rate": 18.0
+      },
+      {
+        "description": "Jute sacking bag",
+        "hsn_sac": "6305",
+        "quantity": 50,
+        "unit_price": "63.64",
+        "taxable_value": "3182.00",
+        "gst_rate": 5.0
+      },
+      {
+        "description": "PVC granules (per kg)",
+        "hsn_sac": "3904",
+        "quantity": 25,
+        "unit_price": "131.16",
+        "taxable_value": "3279.00",
+        "gst_rate": 18.0
+      },
+      {
+        "description": "Assam CTC tea (per kg)",
+        "hsn_sac": "0902",
+        "quantity": 12,
+        "unit_price": "303.98",
+        "taxable_value": "3647.76",
+        "gst_rate": 5.0
+      }
+    ]
+  },
+  "planted_errors": [
+    "wrong_tax_type"
+  ],
+  "planted_error_descriptions": [
+    "IGST charged although supplier state equals place of supply (or CGST+SGST on an inter-state supply)."
+  ],
+  "duplicate_of": null
+}

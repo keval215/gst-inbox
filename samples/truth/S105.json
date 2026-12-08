@@ -1,0 +1,37 @@
+{
+  "sample_id": "S105",
+  "file": "invoices/sabarmati-textiles-llp/S105.pdf",
+  "format": "pdf",
+  "layout": "classic",
+  "client_gstin": "24TTRFS9380R1ZD",
+  "fields": {
+    "supplier_name": "Tungabhadra Tools",
+    "supplier_gstin": "29KCRPT4786J1Z5",
+    "buyer_name": "Sabarmati Textiles LLP",
+    "buyer_gstin": "24TTRFS9380R1ZD",
+    "invoice_number": "TT/26-27/0290",
+    "invoice_date": "2026-07-12",
+    "place_of_supply": "24",
+    "reverse_charge": false,
+    "taxable_value": "7344.40",
+    "cgst": "0.00",
+    "sgst": "0.00",
+    "igst": "2056.43",
+    "cess": "0.00",
+    "round_off": "0.17",
+    "total": "9401.00",
+    "line_items": [
+      {
+        "description": "Portland cement 53 grade (bag)",
+        "hsn_sac": "2523",
+        "quantity": 20,
+        "unit_price": "367.22",
+        "taxable_value": "7344.40",
+        "gst_rate": 28.0
+      }
+    ]
+  },
+  "planted_errors": [],
+  "planted_error_descriptions": [],
+  "duplicate_of": null
+}

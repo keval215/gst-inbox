@@ -1,0 +1,53 @@
+{
+  "sample_id": "S083",
+  "file": "invoices/sabarmati-textiles-llp/S083.pdf",
+  "format": "pdf",
+  "layout": "classic",
+  "client_gstin": "24TTRFS9380R1ZD",
+  "fields": {
+    "supplier_name": "Western Ghats Printing Press",
+    "supplier_gstin": "30RIRFW5040R1ZN",
+    "buyer_name": "Sabarmati Textiles LLP",
+    "buyer_gstin": "24TTRFS9380R1ZD",
+    "invoice_number": "WGP/26-27/0204",
+    "invoice_date": "2026-07-20",
+    "place_of_supply": "24",
+    "reverse_charge": false,
+    "taxable_value": "1064273.75",
+    "cgst": "0.00",
+    "sgst": "0.00",
+    "igst": "129317.46",
+    "cess": "0.00",
+    "round_off": "-0.21",
+    "total": "1193591.00",
+    "line_items": [
+      {
+        "description": "Goods transport service",
+        "hsn_sac": "996511",
+        "quantity": 100,
+        "unit_price": "10375.10",
+        "taxable_value": "1037510.00",
+        "gst_rate": 12.0
+      },
+      {
+        "description": "Corrugated carton 5-ply",
+        "hsn_sac": "4819",
+        "quantity": 1,
+        "unit_price": "20.25",
+        "taxable_value": "20.25",
+        "gst_rate": 12.0
+      },
+      {
+        "description": "Printing of brochures (per 100)",
+        "hsn_sac": "998912",
+        "quantity": 25,
+        "unit_price": "1069.74",
+        "taxable_value": "26743.50",
+        "gst_rate": 18.0
+      }
+    ]
+  },
+  "planted_errors": [],
+  "planted_error_descriptions": [],
+  "duplicate_of": null
+}

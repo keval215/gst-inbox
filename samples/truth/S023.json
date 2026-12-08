@@ -1,0 +1,73 @@
+{
+  "sample_id": "S023",
+  "file": "invoices/deccan-office-supplies/S023.jpg",
+  "format": "image",
+  "layout": "boxed",
+  "client_gstin": "27XYYFD9609O1ZB",
+  "fields": {
+    "supplier_name": "Western Ghats Printing Press",
+    "supplier_gstin": "30RIRFW5040R1ZN",
+    "buyer_name": "Deccan Office Supplies",
+    "buyer_gstin": "27XYYFD9609O1ZB",
+    "invoice_number": "WGP/26-27/0194",
+    "invoice_date": "2026-07-14",
+    "place_of_supply": "27",
+    "reverse_charge": false,
+    "taxable_value": "2016063.46",
+    "cgst": "0.00",
+    "sgst": "0.00",
+    "igst": "241705.16",
+    "cess": "0.00",
+    "round_off": "0.38",
+    "total": "2257769.00",
+    "line_items": [
+      {
+        "description": "Software support, monthly",
+        "hsn_sac": "998314",
+        "quantity": 50,
+        "unit_price": "39549.92",
+        "taxable_value": "1977496.00",
+        "gst_rate": 18.0
+      },
+      {
+        "description": "PVC granules (per kg)",
+        "hsn_sac": "3904",
+        "quantity": 2,
+        "unit_price": "130.33",
+        "taxable_value": "260.66",
+        "gst_rate": 18.0
+      },
+      {
+        "description": "LED panel light 18W",
+        "hsn_sac": "9405",
+        "quantity": 5,
+        "unit_price": "635.59",
+        "taxable_value": "3177.95",
+        "gst_rate": 12.0
+      },
+      {
+        "description": "Cordless drill 18V",
+        "hsn_sac": "8467",
+        "quantity": 1,
+        "unit_price": "6477.90",
+        "taxable_value": "6477.90",
+        "gst_rate": 18.0
+      },
+      {
+        "description": "Office chair, mesh back",
+        "hsn_sac": "9401",
+        "quantity": 5,
+        "unit_price": "5730.19",
+        "taxable_value": "28650.95",
+        "gst_rate": 18.0
+      }
+    ]
+  },
+  "planted_errors": [
+    "tax_amount_mismatch"
+  ],
+  "planted_error_descriptions": [
+    "Tax amount does not match taxable value times the printed GST rate."
+  ],
+  "duplicate_of": null
+}

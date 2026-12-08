@@ -1,0 +1,57 @@
+{
+  "sample_id": "S112",
+  "file": "invoices/kaveri-hardware-mart-pvt-ltd/S112.jpg",
+  "format": "image",
+  "layout": "classic",
+  "client_gstin": "29DKQPK1681H1ZM",
+  "fields": {
+    "supplier_name": "Saurashtra Chemicals",
+    "supplier_gstin": "24EBWPS1680W1Z6",
+    "buyer_name": "Kaveri Hardware Mart Pvt Ltd",
+    "buyer_gstin": "29DKQPK1681H1ZM",
+    "invoice_number": "SC/26-27/0140",
+    "invoice_date": "2026-06-10",
+    "place_of_supply": "29",
+    "reverse_charge": false,
+    "taxable_value": "175985.12",
+    "cgst": "12164.37",
+    "sgst": "12164.37",
+    "igst": "0.00",
+    "cess": "0.00",
+    "round_off": "0.14",
+    "total": "200314.00",
+    "line_items": [
+      {
+        "description": "Copper wire 2.5 sq mm (90 m coil)",
+        "hsn_sac": "8544",
+        "quantity": 20,
+        "unit_price": "2675.44",
+        "taxable_value": "53508.80",
+        "gst_rate": 18.0
+      },
+      {
+        "description": "Corrugated carton 5-ply",
+        "hsn_sac": "4819",
+        "quantity": 5,
+        "unit_price": "35.40",
+        "taxable_value": "177.00",
+        "gst_rate": 12.0
+      },
+      {
+        "description": "Goods transport service",
+        "hsn_sac": "996511",
+        "quantity": 12,
+        "unit_price": "10191.61",
+        "taxable_value": "122299.32",
+        "gst_rate": 12.0
+      }
+    ]
+  },
+  "planted_errors": [
+    "wrong_tax_type"
+  ],
+  "planted_error_descriptions": [
+    "IGST charged although supplier state equals place of supply (or CGST+SGST on an inter-state supply)."
+  ],
+  "duplicate_of": null
+}

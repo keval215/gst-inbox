@@ -1,0 +1,45 @@
+{
+  "sample_id": "S089",
+  "file": "invoices/deccan-office-supplies/S089.pdf",
+  "format": "pdf",
+  "layout": "compact",
+  "client_gstin": "27XYYFD9609O1ZB",
+  "fields": {
+    "supplier_name": "Narmada Polymers Pvt Ltd",
+    "supplier_gstin": "24ZMXPN1250X1ZA",
+    "buyer_name": "Deccan Office Supplies",
+    "buyer_gstin": "27XYYFD9609O1ZB",
+    "invoice_number": "NPP/26-27/0041",
+    "invoice_date": "2026-11-14",
+    "place_of_supply": "27",
+    "reverse_charge": false,
+    "taxable_value": "20805.49",
+    "cgst": "0.00",
+    "sgst": "0.00",
+    "igst": "2831.77",
+    "cess": "0.00",
+    "round_off": "-0.26",
+    "total": "23637.00",
+    "line_items": [
+      {
+        "description": "Goods transport service",
+        "hsn_sac": "996511",
+        "quantity": 1,
+        "unit_price": "15220.34",
+        "taxable_value": "15220.34",
+        "gst_rate": 12.0
+      },
+      {
+        "description": "Cordless drill 18V",
+        "hsn_sac": "8467",
+        "quantity": 1,
+        "unit_price": "5585.15",
+        "taxable_value": "5585.15",
+        "gst_rate": 18.0
+      }
+    ]
+  },
+  "planted_errors": [],
+  "planted_error_descriptions": [],
+  "duplicate_of": null
+}

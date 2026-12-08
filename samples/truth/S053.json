@@ -1,0 +1,45 @@
+{
+  "sample_id": "S053",
+  "file": "invoices/kaveri-hardware-mart-pvt-ltd/S053.pdf",
+  "format": "pdf",
+  "layout": "boxed",
+  "client_gstin": "29DKQPK1681H1ZM",
+  "fields": {
+    "supplier_name": "Kaveri Logistics",
+    "supplier_gstin": "29TNPCK7898H1Z5",
+    "buyer_name": "Kaveri Hardware Mart Pvt Ltd",
+    "buyer_gstin": "29DKQPK1681H1ZM",
+    "invoice_number": "KL/26-27/0141",
+    "invoice_date": "2026-07-08",
+    "place_of_supply": "29",
+    "reverse_charge": false,
+    "taxable_value": "1547.47",
+    "cgst": "51.26",
+    "sgst": "51.26",
+    "igst": "0.00",
+    "cess": "0.00",
+    "round_off": "0.01",
+    "total": "1650.00",
+    "line_items": [
+      {
+        "description": "Jute sacking bag",
+        "hsn_sac": "6305",
+        "quantity": 25,
+        "unit_price": "54.16",
+        "taxable_value": "1354.00",
+        "gst_rate": 5.0
+      },
+      {
+        "description": "Caustic soda flakes (per kg)",
+        "hsn_sac": "2815",
+        "quantity": 3,
+        "unit_price": "64.49",
+        "taxable_value": "193.47",
+        "gst_rate": 18.0
+      }
+    ]
+  },
+  "planted_errors": [],
+  "planted_error_descriptions": [],
+  "duplicate_of": null
+}

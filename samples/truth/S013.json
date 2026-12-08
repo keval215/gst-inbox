@@ -1,0 +1,49 @@
+{
+  "sample_id": "S013",
+  "file": "invoices/kaveri-hardware-mart-pvt-ltd/S013.pdf",
+  "format": "pdf",
+  "layout": "boxed",
+  "client_gstin": "29DKQPK1681H1ZM",
+  "fields": {
+    "supplier_name": "Kaveri Logistics",
+    "supplier_gstin": "29TNPCK7898H1ZQ",
+    "buyer_name": "Kaveri Hardware Mart Pvt Ltd",
+    "buyer_gstin": "29DKQPK1681H1ZM",
+    "invoice_number": "KL/26-27/0119",
+    "invoice_date": "2026-10-16",
+    "place_of_supply": "29",
+    "reverse_charge": false,
+    "taxable_value": "10684.44",
+    "cgst": "1473.09",
+    "sgst": "1473.09",
+    "igst": "0.00",
+    "cess": "0.00",
+    "round_off": "0.38",
+    "total": "13631.00",
+    "line_items": [
+      {
+        "description": "A4 copier paper 75 GSM (ream)",
+        "hsn_sac": "4802",
+        "quantity": 1,
+        "unit_price": "284.19",
+        "taxable_value": "284.19",
+        "gst_rate": 12.0
+      },
+      {
+        "description": "Portland cement 53 grade (bag)",
+        "hsn_sac": "2523",
+        "quantity": 25,
+        "unit_price": "416.01",
+        "taxable_value": "10400.25",
+        "gst_rate": 28.0
+      }
+    ]
+  },
+  "planted_errors": [
+    "gstin_checksum"
+  ],
+  "planted_error_descriptions": [
+    "Supplier GSTIN has a wrong check character."
+  ],
+  "duplicate_of": null
+}

@@ -1,0 +1,43 @@
+# Changelog
+
+All notable changes to this project are listed here. Dates are in IST.
+
+## [Unreleased]
+
+### Added (8 December 2026, evening)
+- OCR engine OCRia-nano-1 (LlamaIndex, via LiteParse); `OCR_ENGINE=auto` uses it when installed.
+- GSTINs misread by OCR (letter O read as zero) are still captured, so they fail the checksum
+  and are re-read instead of being dropped.
+- OCR and extraction benchmarks take `--engine` / `--ocr`. Results on the 150 samples are in
+  `bench/accuracy_rules_tesseract.md` and `bench/accuracy_rules_ocria-nano.md`.
+
+- Local-first reading: PDF text or CPU OCR (OCRia-nano, else Tesseract), then rules, then a
+  self-check. Only doubtful documents go to Sarvam Document AI (`EXTRACTOR=auto|local|sarvam|claude`).
+  Sarvam's per-field confidence is stored; fields below 85% are marked "Check".
+- `bench/run_escalation_bench.py` measures how many documents would be sent to Sarvam, without calling it.
+- Batch uploads read and extract up to four files at a time.
+
+### Changed
+- Collapsible client rail (button or the [ key), remembered between visits; client monograms when collapsed.
+- Inbox rows with unread or uncertain fields are tinted and say what to check; missing GST shows as "not read", not 0.00.
+- Invoice page renders PDF pages as images so the document is readable beside its fields, with "Open original".
+- New interface: a client rail on every page, status tabs that filter the inbox (Received,
+  Checked, Approved, Rejected, Unreadable), dated status stamps, an upload summary after each
+  batch, and an invoice page that keeps the document and its fields side by side.
+- Upload times and stamp dates are shown in IST.
+
+### Added (8 December 2026)
+- Data model: users, clients, staff-to-client access, financial years, documents, invoices,
+  line items, validation results and an append-only audit log. Every client-data table has a
+  `client_id`. Money is stored in whole paise. SQLite runs in WAL mode.
+- GSTIN check: format, state code and check character, with a plain-English message for each failure.
+- Synthetic sample set: 150 invoices (100 PDF, 50 photo-like JPEG) in three layouts, with one
+  planted error on 63 of them and a truth file for each.
+- Upload of one or many files per client, with file-type detection from content, a size limit
+  and de-duplication of identical files.
+- Text reading: PDF text layer read directly; scans and photos sent to Tesseract OCR.
+- Field extraction with Claude (strict schema through structured outputs) when an API key is
+  set, and a rule-based extractor otherwise or if the Claude call fails.
+- Inbox page per client and an invoice page showing the document beside its extracted fields.
+- `/health` status endpoint, Dockerfile with Tesseract, docker-compose file.
+- Benchmarks for field-level extraction accuracy and OCR speed.

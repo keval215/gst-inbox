@@ -1,0 +1,45 @@
+{
+  "sample_id": "S037",
+  "file": "invoices/kaveri-hardware-mart-pvt-ltd/S037.pdf",
+  "format": "pdf",
+  "layout": "compact",
+  "client_gstin": "29DKQPK1681H1ZM",
+  "fields": {
+    "supplier_name": "Western Ghats Printing Press",
+    "supplier_gstin": "30RIRFW5040R1ZN",
+    "buyer_name": "Kaveri Hardware Mart Pvt Ltd",
+    "buyer_gstin": "29DKQPK1681H1ZM",
+    "invoice_number": "WGP/26-27/0195",
+    "invoice_date": "2026-08-19",
+    "place_of_supply": "29",
+    "reverse_charge": false,
+    "taxable_value": "4888.52",
+    "cgst": "0.00",
+    "sgst": "0.00",
+    "igst": "1272.56",
+    "cess": "0.00",
+    "round_off": "-0.08",
+    "total": "6161.00",
+    "line_items": [
+      {
+        "description": "Portland cement 53 grade (bag)",
+        "hsn_sac": "2523",
+        "quantity": 10,
+        "unit_price": "392.62",
+        "taxable_value": "3926.20",
+        "gst_rate": 28.0
+      },
+      {
+        "description": "Hex bolt M10 x 50 (box of 100)",
+        "hsn_sac": "7318",
+        "quantity": 1,
+        "unit_price": "962.32",
+        "taxable_value": "962.32",
+        "gst_rate": 18.0
+      }
+    ]
+  },
+  "planted_errors": [],
+  "planted_error_descriptions": [],
+  "duplicate_of": null
+}

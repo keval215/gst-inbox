@@ -1,0 +1,69 @@
+{
+  "sample_id": "S052",
+  "file": "invoices/sabarmati-textiles-llp/S052.pdf",
+  "format": "pdf",
+  "layout": "compact",
+  "client_gstin": "24TTRFS9380R1ZD",
+  "fields": {
+    "supplier_name": "Saurashtra Chemicals",
+    "supplier_gstin": "24EBWPS1680W1Z6",
+    "buyer_name": "Sabarmati Textiles LLP",
+    "buyer_gstin": "24TTRFS9380R1ZD",
+    "invoice_number": "SC/26-27/0120",
+    "invoice_date": "2026-07-24",
+    "place_of_supply": "24",
+    "reverse_charge": false,
+    "taxable_value": "151977.89",
+    "cgst": "12910.21",
+    "sgst": "12910.21",
+    "igst": "0.00",
+    "cess": "0.00",
+    "round_off": "-0.31",
+    "total": "177798.00",
+    "line_items": [
+      {
+        "description": "Goods transport service",
+        "hsn_sac": "996511",
+        "quantity": 1,
+        "unit_price": "17343.19",
+        "taxable_value": "17343.19",
+        "gst_rate": 12.0
+      },
+      {
+        "description": "Cordless drill 18V",
+        "hsn_sac": "8467",
+        "quantity": 25,
+        "unit_price": "4960.61",
+        "taxable_value": "124015.25",
+        "gst_rate": 18.0
+      },
+      {
+        "description": "Hex bolt M10 x 50 (box of 100)",
+        "hsn_sac": "7318",
+        "quantity": 3,
+        "unit_price": "789.80",
+        "taxable_value": "2369.40",
+        "gst_rate": 18.0
+      },
+      {
+        "description": "A4 copier paper 75 GSM (ream)",
+        "hsn_sac": "4802",
+        "quantity": 5,
+        "unit_price": "288.37",
+        "taxable_value": "1441.85",
+        "gst_rate": 12.0
+      },
+      {
+        "description": "LED panel light 18W",
+        "hsn_sac": "9405",
+        "quantity": 12,
+        "unit_price": "567.35",
+        "taxable_value": "6808.20",
+        "gst_rate": 12.0
+      }
+    ]
+  },
+  "planted_errors": [],
+  "planted_error_descriptions": [],
+  "duplicate_of": null
+}

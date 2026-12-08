@@ -1,0 +1,17 @@
+services:
+  app:
+    build: .
+    ports:
+      - "8000:8000"
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      DATABASE_URL: sqlite:////app/data/gst_inbox.db
+      UPLOAD_DIR: /app/data/uploads
+    volumes:
+      - gst_data:/app/data
+    restart: unless-stopped
+
+volumes:
+  gst_data:

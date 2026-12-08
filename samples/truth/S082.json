@@ -1,0 +1,61 @@
+{
+  "sample_id": "S082",
+  "file": "invoices/kaveri-hardware-mart-pvt-ltd/S082.pdf",
+  "format": "pdf",
+  "layout": "compact",
+  "client_gstin": "29DKQPK1681H1ZM",
+  "fields": {
+    "supplier_name": "Saurashtra Chemicals",
+    "supplier_gstin": "24EBWPS1680W1Z6",
+    "buyer_name": "Kaveri Hardware Mart Pvt Ltd",
+    "buyer_gstin": "29DKQPK1681H1ZM",
+    "invoice_number": "SC/26-27/0125",
+    "invoice_date": "2026-09-07",
+    "place_of_supply": "29",
+    "reverse_charge": false,
+    "taxable_value": "158000.06",
+    "cgst": "0.00",
+    "sgst": "0.00",
+    "igst": "27376.29",
+    "cess": "0.00",
+    "round_off": "-0.35",
+    "total": "185376.00",
+    "line_items": [
+      {
+        "description": "Printing of brochures (per 100)",
+        "hsn_sac": "998912",
+        "quantity": 5,
+        "unit_price": "1280.33",
+        "taxable_value": "6401.65",
+        "gst_rate": 18.0
+      },
+      {
+        "description": "Goods transport service",
+        "hsn_sac": "996511",
+        "quantity": 1,
+        "unit_price": "17728.80",
+        "taxable_value": "17728.80",
+        "gst_rate": 12.0
+      },
+      {
+        "description": "Cordless drill 18V",
+        "hsn_sac": "8467",
+        "quantity": 1,
+        "unit_price": "6246.41",
+        "taxable_value": "6246.41",
+        "gst_rate": 18.0
+      },
+      {
+        "description": "MS steel rod 12 mm",
+        "hsn_sac": "7214",
+        "quantity": 20,
+        "unit_price": "6381.16",
+        "taxable_value": "127623.20",
+        "gst_rate": 18.0
+      }
+    ]
+  },
+  "planted_errors": [],
+  "planted_error_descriptions": [],
+  "duplicate_of": null
+}

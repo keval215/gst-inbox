@@ -1,0 +1,104 @@
+{% extends "base.html" %}
+{% from "_macros.html" import stamp, amount %}
+{% block title %}{{ invoice.invoice_number or "Invoice" }} · {{ client.name }} · GST Invoice Inbox{% endblock %}
+
+{% set unsure = low_confidence_fields(invoice) %}
+{% macro flag(field) -%}
+  {%- if field in unsure %}<span class="unsure">Check: {{ (unsure[field] * 100)|round|int }}% sure</span>{% endif -%}
+{%- endmacro %}
+
+{% macro gstin_field(value, check) -%}
+  {%- if value -%}
+    <span class="mono">{{ value }}</span>
+    <span class="check {{ 'ok' if check.ok else 'bad' }}">{{ "Valid GSTIN" if check.ok else check.message }}</span>
+  {%- else -%}<span class="not-read">not read</span>{%- endif -%}
+{%- endmacro %}
+
+{% block content %}
+<div class="crumbs">
+  <a class="back" href="/?client_id={{ client.id }}"><svg class="icon" aria-hidden="true"><use href="#i-back"/></svg>{{ client.name }}</a>
+</div>
+
+<div class="invoice-head">
+  <div>
+    <h1 class="page-title">{{ invoice.supplier_name or "Supplier not read" }}</h1>
+    <p class="muted"><span class="mono">{{ invoice.invoice_number or "No invoice number read" }}</span>
+      {% if invoice.invoice_date %} · {{ invoice.invoice_date.strftime("%d %b %Y") }}{% endif %}</p>
+  </div>
+  {{ stamp(invoice.status, invoice.updated_at, large=true) }}
+</div>
+
+<div class="registration">
+  <div class="document">
+    <div class="document-bar">
+      <span class="muted small">{{ document.original_filename }}</span>
+      <a class="button outline" href="/documents/{{ document.id }}/file" target="_blank" rel="noopener">
+        <svg class="icon" aria-hidden="true"><use href="#i-open"/></svg>Open original</a>
+    </div>
+    <div class="document-frame">
+      {% if document.mime_type == "application/pdf" %}
+        {% for n in range(1, (document.page_count or 1) + 1) %}
+        <img src="/documents/{{ document.id }}/pages/{{ n }}.png" alt="Page {{ n }} of uploaded invoice {{ document.original_filename }}" loading="lazy">
+        {% endfor %}
+      {% else %}
+        <img src="/documents/{{ document.id }}/file" alt="Uploaded invoice {{ document.original_filename }}">
+      {% endif %}
+    </div>
+  </div>
+
+  <div class="fields">
+    <section class="sheet" aria-labelledby="parties-heading">
+      <h2 class="section-title" id="parties-heading">Parties</h2>
+      <dl class="field-list">
+        <dt>Supplier</dt><dd>{% if supplier_name_read(invoice.supplier_name) %}{{ invoice.supplier_name }}{% else %}<span class="not-read">not read</span>{% endif %}{{ flag("supplier_name") }}</dd>
+        <dt>Supplier GSTIN</dt><dd>{{ gstin_field(invoice.supplier_gstin, supplier_check) }}{{ flag("supplier_gstin") }}</dd>
+        <dt>Buyer</dt><dd>{{ invoice.buyer_name or "" }}{% if not invoice.buyer_name %}<span class="not-read">not read</span>{% endif %}</dd>
+        <dt>Buyer GSTIN</dt><dd>{{ gstin_field(invoice.buyer_gstin, buyer_check) }}{{ flag("buyer_gstin") }}</dd>
+        <dt>Place of supply</dt>
+        <dd>{% if invoice.place_of_supply %}{{ invoice.place_of_supply }} – {{ STATE_CODES.get(invoice.place_of_supply, "not a GST state code") }}{% else %}<span class="not-read">not read</span>{% endif %}{{ flag("place_of_supply") }}</dd>
+        <dt>Reverse charge</dt><dd>{{ "Yes" if invoice.reverse_charge else "No" }}</dd>
+      </dl>
+    </section>
+
+    <section class="sheet" aria-labelledby="amounts-heading">
+      <h2 class="section-title" id="amounts-heading">Amounts in ₹</h2>
+      <dl class="field-list">
+        <dt>Taxable value</dt><dd class="num">{{ flag("taxable_value") }} {{ amount(invoice.taxable_paise) }}</dd>
+        <dt>CGST</dt><dd class="num">{{ flag("cgst") }} {{ invoice.cgst_paise|inr or "—" }}</dd>
+        <dt>SGST / UTGST</dt><dd class="num">{{ flag("sgst") }} {{ invoice.sgst_paise|inr or "—" }}</dd>
+        <dt>IGST</dt><dd class="num">{{ flag("igst") }} {{ invoice.igst_paise|inr or "—" }}</dd>
+        <dt>Cess</dt><dd class="num">{{ invoice.cess_paise|inr or "—" }}</dd>
+        <dt>Round off</dt><dd class="num">{{ flag("round_off") }} {{ invoice.round_off_paise|inr or "—" }}</dd>
+        <div class="total"><dt>Grand total</dt><dd class="num">{{ flag("total") }} {{ amount(invoice.total_paise) }}</dd></div>
+      </dl>
+    </section>
+
+    <section class="sheet" aria-labelledby="lines-heading">
+      <h2 class="section-title" id="lines-heading">Line items <span class="muted small">({{ invoice.line_items|length }})</span>{{ flag("line_items") }}</h2>
+      {% if invoice.line_items %}
+      <div class="table-scroll">
+      <table class="table">
+        <thead><tr><th>Description</th><th>HSN/SAC</th><th class="num">Qty</th><th class="num">Rate</th><th class="num">GST</th><th class="num">Amount</th></tr></thead>
+        <tbody>
+        {% for l in invoice.line_items %}
+          <tr>
+            <td>{{ l.description }}</td>
+            <td class="mono">{{ l.hsn_sac or "" }}</td>
+            <td class="num">{{ "%g"|format(l.quantity) if l.quantity is not none else "" }}</td>
+            <td class="num">{{ l.unit_price_paise|inr }}</td>
+            <td class="num">{{ "%g%%"|format(l.gst_rate_bp / 100) if l.gst_rate_bp is not none else "" }}</td>
+            <td class="num">{{ l.taxable_paise|inr }}</td>
+          </tr>
+        {% endfor %}
+        </tbody>
+      </table>
+      </div>
+      {% else %}
+      <p class="muted sheet-note">No line items were read from this document. The totals above can still be checked against it.</p>
+      {% endif %}
+    </section>
+
+    <p class="provenance">Fields read by {{ {"sarvam": "Sarvam Document AI", "pdf_text": "the PDF text layer", "ocr": "OCR"}.get(document.text_source, "the extractor") }} ({{ invoice.extraction_method }}). Uploaded {{ document.uploaded_at|ist }} IST.</p>
+  </div>
+</div>
+{% endblock %}

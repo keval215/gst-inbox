@@ -1,0 +1,37 @@
+{
+  "sample_id": "S147",
+  "file": "invoices/sabarmati-textiles-llp/S147.pdf",
+  "format": "pdf",
+  "layout": "boxed",
+  "client_gstin": "24TTRFS9380R1ZD",
+  "fields": {
+    "supplier_name": "Konkan Packaging Co.",
+    "supplier_gstin": "27DOAPK8032V1Z6",
+    "buyer_name": "Sabarmati Textiles LLP",
+    "buyer_gstin": "24TTRFS9380R1ZD",
+    "invoice_number": "KPC/26-27/0208",
+    "invoice_date": "2026-11-16",
+    "place_of_supply": "24",
+    "reverse_charge": false,
+    "taxable_value": "2619628.00",
+    "cgst": "0.00",
+    "sgst": "0.00",
+    "igst": "471533.04",
+    "cess": "0.00",
+    "round_off": "-0.04",
+    "total": "3091161.00",
+    "line_items": [
+      {
+        "description": "Software support, monthly",
+        "hsn_sac": "998314",
+        "quantity": 100,
+        "unit_price": "26196.28",
+        "taxable_value": "2619628.00",
+        "gst_rate": 18.0
+      }
+    ]
+  },
+  "planted_errors": [],
+  "planted_error_descriptions": [],
+  "duplicate_of": null
+}

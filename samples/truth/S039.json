@@ -1,0 +1,57 @@
+{
+  "sample_id": "S039",
+  "file": "invoices/deccan-office-supplies/S039.jpg",
+  "format": "image",
+  "layout": "boxed",
+  "client_gstin": "27XYYFD9609O1ZB",
+  "fields": {
+    "supplier_name": "Brahmaputra Tea Exports",
+    "supplier_gstin": "18QINPB7851Q1Z1",
+    "buyer_name": "Deccan Office Supplies",
+    "buyer_gstin": "27XYYFD9609O1ZB",
+    "invoice_number": "BTE/26-27/0293",
+    "invoice_date": "2026-06-23",
+    "place_of_supply": "27",
+    "reverse_charge": false,
+    "taxable_value": "198549.56",
+    "cgst": "17636.09",
+    "sgst": "17636.10",
+    "igst": "0.00",
+    "cess": "0.00",
+    "round_off": "0.25",
+    "total": "233822.00",
+    "line_items": [
+      {
+        "description": "LED panel light 18W",
+        "hsn_sac": "9405",
+        "quantity": 10,
+        "unit_price": "777.89",
+        "taxable_value": "7778.90",
+        "gst_rate": 12.0
+      },
+      {
+        "description": "Cordless drill 18V",
+        "hsn_sac": "8467",
+        "quantity": 25,
+        "unit_price": "7580.35",
+        "taxable_value": "189508.75",
+        "gst_rate": 18.0
+      },
+      {
+        "description": "Printing of brochures (per 100)",
+        "hsn_sac": "998912",
+        "quantity": 1,
+        "unit_price": "1261.91",
+        "taxable_value": "1261.91",
+        "gst_rate": 18.0
+      }
+    ]
+  },
+  "planted_errors": [
+    "wrong_tax_type"
+  ],
+  "planted_error_descriptions": [
+    "IGST charged although supplier state equals place of supply (or CGST+SGST on an inter-state supply)."
+  ],
+  "duplicate_of": null
+}

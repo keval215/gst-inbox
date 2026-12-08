@@ -1,0 +1,53 @@
+{
+  "sample_id": "S033",
+  "file": "invoices/sabarmati-textiles-llp/S033.jpg",
+  "format": "image",
+  "layout": "boxed",
+  "client_gstin": "24TTRFS9380R1ZD",
+  "fields": {
+    "supplier_name": "Hooghly Jute Products",
+    "supplier_gstin": "19QZAPH3678Y1ZR",
+    "buyer_name": "Sabarmati Textiles LLP",
+    "buyer_gstin": "24TTRFS9380R1ZD",
+    "invoice_number": "HJP/26-27/0269",
+    "invoice_date": "2026-04-08",
+    "place_of_supply": "24",
+    "reverse_charge": false,
+    "taxable_value": "143283.88",
+    "cgst": "0.00",
+    "sgst": "0.00",
+    "igst": "26447.82",
+    "cess": "0.00",
+    "round_off": "0.30",
+    "total": "169732.00",
+    "line_items": [
+      {
+        "description": "Cordless drill 18V",
+        "hsn_sac": "8467",
+        "quantity": 25,
+        "unit_price": "5282.28",
+        "taxable_value": "132057.00",
+        "gst_rate": 18.0
+      },
+      {
+        "description": "Portland cement 53 grade (bag)",
+        "hsn_sac": "2523",
+        "quantity": 20,
+        "unit_price": "415.73",
+        "taxable_value": "8314.60",
+        "gst_rate": 28.0
+      },
+      {
+        "description": "A4 copier paper 75 GSM (ream)",
+        "hsn_sac": "4802",
+        "quantity": 12,
+        "unit_price": "242.69",
+        "taxable_value": "2912.28",
+        "gst_rate": 12.0
+      }
+    ]
+  },
+  "planted_errors": [],
+  "planted_error_descriptions": [],
+  "duplicate_of": null
+}

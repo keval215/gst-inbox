@@ -1,0 +1,65 @@
+{
+  "sample_id": "S126",
+  "file": "invoices/kaveri-hardware-mart-pvt-ltd/S126.pdf",
+  "format": "pdf",
+  "layout": "classic",
+  "client_gstin": "29DKQPK1681H1ZM",
+  "fields": {
+    "supplier_name": "Hooghly Jute Products",
+    "supplier_gstin": "19QZAPH3678Y1ZR",
+    "buyer_name": "Kaveri Hardware Mart Pvt Ltd",
+    "buyer_gstin": "29DKQPK1681H1ZM",
+    "invoice_number": "HJP/26-27/0322",
+    "invoice_date": "2026-09-12",
+    "place_of_supply": "29",
+    "reverse_charge": false,
+    "taxable_value": "99903.70",
+    "cgst": "9415.08",
+    "sgst": "9415.08",
+    "igst": "0.00",
+    "cess": "0.00",
+    "round_off": "0.14",
+    "total": "118734.00",
+    "line_items": [
+      {
+        "description": "LED panel light 18W",
+        "hsn_sac": "9405",
+        "quantity": 5,
+        "unit_price": "469.18",
+        "taxable_value": "2345.90",
+        "gst_rate": 12.0
+      },
+      {
+        "description": "Portland cement 53 grade (bag)",
+        "hsn_sac": "2523",
+        "quantity": 25,
+        "unit_price": "395.30",
+        "taxable_value": "9882.50",
+        "gst_rate": 28.0
+      },
+      {
+        "description": "MS steel rod 12 mm",
+        "hsn_sac": "7214",
+        "quantity": 1,
+        "unit_price": "6104.30",
+        "taxable_value": "6104.30",
+        "gst_rate": 18.0
+      },
+      {
+        "description": "Hex bolt M10 x 50 (box of 100)",
+        "hsn_sac": "7318",
+        "quantity": 100,
+        "unit_price": "815.71",
+        "taxable_value": "81571.00",
+        "gst_rate": 18.0
+      }
+    ]
+  },
+  "planted_errors": [
+    "wrong_tax_type"
+  ],
+  "planted_error_descriptions": [
+    "IGST charged although supplier state equals place of supply (or CGST+SGST on an inter-state supply)."
+  ],
+  "duplicate_of": null
+}

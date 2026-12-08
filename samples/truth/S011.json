@@ -1,0 +1,41 @@
+{
+  "sample_id": "S011",
+  "file": "invoices/kaveri-hardware-mart-pvt-ltd/S011.pdf",
+  "format": "pdf",
+  "layout": "compact",
+  "client_gstin": "29DKQPK1681H1ZM",
+  "fields": {
+    "supplier_name": "Tungabhadra Tools",
+    "supplier_gstin": "29KCRPT4786J1Z5",
+    "buyer_name": "Kaveri Hardware Mart Pvt Ltd",
+    "buyer_gstin": "29DKQPK1681H1ZM",
+    "invoice_number": "TT/26-27/0260",
+    "invoice_date": "2026-08-28",
+    "place_of_supply": "29",
+    "reverse_charge": false,
+    "taxable_value": "182.91",
+    "cgst": "4.57",
+    "sgst": "4.57",
+    "igst": "0.00",
+    "cess": "0.00",
+    "round_off": "-0.05",
+    "total": "292.00",
+    "line_items": [
+      {
+        "description": "Jute sacking bag",
+        "hsn_sac": "6305",
+        "quantity": 3,
+        "unit_price": "60.97",
+        "taxable_value": "182.91",
+        "gst_rate": 5.0
+      }
+    ]
+  },
+  "planted_errors": [
+    "wrong_grand_total"
+  ],
+  "planted_error_descriptions": [
+    "Grand total is not taxable value plus taxes plus round-off."
+  ],
+  "duplicate_of": null
+}

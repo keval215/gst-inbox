@@ -1,0 +1,53 @@
+{
+  "sample_id": "S022",
+  "file": "invoices/kaveri-hardware-mart-pvt-ltd/S022.jpg",
+  "format": "image",
+  "layout": "boxed",
+  "client_gstin": "29DKQPK1681H1ZM",
+  "fields": {
+    "supplier_name": "Kaveri Logistics",
+    "supplier_gstin": "29TNPCK7898H1Z5",
+    "buyer_name": "Kaveri Hardware Mart Pvt Ltd",
+    "buyer_gstin": "29DKQPK1681H1ZM",
+    "invoice_number": "KL/26-27/0127",
+    "invoice_date": "2026-10-17",
+    "place_of_supply": "29",
+    "reverse_charge": false,
+    "taxable_value": "304090.47",
+    "cgst": "27325.09",
+    "sgst": "27325.09",
+    "igst": "0.00",
+    "cess": "0.00",
+    "round_off": "0.35",
+    "total": "358741.00",
+    "line_items": [
+      {
+        "description": "Portland cement 53 grade (bag)",
+        "hsn_sac": "2523",
+        "quantity": 3,
+        "unit_price": "373.79",
+        "taxable_value": "1121.37",
+        "gst_rate": 28.0
+      },
+      {
+        "description": "Software support, monthly",
+        "hsn_sac": "998314",
+        "quantity": 10,
+        "unit_price": "30144.41",
+        "taxable_value": "301444.10",
+        "gst_rate": 18.0
+      },
+      {
+        "description": "Jute sacking bag",
+        "hsn_sac": "6305",
+        "quantity": 25,
+        "unit_price": "61.00",
+        "taxable_value": "1525.00",
+        "gst_rate": 5.0
+      }
+    ]
+  },
+  "planted_errors": [],
+  "planted_error_descriptions": [],
+  "duplicate_of": null
+}

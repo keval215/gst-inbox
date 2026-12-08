@@ -1,0 +1,65 @@
+{
+  "sample_id": "S061",
+  "file": "invoices/sabarmati-textiles-llp/S061.pdf",
+  "format": "pdf",
+  "layout": "classic",
+  "client_gstin": "24TTRFS9380R1ZD",
+  "fields": {
+    "supplier_name": "Golconda IT Services",
+    "supplier_gstin": "36CMSPG8166D1ZA",
+    "buyer_name": "Sabarmati Textiles LLP",
+    "buyer_gstin": "24TTRFS9380R1ZD",
+    "invoice_number": "GIS/26-27/0191",
+    "invoice_date": "2026-04-13",
+    "place_of_supply": "24",
+    "reverse_charge": false,
+    "taxable_value": "71309.95",
+    "cgst": "0.00",
+    "sgst": "0.00",
+    "igst": "12725.73",
+    "cess": "0.00",
+    "round_off": "0.32",
+    "total": "84036.00",
+    "line_items": [
+      {
+        "description": "A4 copier paper 75 GSM (ream)",
+        "hsn_sac": "4802",
+        "quantity": 5,
+        "unit_price": "288.39",
+        "taxable_value": "1441.95",
+        "gst_rate": 12.0
+      },
+      {
+        "description": "Copper wire 2.5 sq mm (90 m coil)",
+        "hsn_sac": "8544",
+        "quantity": 25,
+        "unit_price": "2786.78",
+        "taxable_value": "69669.50",
+        "gst_rate": 18.0
+      },
+      {
+        "description": "Jute sacking bag",
+        "hsn_sac": "6305",
+        "quantity": 3,
+        "unit_price": "55.39",
+        "taxable_value": "166.17",
+        "gst_rate": 5.0
+      },
+      {
+        "description": "Corrugated carton 5-ply",
+        "hsn_sac": "4819",
+        "quantity": 1,
+        "unit_price": "32.33",
+        "taxable_value": "32.33",
+        "gst_rate": 12.0
+      }
+    ]
+  },
+  "planted_errors": [
+    "gstin_checksum"
+  ],
+  "planted_error_descriptions": [
+    "Supplier GSTIN has a wrong check character."
+  ],
+  "duplicate_of": null
+}

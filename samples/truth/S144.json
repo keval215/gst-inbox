@@ -1,0 +1,61 @@
+{
+  "sample_id": "S144",
+  "file": "invoices/sabarmati-textiles-llp/S144.pdf",
+  "format": "pdf",
+  "layout": "classic",
+  "client_gstin": "24TTRFS9380R1ZD",
+  "fields": {
+    "supplier_name": "Saurashtra Chemicals",
+    "supplier_gstin": "24EBWPS1680W1Z6",
+    "buyer_name": "Sabarmati Textiles LLP",
+    "buyer_gstin": "24TTRFS9380R1ZD",
+    "invoice_number": "SC/26-27/0161",
+    "invoice_date": "2026-05-26",
+    "place_of_supply": "24",
+    "reverse_charge": false,
+    "taxable_value": "119940.80",
+    "cgst": "10470.51",
+    "sgst": "10470.51",
+    "igst": "0.00",
+    "cess": "0.00",
+    "round_off": "0.18",
+    "total": "140882.00",
+    "line_items": [
+      {
+        "description": "Software support, monthly",
+        "hsn_sac": "998314",
+        "quantity": 3,
+        "unit_price": "36378.40",
+        "taxable_value": "109135.20",
+        "gst_rate": 18.0
+      },
+      {
+        "description": "Corrugated carton 5-ply",
+        "hsn_sac": "4819",
+        "quantity": 25,
+        "unit_price": "25.56",
+        "taxable_value": "639.00",
+        "gst_rate": 12.0
+      },
+      {
+        "description": "LED panel light 18W",
+        "hsn_sac": "9405",
+        "quantity": 10,
+        "unit_price": "730.05",
+        "taxable_value": "7300.50",
+        "gst_rate": 12.0
+      },
+      {
+        "description": "A4 copier paper 75 GSM (ream)",
+        "hsn_sac": "4802",
+        "quantity": 10,
+        "unit_price": "286.61",
+        "taxable_value": "2866.10",
+        "gst_rate": 12.0
+      }
+    ]
+  },
+  "planted_errors": [],
+  "planted_error_descriptions": [],
+  "duplicate_of": null
+}

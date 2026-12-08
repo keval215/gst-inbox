@@ -1,0 +1,53 @@
+{
+  "sample_id": "S008",
+  "file": "invoices/sabarmati-textiles-llp/S008.pdf",
+  "format": "pdf",
+  "layout": "boxed",
+  "client_gstin": "24TTRFS9380R1ZD",
+  "fields": {
+    "supplier_name": "Malabar Electricals",
+    "supplier_gstin": "32KGMFM5696L1Z0",
+    "buyer_name": "Sabarmati Textiles LLP",
+    "buyer_gstin": "24TTRFS9380R1ZD",
+    "invoice_number": "ME/26-27/0292",
+    "invoice_date": "2026-10-12",
+    "place_of_supply": "24",
+    "reverse_charge": false,
+    "taxable_value": "49953.30",
+    "cgst": "0.00",
+    "sgst": "0.00",
+    "igst": "8911.18",
+    "cess": "0.00",
+    "round_off": "-0.48",
+    "total": "58864.00",
+    "line_items": [
+      {
+        "description": "A4 copier paper 75 GSM (ream)",
+        "hsn_sac": "4802",
+        "quantity": 1,
+        "unit_price": "271.50",
+        "taxable_value": "271.50",
+        "gst_rate": 12.0
+      },
+      {
+        "description": "Jute sacking bag",
+        "hsn_sac": "6305",
+        "quantity": 10,
+        "unit_price": "49.33",
+        "taxable_value": "493.30",
+        "gst_rate": 5.0
+      },
+      {
+        "description": "Printing of brochures (per 100)",
+        "hsn_sac": "998912",
+        "quantity": 50,
+        "unit_price": "983.77",
+        "taxable_value": "49188.50",
+        "gst_rate": 18.0
+      }
+    ]
+  },
+  "planted_errors": [],
+  "planted_error_descriptions": [],
+  "duplicate_of": null
+}

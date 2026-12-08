@@ -1,0 +1,53 @@
+{
+  "sample_id": "S121",
+  "file": "invoices/kaveri-hardware-mart-pvt-ltd/S121.pdf",
+  "format": "pdf",
+  "layout": "boxed",
+  "client_gstin": "29DKQPK1681H1ZM",
+  "fields": {
+    "supplier_name": "Hooghly Jute Products",
+    "supplier_gstin": "19QZAPH3678Y1ZR",
+    "buyer_name": "Kaveri Hardware Mart Pvt Ltd",
+    "buyer_gstin": "29DKQPK1681H1ZM",
+    "invoice_number": "HJP/26-27/0313",
+    "invoice_date": "2026-08-23",
+    "place_of_supply": "29",
+    "reverse_charge": false,
+    "taxable_value": "13787.72",
+    "cgst": "0.00",
+    "sgst": "0.00",
+    "igst": "3251.51",
+    "cess": "0.00",
+    "round_off": "-0.23",
+    "total": "17039.00",
+    "line_items": [
+      {
+        "description": "PVC granules (per kg)",
+        "hsn_sac": "3904",
+        "quantity": 10,
+        "unit_price": "118.63",
+        "taxable_value": "1186.30",
+        "gst_rate": 18.0
+      },
+      {
+        "description": "Copper wire 2.5 sq mm (90 m coil)",
+        "hsn_sac": "8544",
+        "quantity": 2,
+        "unit_price": "2452.11",
+        "taxable_value": "4904.22",
+        "gst_rate": 18.0
+      },
+      {
+        "description": "Portland cement 53 grade (bag)",
+        "hsn_sac": "2523",
+        "quantity": 20,
+        "unit_price": "384.86",
+        "taxable_value": "7697.20",
+        "gst_rate": 28.0
+      }
+    ]
+  },
+  "planted_errors": [],
+  "planted_error_descriptions": [],
+  "duplicate_of": null
+}
