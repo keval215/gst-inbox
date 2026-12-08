@@ -90,7 +90,7 @@ def test_without_sarvam_key_nothing_is_paid():
 
 
 def _settings(**kw):
-    base = dict(extractor="auto", sarvam_api_key="", sarvam_mode="basic", anthropic_api_key="", anthropic_model="m")
+    base = dict(extractor="auto", sarvam_api_key="", sarvam_mode="basic")
     return SimpleNamespace(**{**base, **kw})
 
 

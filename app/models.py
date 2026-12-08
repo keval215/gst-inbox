@@ -162,7 +162,7 @@ class Invoice(Base):
     total_paise: Mapped[int | None] = mapped_column(Integer)
 
     status: Mapped[str] = mapped_column(String(16), default=InvoiceStatus.NEEDS_REVIEW, index=True)
-    extraction_method: Mapped[str | None] = mapped_column(String(40))  # "sarvam:basic", "llm:<model>", "rules"
+    extraction_method: Mapped[str | None] = mapped_column(String(40))  # "rules" or "sarvam:basic"
     # JSON object: field name -> confidence 0..1, when the extractor reports one (Sarvam does).
     field_confidence: Mapped[str | None] = mapped_column(Text)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)

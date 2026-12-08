@@ -14,7 +14,7 @@ sends doubtful ones to a review queue before export to CSV and Tally.
 Docker includes Tesseract OCR, so photos and scans work without extra setup.
 
 ```
-cp .env.example .env        # optional: add ANTHROPIC_API_KEY
+cp .env.example .env        # optional: add SARVAM_API_KEY
 docker compose up --build
 ```
 
@@ -82,8 +82,8 @@ On the 150 samples with OCRia-nano: 104 are settled locally at no cost and 46 go
 printed) and 14 are photos where OCR dropped a value. No sample is kept locally with a wrong
 field. Measure it yourself with `python -m bench.run_escalation_bench`; it calls no paid service.
 
-`EXTRACTOR=sarvam` sends every document to Sarvam; `EXTRACTOR=claude` uses Claude instead of
-the rules in step 2. If a paid call fails, the local result is kept and its doubts are shown.
+`EXTRACTOR=sarvam` sends every document to Sarvam. If a Sarvam call fails, the local result is
+kept and its doubts are shown.
 Documents sent to Sarvam are processed on Sarvam's servers in India; Sarvam reports keeping
 them for 8 days.
 
@@ -99,11 +99,9 @@ All settings are in `.env` (see `.env.example`):
 | `DATABASE_URL` | `sqlite:///./data/gst_inbox.db` | SQLite database file |
 | `UPLOAD_DIR` | `./data/uploads` | Where uploaded files are stored |
 | `MAX_UPLOAD_MB` | `15` | Largest file accepted |
-| `EXTRACTOR` | `auto` | `auto` (local first, Sarvam for doubtful documents), `local`, `sarvam` or `claude` |
+| `EXTRACTOR` | `auto` | `auto` (local first, Sarvam for doubtful documents), `local` or `sarvam` |
 | `SARVAM_API_KEY` | empty | Sarvam Document AI key, for the paid second reading |
 | `SARVAM_MODE` | `basic` | `basic` (about Rs 1 per page) or `advanced` (Rs 2.50 per page) |
-| `ANTHROPIC_API_KEY` | empty | With a key, Claude structures the fields. Without one, the built-in rule-based extractor is used. |
-| `ANTHROPIC_MODEL` | `claude-opus-5-5` | Claude model used for extraction |
 | `OCR_ENGINE` | `auto` | `auto` (OCRia-nano if installed, else Tesseract), `ocria-nano` or `tesseract` |
 | `TESSERACT_CMD` | empty | Path to `tesseract` if it is not on PATH |
 | `LITEPARSE_MODEL_DIR` | empty | Folder holding the OCRia-nano weights |

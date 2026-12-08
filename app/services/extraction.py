@@ -1,6 +1,5 @@
 """Turn invoice text into structured fields."""
 
-import logging
 import re
 from datetime import date, datetime
 from typing import NamedTuple, Protocol
@@ -8,8 +7,6 @@ from typing import NamedTuple, Protocol
 from pydantic import BaseModel, Field
 
 from app.services.gstin import STATE_CODES
-
-log = logging.getLogger(__name__)
 
 
 class ExtractedLine(BaseModel):
@@ -42,7 +39,7 @@ class ExtractedInvoice(BaseModel):
 
 class Extraction(NamedTuple):
     fields: ExtractedInvoice
-    method: str  # "rules", "llm:<model>" or "rules (LLM failed)"
+    method: str  # "rules" or "sarvam:<mode>"
 
 
 class Extractor(Protocol):
@@ -199,67 +196,5 @@ class RuleExtractor:
         return out
 
 
-SYSTEM_PROMPT = """You read Indian GST purchase invoices and return their fields.
-
-Report exactly what is printed, even when it looks wrong: a mistyped GSTIN, \
-taxes that do not add up, or a wrong total must be copied as printed, because \
-a later step checks them. Never compute a value that is not on the page; \
-leave it empty instead.
-
-Amounts are in rupees as plain numbers (1,23,456.70 becomes 123456.7). \
-place_of_supply is the two-digit state code (Maharashtra is 27). The supplier \
-is the business that issued the invoice; the buyer is the one it is billed to. \
-The text may come from OCR and contain recognition errors; read it as a careful \
-accountant would, but do not invent characters you cannot see."""
-
-
-class LlmExtractor:
-    def __init__(self, api_key: str, model: str) -> None:
-        import anthropic
-
-        self._anthropic = anthropic
-        self._client = anthropic.Anthropic(api_key=api_key)
-        self.model = model
-        self.method = f"llm:{model}"
-
-    def extract(self, text: str) -> Extraction:
-        response = self._client.messages.parse(
-            model=self.model,
-            max_tokens=16000,
-            system=SYSTEM_PROMPT,
-            messages=[{"role": "user", "content": f"<invoice_text>\n{text}\n</invoice_text>"}],
-            output_format=ExtractedInvoice,
-            output_config={"effort": "low"},
-        )
-        if response.stop_reason == "refusal":
-            raise ExtractionError("The model declined to read this document.")
-        if response.stop_reason == "max_tokens" or response.parsed_output is None:
-            raise ExtractionError("The model's answer was cut off or did not match the schema.")
-        return Extraction(response.parsed_output, self.method)
-
-
 class ExtractionError(RuntimeError):
-    pass
-
-
-class FallbackExtractor:
-    """Try Claude first; if the call fails, use the rules so the upload still goes through."""
-
-    def __init__(self, primary: LlmExtractor, fallback: RuleExtractor) -> None:
-        self.primary = primary
-        self.fallback = fallback
-
-    def extract(self, text: str) -> Extraction:
-        try:
-            return self.primary.extract(text)
-        except (ExtractionError, self.primary._anthropic.APIError) as exc:
-            log.warning("LLM extraction failed, using rules instead: %s", exc)
-            return Extraction(self.fallback.read_fields(text), f"{self.fallback.method} (LLM failed)")
-
-
-def build_extractor(api_key: str, model: str) -> Extractor:
-    """Text-based extractor: Claude with rules as fallback, or rules alone."""
-    if api_key:
-        return FallbackExtractor(LlmExtractor(api_key, model), RuleExtractor())
-    return RuleExtractor()
-
+    """A document could not be turned into fields."""

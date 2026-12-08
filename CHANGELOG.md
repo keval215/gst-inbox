@@ -12,7 +12,7 @@ All notable changes to this project are listed here. Dates are in IST.
   `bench/accuracy_rules_tesseract.md` and `bench/accuracy_rules_ocria-nano.md`.
 
 - Local-first reading: PDF text or CPU OCR (OCRia-nano, else Tesseract), then rules, then a
-  self-check. Only doubtful documents go to Sarvam Document AI (`EXTRACTOR=auto|local|sarvam|claude`).
+  self-check. Only doubtful documents go to Sarvam Document AI (`EXTRACTOR=auto|local|sarvam`).
   Sarvam's per-field confidence is stored; fields below 85% are marked "Check".
 - `bench/run_escalation_bench.py` measures how many documents would be sent to Sarvam, without calling it.
 - Batch uploads read and extract up to four files at a time.
@@ -36,8 +36,7 @@ All notable changes to this project are listed here. Dates are in IST.
 - Upload of one or many files per client, with file-type detection from content, a size limit
   and de-duplication of identical files.
 - Text reading: PDF text layer read directly; scans and photos sent to Tesseract OCR.
-- Field extraction with Claude (strict schema through structured outputs) when an API key is
-  set, and a rule-based extractor otherwise or if the Claude call fails.
+- Rule-based field extraction from PDF text or OCR text.
 - Inbox page per client and an invoice page showing the document beside its extracted fields.
 - `/health` status endpoint, Dockerfile with Tesseract, docker-compose file.
 - Benchmarks for field-level extraction accuracy and OCR speed.

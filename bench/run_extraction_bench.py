@@ -1,7 +1,7 @@
 """Field-level extraction accuracy on the sample set.
 
 Usage:
-    python -m bench.run_extraction_bench [--ocr ocria-nano] [--extractor llm] [--report FILE]
+    python -m bench.run_extraction_bench [--ocr ocria-nano] [--report FILE]
 """
 
 import argparse
@@ -11,7 +11,7 @@ from collections import defaultdict
 from pathlib import Path
 
 from app.config import get_settings
-from app.services.extraction import LlmExtractor, RuleExtractor
+from app.services.extraction import RuleExtractor
 from app.services.ocr import OcrUnavailable, build_ocr_engine
 from app.services.reader import read_document, sniff_mime
 from bench.compare import ALL_FIELDS, compare
@@ -20,19 +20,13 @@ from bench.compare import ALL_FIELDS, compare
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--samples", type=Path, default=Path("samples"))
-    parser.add_argument("--extractor", choices=["rules", "llm"], default="rules")
     parser.add_argument("--limit", type=int, default=0, help="only the first N documents")
     parser.add_argument("--ocr", choices=["tesseract", "ocria-nano"], help="default: OCR_ENGINE from .env")
     parser.add_argument("--report", type=Path, help="write a Markdown report here")
     args = parser.parse_args()
 
     settings = get_settings()
-    if args.extractor == "llm":
-        if not settings.anthropic_api_key:
-            parser.error("--extractor llm needs ANTHROPIC_API_KEY in .env")
-        extractor = LlmExtractor(settings.anthropic_api_key, settings.anthropic_model)
-    else:
-        extractor = RuleExtractor()
+    extractor = RuleExtractor()
     ocr = build_ocr_engine(args.ocr or settings.ocr_engine, settings.tesseract_cmd, settings.liteparse_model_dir)
 
     truths = sorted((args.samples / "truth").glob("*.json"))

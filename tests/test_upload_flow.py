@@ -2,7 +2,6 @@
 
 import json
 from pathlib import Path
-from types import SimpleNamespace
 
 import pytest
 from fastapi.testclient import TestClient
@@ -12,7 +11,6 @@ from app.config import Settings
 from app.main import create_app
 from app.models import AuditLog, Client, Invoice
 from app.money import to_paise
-from app.services.extraction import ExtractedInvoice, LlmExtractor, build_extractor
 from generator.make_samples import generate
 
 
@@ -27,7 +25,7 @@ def samples(tmp_path_factory) -> Path:
 def app_client(tmp_path):
     settings = Settings(
         database_url=f"sqlite:///{tmp_path / 'app.db'}", upload_dir=tmp_path / "uploads",
-        anthropic_api_key="", sarvam_api_key="", extractor="local", ocr_engine="tesseract", _env_file=None,
+        sarvam_api_key="", extractor="local", ocr_engine="tesseract", _env_file=None,
     )
     app = create_app(settings)
     with TestClient(app) as client:
@@ -110,29 +108,6 @@ def test_add_client_rejects_bad_gstin(app_client):
     client, _ = app_client
     resp = client.post("/clients", data={"name": "X", "gstin": "27AAPFU0939F1ZW"})
     assert "fails the checksum" in resp.text
-
-
-def test_llm_extractor_uses_schema_and_handles_refusal():
-    """The Claude call is checked with a stand-in client, so the test needs no API key or network."""
-    fields = ExtractedInvoice(invoice_number="A/1", total=118.0)
-    calls = []
-
-    def fake_parse(**kwargs):
-        calls.append(kwargs)
-        return SimpleNamespace(stop_reason="end_turn", parsed_output=fields)
-
-    extractor = LlmExtractor.__new__(LlmExtractor)
-    extractor.model, extractor.method = "claude-opus-5-5", "llm:claude-opus-5-5"
-    extractor._client = SimpleNamespace(messages=SimpleNamespace(parse=fake_parse))
-    result = extractor.extract("Invoice No: A/1  Grand Total 118.00")
-    assert result.fields.invoice_number == "A/1"
-    assert result.method == "llm:claude-opus-5-5"
-    assert calls[0]["output_format"] is ExtractedInvoice
-    assert calls[0]["model"] == "claude-opus-5-5"
-
-
-def test_without_api_key_rules_are_used():
-    assert build_extractor("", "claude-opus-5-5").extract("Invoice No: A/1").method == "rules"
 
 
 def test_inbox_status_tabs_filter(app_client, samples):

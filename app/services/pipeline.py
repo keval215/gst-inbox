@@ -1,7 +1,7 @@
 """How one document becomes fields: local first, paid reader only when in doubt.
 
-EXTRACTOR: auto (local, Sarvam for doubtful documents), local (never paid),
-sarvam (Sarvam for every document) or claude (Claude instead of rules on local text).
+EXTRACTOR: auto (local, Sarvam for doubtful documents), local (never paid)
+or sarvam (Sarvam for every document).
 """
 
 import logging
@@ -13,8 +13,6 @@ from app.services.extraction import (
     Extraction,
     ExtractionError,
     Extractor,
-    LlmExtractor,
-    FallbackExtractor,
     RuleExtractor,
 )
 from app.services.ocr import OcrEngine, OcrUnavailable
@@ -24,7 +22,7 @@ from app.services.selfcheck import doubts
 
 log = logging.getLogger(__name__)
 
-MODES = {"auto", "local", "sarvam", "claude"}
+MODES = {"auto", "local", "sarvam"}
 
 
 @dataclass
@@ -104,18 +102,11 @@ def build_pipeline(settings, ocr: OcrEngine | None) -> Pipeline:
     if mode == "rules":  # older name for "local"
         mode = "local"
     if mode not in MODES:
-        raise ValueError(f"EXTRACTOR must be auto, local, sarvam or claude, not {settings.extractor!r}")
-
-    text_extractor: Extractor = RuleExtractor()
-    if mode == "claude":
-        if not settings.anthropic_api_key:
-            raise ValueError("EXTRACTOR=claude needs ANTHROPIC_API_KEY in .env")
-        text_extractor = FallbackExtractor(LlmExtractor(settings.anthropic_api_key, settings.anthropic_model),
-                                           RuleExtractor())
+        raise ValueError(f"EXTRACTOR must be auto, local or sarvam, not {settings.extractor!r}")
 
     if mode == "sarvam" and not settings.sarvam_api_key:
         raise ValueError("EXTRACTOR=sarvam needs SARVAM_API_KEY in .env")
     sarvam = None
     if mode != "local" and settings.sarvam_api_key:
         sarvam = SarvamExtractor(settings.sarvam_api_key, settings.sarvam_mode)
-    return Pipeline(ocr=ocr, text_extractor=text_extractor, sarvam=sarvam, sarvam_first=mode == "sarvam")
+    return Pipeline(ocr=ocr, text_extractor=RuleExtractor(), sarvam=sarvam, sarvam_first=mode == "sarvam")
