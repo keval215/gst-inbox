@@ -22,16 +22,16 @@ Open http://localhost:8000. Data is kept in the `gst_data` Docker volume.
 
 ## Run without Docker
 
-Needs Python 3.12 or newer.
+Needs Python 3.12 or newer and an internet connection for the first setup.
 
 ```
-python -m venv .venv
-.venv\Scripts\activate            # Windows
-source .venv/bin/activate         # macOS / Linux
-pip install -r requirements.txt
-copy .env.example .env            # Windows (macOS / Linux: cp .env.example .env)
-uvicorn app.main:app --port 8000
+python install.py
 ```
+
+This creates `.venv`, installs the packages, downloads the OCR model (about 80 MB, stored in
+`models/`), looks for Tesseract, and writes `.env`. It prints the command that starts the app,
+or add `--run` to start it straight away. Use `--models-dir D:\models\liteparse` to keep the
+model on another drive. Running it again is safe.
 
 ### OCR engines
 
@@ -46,7 +46,7 @@ Only needed for scans and photos; text PDFs are read directly. Choose one with `
 - macOS: `brew install tesseract`
 - Ubuntu / Debian: `sudo apt install tesseract-ocr`
 
-**OCRia-nano-1 (used first when installed)**
+**OCRia-nano-1 (used first when installed; `install.py` sets it up)**
 
 LlamaIndex's 8.1M-parameter CPU OCR model, run through LiteParse. On the 50 sample photos it
 reads 99% of fields correctly against 93% for Tesseract, at about 0.9 s per page. Its licence
@@ -54,13 +54,10 @@ reads 99% of fields correctly against 93% for Tesseract, at about 0.9 s per page
 part of a document-extraction product. Commercial use needs a licence from LlamaIndex;
 set `OCR_ENGINE=tesseract` to avoid it.
 
-```
-pip install -r requirements-optional.txt
-$env:LITEPARSE_MODEL_DIR = "D:\models\liteparse"     # PowerShell; where the weights are stored
-lit models pull ocria-nano
-```
+To set it up by hand: `pip install -r requirements-optional.txt`, then `lit models pull ocria-nano`
+with `LITEPARSE_MODEL_DIR` set to the folder for the weights.
 
-Then set `OCR_ENGINE=ocria-nano` and `LITEPARSE_MODEL_DIR=D:\models\liteparse` in `.env`.
+Set `LITEPARSE_MODEL_DIR` in `.env` to that folder.
 
 ## How invoices are read
 

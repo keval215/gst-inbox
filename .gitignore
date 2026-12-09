@@ -7,6 +7,9 @@ data/
 *.db-wal
 *.db-shm
 
+# OCR model weights (downloaded by install.py)
+models/
+
 # Python
 __pycache__/
 *.pyc

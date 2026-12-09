@@ -5,6 +5,7 @@ All notable changes to this project are listed here. Dates are in IST.
 ## [Unreleased]
 
 ### Added (8 December 2026, evening)
+- `install.py`: one-command setup (virtual environment, packages, OCR model download, `.env`).
 - OCR engine OCRia-nano-1 (LlamaIndex, via LiteParse); `OCR_ENGINE=auto` uses it when installed.
 - GSTINs misread by OCR (letter O read as zero) are still captured, so they fail the checksum
   and are re-read instead of being dropped.
