@@ -16,6 +16,7 @@ from app.money import to_paise
 from app.services.extraction import ExtractedInvoice
 from app.services.pipeline import Pipeline, ReadOutcome
 from app.services.reader import IMAGE_MIMES, PDF_MIME, count_pages, sniff_mime
+from app.services.validation import run_validation
 
 log = logging.getLogger(__name__)
 
@@ -158,8 +159,10 @@ def store(session: Session, client: Client, item: Checked, outcome: ReadOutcome,
         note += " (local reading was doubtful: " + "; ".join(outcome.doubts) + ")"
     session.add(AuditLog(client_id=client.id, user_id=user_id, action="extract", entity_type="invoice",
                          entity_id=invoice.id, new_value=note))
+    findings = run_validation(session, invoice)
     session.commit()
-    log.info("Extracted %s as invoice %s using %s", item.filename, invoice.id, outcome.extraction.method)
+    log.info("Extracted %s as invoice %s using %s; %d of %d checks failed", item.filename, invoice.id,
+             outcome.extraction.method, sum(not f.passed for f in findings), len(findings))
     return IngestResult(document, invoice)
 
 

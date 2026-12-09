@@ -70,7 +70,7 @@ def test_upload_pdf_shows_extracted_fields(app_client, samples):
         assert len(inv.line_items) == len(record["fields"]["line_items"])
         assert inv.financial_year_id is not None
         actions = [a.action for a in s.scalars(select(AuditLog)).all()]
-        assert actions == ["upload", "extract"]
+        assert actions == ["upload", "extract", "validate"]
 
 
 def test_same_file_twice_is_stored_once(app_client, samples):
@@ -116,11 +116,10 @@ def test_inbox_status_tabs_filter(app_client, samples):
     client_id = _add_client(app, record)
     client.post(f"/clients/{client_id}/upload",
                 files={"files": ("a.pdf", (samples / record["file"]).read_bytes(), "application/pdf")})
-    received = client.get(f"/?client_id={client_id}&status=needs_review").text
-    approved = client.get(f"/?client_id={client_id}&status=approved").text
-    assert record["fields"]["invoice_number"] in received
-    assert "No invoices with this status" in approved
-    assert "stamp received" in received
+    checked = client.get(f"/?client_id={client_id}&status=ready").text
+    query = client.get(f"/?client_id={client_id}&status=needs_review").text
+    assert record["fields"]["invoice_number"] in checked and "stamp checked" in checked
+    assert "No invoices with this status" in query
 
 
 def test_unknown_status_falls_back_to_all(app_client):

@@ -77,14 +77,14 @@
     </thead>
     <tbody>
     {% for inv in invoices %}
-      {% set look = attention(inv) %}
-      <tr{% if look.not_read or look.unsure %} class="needs-look"{% endif %}>
+      {% set checks = failed_results(inv) %}
+      <tr{% if checks %} class="needs-look"{% endif %}>
         <td>{{ stamp(inv.status, inv.updated_at, seed=inv.id) }}</td>
         <td>
           <a class="row-link" href="/invoices/{{ inv.id }}">{% if supplier_name_read(inv.supplier_name) %}{{ inv.supplier_name }}{% else %}<span class="not-read">Supplier not read</span>{% endif %}</a>
           <span class="sub-line">{{ inv.supplier_gstin or "GSTIN not read" }}</span>
-          {% if look.not_read %}<span class="look">Not read: {{ look.not_read|join(", ") }}</span>{% endif %}
-          {% if look.unsure %}<span class="look">Check: {{ look.unsure|join(", ") }}</span>{% endif %}
+          {% for r in checks[:3] %}<span class="look {{ r.severity }}">{{ r.label }}</span>{% endfor %}
+          {% if checks|length > 3 %}<span class="look muted">+{{ checks|length - 3 }} more</span>{% endif %}
         </td>
         <td class="mono">{{ inv.invoice_number or "—" }}</td>
         <td class="nowrap">{{ inv.invoice_date.strftime("%d %b %Y") if inv.invoice_date else "—" }}</td>

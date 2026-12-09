@@ -4,18 +4,8 @@ import pytest
 from sqlalchemy import inspect, select
 from sqlalchemy.exc import IntegrityError
 
-from app.db import init_db, make_engine, make_session_factory
 from app.models import Client, Document, FinancialYear, Invoice, LineItem
 from app.money import format_inr, to_paise
-
-
-@pytest.fixture
-def session(tmp_path):
-    engine = make_engine(f"sqlite:///{tmp_path / 'test.db'}")
-    init_db(engine)
-    with make_session_factory(engine)() as s:
-        yield s
-    engine.dispose()
 
 
 def test_all_tables_are_created(session):

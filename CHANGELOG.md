@@ -4,6 +4,16 @@ All notable changes to this project are listed here. Dates are in IST.
 
 ## [Unreleased]
 
+### Added (9 December 2026)
+- GST validation at upload: 16 checks (required fields, GSTIN checksum, billed to the client, place of
+  supply, intra- vs inter-state tax type, CGST = SGST, tax against line rates, line amounts, totals,
+  round-off, date, reader confidence), each failure explained with the invoice's own numbers.
+- Duplicate detection within a client's financial year (same supplier GSTIN and invoice number, ignoring
+  case and punctuation), plus a look-alike warning for the same date and total.
+- Invoices with no failed check are **Checked**; the rest are **Query**. The inbox shows why under each
+  supplier, and the invoice page has a Checks panel.
+- Tests for every check and for the 150 samples: all 63 planted errors are flagged by the right check.
+
 ### Added (8 December 2026, evening)
 - `install.py`: one-command setup (virtual environment, packages, OCR model download, `.env`).
 - OCR engine OCRia-nano-1 (LlamaIndex, via LiteParse); `OCR_ENGINE=auto` uses it when installed.

@@ -47,6 +47,26 @@
   </div>
 
   <div class="fields">
+    {% set checks = invoice.validation_results %}
+    {% set failed = failed_results(invoice) %}
+    <section class="sheet" aria-labelledby="checks-heading">
+      <h2 class="section-title" id="checks-heading">Checks
+        <span class="muted small">{% if failed %}{{ failed|length }} of {{ checks|length }} need attention{% else %}all {{ checks|length }} passed{% endif %}</span></h2>
+      {% if failed %}
+      <ul class="check-list">
+        {% for r in failed %}
+        <li class="{{ r.severity }}"><strong>{{ r.label }}</strong><span>{{ r.message }}</span></li>
+        {% endfor %}
+      </ul>
+      {% endif %}
+      {% if checks|length > failed|length %}
+      <details class="passed-checks">
+        <summary>{{ checks|length - failed|length }} checks passed</summary>
+        <ul>{% for r in checks if r.passed %}<li>{{ r.message }}</li>{% endfor %}</ul>
+      </details>
+      {% endif %}
+    </section>
+
     <section class="sheet" aria-labelledby="parties-heading">
       <h2 class="section-title" id="parties-heading">Parties</h2>
       <dl class="field-list">

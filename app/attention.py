@@ -1,4 +1,4 @@
-"""What on an invoice a person should look at before trusting it."""
+"""Helpers for showing what the reader was unsure of, and GST totals."""
 
 import json
 import re
@@ -22,15 +22,6 @@ LABELS = {
     "total": "total",
     "line_items": "line items",
 }
-
-_REQUIRED = {
-    "supplier_gstin": lambda i: i.supplier_gstin,
-    "invoice_number": lambda i: i.invoice_number,
-    "invoice_date": lambda i: i.invoice_date,
-    "taxable_value": lambda i: i.taxable_paise,
-    "total": lambda i: i.total_paise,
-}
-
 
 def supplier_name_read(name: str | None) -> bool:
     """OCR noise such as "|" or ")" is not a name."""
@@ -58,14 +49,6 @@ def low_confidence_fields(invoice: Invoice) -> dict[str, float]:
     }
     return {f: c for f, c in confidence_map(invoice).items()
             if c < LOW_CONFIDENCE and values.get(f) not in (None, "", [])}
-
-
-def attention(invoice: Invoice) -> dict[str, list[str]]:
-    """{"not_read": [...labels], "unsure": [...labels]} for the inbox row and the invoice page."""
-    not_read = [] if supplier_name_read(invoice.supplier_name) else ["supplier"]
-    not_read += [LABELS[f] for f, get in _REQUIRED.items() if not get(invoice)]
-    unsure = [LABELS.get(f, f) for f in low_confidence_fields(invoice)]
-    return {"not_read": not_read, "unsure": unsure}
 
 
 def gst_total(invoice: Invoice) -> int | None:

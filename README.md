@@ -5,8 +5,8 @@ client's purchase invoices; the app reads the fields (GSTINs, invoice number, da
 supply, taxable value, CGST/SGST/IGST, total, line items), checks them against GST rules, and
 sends doubtful ones to a review queue before export to CSV and Tally.
 
-> **Status: work in progress (Day 1 of 5).** Upload, text reading, field extraction and the
-> invoice page work. Validation rules, the review queue, exports and logins come next; see
+> **Status: work in progress (Day 2 of 5).** Upload, reading, extraction, GST checks and duplicate
+> detection work. The review queue with editing, exports and logins come next; see
 > [CHANGELOG.md](CHANGELOG.md).
 
 ## Run with Docker (recommended)
@@ -86,6 +86,39 @@ them for 8 days.
 
 Note for Windows: an environment variable such as `SARVAM_API_KEY` set in Windows overrides `.env`.
 If the app reports "Sarvam rejected the API key", check `[Environment]::GetEnvironmentVariable('SARVAM_API_KEY','User')`.
+
+## GST checks
+
+Every invoice is checked as soon as it is read. Each failed check is explained next to the
+document, with the numbers involved. An invoice with no failed check is **Checked**; any failed
+check puts it in **Query** for review. Errors and warnings both route to review.
+
+| Check | Fails when | |
+|---|---|---|
+| Required fields | supplier name, GSTIN, invoice number, date, taxable value or total was not read | error |
+| Supplier and buyer GSTIN | wrong format, state code or check character | error |
+| Billed to the client | the buyer GSTIN is not the client's | error |
+| Place of supply | missing or not a GST state code | error |
+| Supply type | IGST on an intra-state supply, or CGST + SGST on an inter-state one | error |
+| CGST = SGST | they differ by more than 2 paise | error |
+| Tax amount | tax is not taxable value x the line rates, per rate | error |
+| Line amount | quantity x rate is not the line amount (within Rs 1) | error |
+| Lines add up | line amounts do not add up to the taxable value | error |
+| Grand total | taxable value + taxes + cess + round-off is not the total (within Rs 1) | error |
+| Invoice date | the date is in the future | error |
+| Duplicate | same supplier GSTIN and invoice number already in the client's financial year | error |
+| Place of supply vs buyer's state | they differ | warning |
+| GST rate, round-off | a rate that is not a standard slab, or a round-off over Rs 1 | warning |
+| Look-alike | same date and total as an earlier invoice from the same supplier or with the same number | warning |
+| Reader unsure | Sarvam's confidence for a field is below 85% | warning |
+
+Duplicates compare invoice numbers ignoring case, spaces and punctuation, only within one client
+and one financial year, and ignore rejected invoices. Cess is included in the total check.
+Reverse charge is read and shown but does not change the checks, and composition-scheme
+suppliers cannot be told apart from the invoice, so they are not checked.
+
+On the 150 samples, each of the 63 planted errors is flagged by the check for that error and none
+of the 87 clean invoices raises a flag (`tests/test_validation_samples.py`).
 
 ## Configuration
 

@@ -206,6 +206,7 @@ class ValidationResult(Base):
     passed: Mapped[bool] = mapped_column(Boolean)
     severity: Mapped[str] = mapped_column(String(8), default=Severity.ERROR)
     field: Mapped[str | None] = mapped_column(String(48))
+    label: Mapped[str] = mapped_column(String(80), default="")
     message: Mapped[str] = mapped_column(Text)
     checked_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
 

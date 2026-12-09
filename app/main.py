@@ -14,9 +14,9 @@ from fastapi.staticfiles import StaticFiles
 from starlette.concurrency import run_in_threadpool
 from fastapi.templating import Jinja2Templates
 from sqlalchemy import func, select, text
-from sqlalchemy.orm import Session
+from sqlalchemy.orm import Session, selectinload
 
-from app.attention import attention, gst_total, low_confidence_fields, supplier_name_read
+from app.attention import gst_total, low_confidence_fields, supplier_name_read
 from app.config import Settings, get_settings
 from app.db import init_db, make_engine, make_session_factory
 from app.models import Client, Document, DocumentStatus, Invoice, InvoiceStatus
@@ -26,6 +26,7 @@ from app.services.gstin import STATE_CODES, check_gstin
 from app.services.ingest import ingest_files
 from app.services.ocr import build_ocr_engine
 from app.services.reader import PDF_MIME, render_pdf_page
+from app.services.validation import failed_results
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s")
 log = logging.getLogger("gst_inbox")
@@ -59,8 +60,8 @@ templates.env.filters["inr"] = format_inr
 templates.env.filters["stampdate"] = format_stamp_date
 templates.env.filters["ist"] = format_ist
 templates.env.globals["STATE_CODES"] = STATE_CODES
-templates.env.globals.update(attention=attention, gst_total=gst_total, low_confidence_fields=low_confidence_fields,
-                             supplier_name_read=supplier_name_read)
+templates.env.globals.update(failed_results=failed_results, gst_total=gst_total,
+                             low_confidence_fields=low_confidence_fields, supplier_name_read=supplier_name_read)
 
 
 def seed_sample_clients(session: Session) -> None:
@@ -116,7 +117,7 @@ def _client_or_404(session: Session, client_id: int) -> Client:
 
 STATUS_TABS = [
     ("all", "All"),
-    (InvoiceStatus.NEEDS_REVIEW, "Received"),
+    (InvoiceStatus.NEEDS_REVIEW, "Query"),
     (InvoiceStatus.READY, "Checked"),
     (InvoiceStatus.APPROVED, "Approved"),
     (InvoiceStatus.REJECTED, "Rejected"),
@@ -164,7 +165,8 @@ def _add_routes(app: FastAPI) -> None:
             tab_counts["all"] = sum(by_status.values())
             tab_counts["unreadable"] = len(failed)
             if status != "unreadable":
-                query = select(Invoice).where(Invoice.client_id == current.id)
+                query = select(Invoice).where(Invoice.client_id == current.id).options(
+                    selectinload(Invoice.validation_results))
                 if status != "all":
                     query = query.where(Invoice.status == status)
                 invoices = session.scalars(query.order_by(Invoice.created_at.desc()).limit(500)).all()
