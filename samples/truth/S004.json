@@ -16,10 +16,10 @@
     "taxable_value": "58251.25",
     "cgst": "0.00",
     "sgst": "0.00",
-    "igst": "7042.09",
+    "igst": "3234.12",
     "cess": "0.00",
-    "round_off": "-0.34",
-    "total": "65293.00",
+    "round_off": "-0.37",
+    "total": "61485.00",
     "line_items": [
       {
         "description": "Corrugated carton 5-ply",
@@ -27,7 +27,7 @@
         "quantity": 1,
         "unit_price": "44.55",
         "taxable_value": "44.55",
-        "gst_rate": 12.0
+        "gst_rate": 5.0
       },
       {
         "description": "PVC granules (per kg)",
@@ -51,7 +51,7 @@
         "quantity": 100,
         "unit_price": "543.55",
         "taxable_value": "54355.00",
-        "gst_rate": 12.0
+        "gst_rate": 5.0
       }
     ]
   },

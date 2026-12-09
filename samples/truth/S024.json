@@ -16,10 +16,10 @@
     "taxable_value": "1521903.00",
     "cgst": "0.00",
     "sgst": "0.00",
-    "igst": "182628.36",
+    "igst": "76095.15",
     "cess": "0.00",
-    "round_off": "-0.36",
-    "total": "1704531.00",
+    "round_off": "-0.15",
+    "total": "1597998.00",
     "line_items": [
       {
         "description": "Goods transport service",
@@ -27,7 +27,7 @@
         "quantity": 100,
         "unit_price": "14874.28",
         "taxable_value": "1487428.00",
-        "gst_rate": 12.0
+        "gst_rate": 5.0
       },
       {
         "description": "A4 copier paper 75 GSM (ream)",
@@ -35,7 +35,7 @@
         "quantity": 100,
         "unit_price": "299.41",
         "taxable_value": "29941.00",
-        "gst_rate": 12.0
+        "gst_rate": 5.0
       },
       {
         "description": "Corrugated carton 5-ply",
@@ -43,7 +43,7 @@
         "quantity": 100,
         "unit_price": "45.34",
         "taxable_value": "4534.00",
-        "gst_rate": 12.0
+        "gst_rate": 5.0
       }
     ]
   },

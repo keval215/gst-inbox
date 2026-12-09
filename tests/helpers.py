@@ -5,10 +5,10 @@ from datetime import date
 from app.models import Client, Document, FinancialYear, Invoice, LineItem
 from app.services.gstin import make_gstin
 
-SUPPLIER_27 = make_gstin("27", "ABCDE1234F")
-SUPPLIER_29 = make_gstin("29", "LMNOP4321Q")
-BUYER_29 = make_gstin("29", "PQRSX5678K")
-OTHER_29 = make_gstin("29", "ZZZZZ9999Z")
+SUPPLIER_27 = make_gstin("27", "ABCPE1234F")
+SUPPLIER_29 = make_gstin("29", "LMNCP4321Q")
+BUYER_29 = make_gstin("29", "PQRCX5678K")
+OTHER_29 = make_gstin("29", "ZZZFZ9999Z")
 TODAY = date(2026, 12, 9)
 
 

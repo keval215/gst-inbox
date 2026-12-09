@@ -14,12 +14,12 @@
     "place_of_supply": "27",
     "reverse_charge": false,
     "taxable_value": "31709.45",
-    "cgst": "2533.22",
-    "sgst": "2533.22",
+    "cgst": "2371.65",
+    "sgst": "2371.65",
     "igst": "0.00",
     "cess": "0.00",
-    "round_off": "0.11",
-    "total": "36776.00",
+    "round_off": "0.25",
+    "total": "36453.00",
     "line_items": [
       {
         "description": "Jute sacking bag",
@@ -51,7 +51,7 @@
         "quantity": 20,
         "unit_price": "230.82",
         "taxable_value": "4616.40",
-        "gst_rate": 12.0
+        "gst_rate": 5.0
       }
     ]
   },

@@ -16,10 +16,10 @@
     "taxable_value": "1321178.16",
     "cgst": "0.00",
     "sgst": "0.00",
-    "igst": "237717.31",
+    "igst": "237606.75",
     "cess": "0.00",
-    "round_off": "-0.47",
-    "total": "1559895.00",
+    "round_off": "0.09",
+    "total": "1559785.00",
     "line_items": [
       {
         "description": "Corrugated carton 5-ply",
@@ -27,7 +27,7 @@
         "quantity": 1,
         "unit_price": "32.78",
         "taxable_value": "32.78",
-        "gst_rate": 12.0
+        "gst_rate": 5.0
       },
       {
         "description": "LED panel light 18W",
@@ -35,7 +35,7 @@
         "quantity": 2,
         "unit_price": "773.31",
         "taxable_value": "1546.62",
-        "gst_rate": 12.0
+        "gst_rate": 5.0
       },
       {
         "description": "Cordless drill 18V",

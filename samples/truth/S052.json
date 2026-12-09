@@ -14,12 +14,12 @@
     "place_of_supply": "24",
     "reverse_charge": false,
     "taxable_value": "151977.89",
-    "cgst": "12910.21",
-    "sgst": "12910.21",
+    "cgst": "12014.45",
+    "sgst": "12014.45",
     "igst": "0.00",
     "cess": "0.00",
-    "round_off": "-0.31",
-    "total": "177798.00",
+    "round_off": "0.21",
+    "total": "176007.00",
     "line_items": [
       {
         "description": "Goods transport service",
@@ -27,7 +27,7 @@
         "quantity": 1,
         "unit_price": "17343.19",
         "taxable_value": "17343.19",
-        "gst_rate": 12.0
+        "gst_rate": 5.0
       },
       {
         "description": "Cordless drill 18V",
@@ -51,7 +51,7 @@
         "quantity": 5,
         "unit_price": "288.37",
         "taxable_value": "1441.85",
-        "gst_rate": 12.0
+        "gst_rate": 5.0
       },
       {
         "description": "LED panel light 18W",
@@ -59,7 +59,7 @@
         "quantity": 12,
         "unit_price": "567.35",
         "taxable_value": "6808.20",
-        "gst_rate": 12.0
+        "gst_rate": 5.0
       }
     ]
   },

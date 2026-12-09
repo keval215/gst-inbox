@@ -14,12 +14,12 @@
     "place_of_supply": "24",
     "reverse_charge": false,
     "taxable_value": "336197.95",
-    "cgst": "29413.61",
-    "sgst": "29413.61",
+    "cgst": "28450.62",
+    "sgst": "28450.62",
     "igst": "0.00",
     "cess": "0.00",
-    "round_off": "-0.17",
-    "total": "395025.00",
+    "round_off": "-0.19",
+    "total": "393099.00",
     "line_items": [
       {
         "description": "LED panel light 18W",
@@ -27,7 +27,7 @@
         "quantity": 50,
         "unit_price": "537.37",
         "taxable_value": "26868.50",
-        "gst_rate": 12.0
+        "gst_rate": 5.0
       },
       {
         "description": "MS steel rod 12 mm",
@@ -43,7 +43,7 @@
         "quantity": 25,
         "unit_price": "25.82",
         "taxable_value": "645.50",
-        "gst_rate": 12.0
+        "gst_rate": 5.0
       },
       {
         "description": "Copper wire 2.5 sq mm (90 m coil)",

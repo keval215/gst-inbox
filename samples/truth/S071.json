@@ -16,10 +16,10 @@
     "taxable_value": "415040.13",
     "cgst": "0.00",
     "sgst": "0.00",
-    "igst": "57090.55",
+    "igst": "36375.70",
     "cess": "0.00",
-    "round_off": "0.32",
-    "total": "472131.00",
+    "round_off": "0.17",
+    "total": "451416.00",
     "line_items": [
       {
         "description": "PVC granules (per kg)",
@@ -35,7 +35,7 @@
         "quantity": 25,
         "unit_price": "11792.24",
         "taxable_value": "294806.00",
-        "gst_rate": 12.0
+        "gst_rate": 5.0
       },
       {
         "description": "Portland cement 53 grade (bag)",
@@ -43,7 +43,7 @@
         "quantity": 2,
         "unit_price": "373.99",
         "taxable_value": "747.98",
-        "gst_rate": 28.0
+        "gst_rate": 18.0
       },
       {
         "description": "Corrugated carton 5-ply",
@@ -51,7 +51,7 @@
         "quantity": 2,
         "unit_price": "25.95",
         "taxable_value": "51.90",
-        "gst_rate": 12.0
+        "gst_rate": 5.0
       },
       {
         "description": "Office chair, mesh back",

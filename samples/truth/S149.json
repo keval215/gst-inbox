@@ -16,10 +16,10 @@
     "taxable_value": "14793.71",
     "cgst": "0.00",
     "sgst": "0.00",
-    "igst": "1755.42",
+    "igst": "739.69",
     "cess": "0.00",
-    "round_off": "-0.13",
-    "total": "16549.00",
+    "round_off": "-0.40",
+    "total": "15533.00",
     "line_items": [
       {
         "description": "A4 copier paper 75 GSM (ream)",
@@ -27,7 +27,7 @@
         "quantity": 50,
         "unit_price": "290.21",
         "taxable_value": "14510.50",
-        "gst_rate": 12.0
+        "gst_rate": 5.0
       },
       {
         "description": "Assam CTC tea (per kg)",

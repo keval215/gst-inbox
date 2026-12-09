@@ -16,10 +16,10 @@
     "taxable_value": "494088.69",
     "cgst": "0.00",
     "sgst": "0.00",
-    "igst": "87617.99",
+    "igst": "86099.79",
     "cess": "0.00",
-    "round_off": "0.32",
-    "total": "581707.00",
+    "round_off": "-0.48",
+    "total": "580188.00",
     "line_items": [
       {
         "description": "LED panel light 18W",
@@ -27,7 +27,7 @@
         "quantity": 50,
         "unit_price": "433.77",
         "taxable_value": "21688.50",
-        "gst_rate": 12.0
+        "gst_rate": 5.0
       },
       {
         "description": "Office chair, mesh back",

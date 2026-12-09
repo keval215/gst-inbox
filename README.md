@@ -49,7 +49,7 @@ Only needed for scans and photos; text PDFs are read directly. Choose one with `
 **OCRia-nano-1 (used first when installed; `install.py` sets it up)**
 
 LlamaIndex's 8.1M-parameter CPU OCR model, run through LiteParse. On the 50 sample photos it
-reads 99% of fields correctly against 93% for Tesseract, at about 0.9 s per page. Its licence
+reads 99% of fields correctly against 93% for Tesseract, at about 0.8 s per page. Its licence
 (a modified OpenRAIL-M, shipped with the model) allows research and benchmarking but not use as
 part of a document-extraction product. Commercial use needs a licence from LlamaIndex;
 set `OCR_ENGINE=tesseract` to avoid it.
@@ -95,7 +95,7 @@ check puts it in **Query** for review. Errors and warnings both route to review.
 
 | Check | Fails when | |
 |---|---|---|
-| Required fields | supplier name, GSTIN, invoice number, date, taxable value or total was not read | error |
+| Required fields | supplier name, GSTIN, invoice number, date, taxable value or total was not read (a supplier GSTIN is not needed under reverse charge) | error |
 | Supplier and buyer GSTIN | wrong format, state code or check character | error |
 | Billed to the client | the buyer GSTIN is not the client's | error |
 | Place of supply | missing or not a GST state code | error |
@@ -105,17 +105,26 @@ check puts it in **Query** for review. Errors and warnings both route to review.
 | Line amount | quantity x rate is not the line amount (within Rs 1) | error |
 | Lines add up | line amounts do not add up to the taxable value | error |
 | Grand total | taxable value + taxes + cess + round-off is not the total (within Rs 1) | error |
-| Invoice date | the date is in the future | error |
+| Invoice date | the date is in the future or before GST began (1 Jul 2017) | error |
 | Duplicate | same supplier GSTIN and invoice number already in the client's financial year | error |
+| Composition supplier | the document says composition scheme and shows GST (error), or says it with no tax: no input tax credit (warning). A "bill of supply" that shows GST is a warning | error / warning |
+| GSTIN holder type | the PAN inside a GSTIN has an invalid holder letter | warning |
+| Reverse charge | the invoice says reverse charge yet shows GST | warning |
+| GST rate | a rate that is not a GST slab, or 12% / 28% on an invoice dated after 22 Sep 2025, when those slabs were withdrawn | warning |
+| Cess | cess charged on an invoice dated after 1 Feb 2026, when the tobacco compensation cess ended | warning |
+| Invoice number | more than 16 characters, or characters other than letters, numbers, hyphen and slash (Rule 46) | warning |
+| HSN / SAC code | not 4, 6 or 8 digits, or a service code (99...) that is not 6 digits | warning |
+| ITC deadline | the 30 November after the financial year (Section 16(4)) has passed | warning |
 | Place of supply vs buyer's state | they differ | warning |
-| GST rate, round-off | a rate that is not a standard slab, or a round-off over Rs 1 | warning |
+| Round-off | over Rs 1 | warning |
 | Look-alike | same date and total as an earlier invoice from the same supplier or with the same number | warning |
 | Reader unsure | Sarvam's confidence for a field is below 85% | warning |
 
 Duplicates compare invoice numbers ignoring case, spaces and punctuation, only within one client
 and one financial year, and ignore rejected invoices. Cess is included in the total check.
-Reverse charge is read and shown but does not change the checks, and composition-scheme
-suppliers cannot be told apart from the invoice, so they are not checked.
+Composition and bill-of-supply checks read phrases in the document text, so they work only when the
+document was read locally. [docs/gst-rules.md](docs/gst-rules.md) lists the rule behind each check,
+how well it was verified (several official pages could not be opened) and what is not covered.
 
 On the 150 samples, each of the 63 planted errors is flagged by the check for that error and none
 of the 87 clean invoices raises a flag (`tests/test_validation_samples.py`).

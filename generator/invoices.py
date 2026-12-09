@@ -135,7 +135,7 @@ def plant_error(inv: PrintedInvoice, error: str, rng: random.Random) -> bool:
 
     elif error == "tax_amount_mismatch":
         # Tax worked out at a lower slab than the rate printed on the lines.
-        wrong_rate = {2800: 1800, 1800: 1200, 1200: 500, 500: 300}
+        wrong_rate = {4000: 1800, 1800: 500, 500: 300}
         wrong_lines = [replace(l, gst_rate_bp=wrong_rate[l.gst_rate_bp]) for l in inv.lines]
         inv.cgst_paise, inv.sgst_paise, inv.igst_paise = compute_taxes(wrong_lines, intra)
         finish_totals(inv)

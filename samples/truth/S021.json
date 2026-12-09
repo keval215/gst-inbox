@@ -14,12 +14,12 @@
     "place_of_supply": "27",
     "reverse_charge": false,
     "taxable_value": "28952.25",
-    "cgst": "2401.33",
-    "sgst": "2451.33",
+    "cgst": "2162.88",
+    "sgst": "2212.88",
     "igst": "0.00",
     "cess": "0.00",
-    "round_off": "0.09",
-    "total": "33805.00",
+    "round_off": "-0.01",
+    "total": "33328.00",
     "line_items": [
       {
         "description": "PVC granules (per kg)",
@@ -35,7 +35,7 @@
         "quantity": 25,
         "unit_price": "272.51",
         "taxable_value": "6812.75",
-        "gst_rate": 12.0
+        "gst_rate": 5.0
       },
       {
         "description": "Cordless drill 18V",

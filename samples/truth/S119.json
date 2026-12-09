@@ -14,12 +14,12 @@
     "place_of_supply": "24",
     "reverse_charge": false,
     "taxable_value": "147742.50",
-    "cgst": "12091.17",
-    "sgst": "12091.17",
+    "cgst": "10684.57",
+    "sgst": "10684.57",
     "igst": "0.00",
     "cess": "0.00",
-    "round_off": "0.16",
-    "total": "171925.00",
+    "round_off": "0.36",
+    "total": "169112.00",
     "line_items": [
       {
         "description": "LED panel light 18W",
@@ -27,7 +27,7 @@
         "quantity": 20,
         "unit_price": "648.40",
         "taxable_value": "12968.00",
-        "gst_rate": 12.0
+        "gst_rate": 5.0
       },
       {
         "description": "A4 copier paper 75 GSM (ream)",
@@ -35,7 +35,7 @@
         "quantity": 100,
         "unit_price": "250.26",
         "taxable_value": "25026.00",
-        "gst_rate": 12.0
+        "gst_rate": 5.0
       },
       {
         "description": "Corrugated carton 5-ply",
@@ -43,7 +43,7 @@
         "quantity": 50,
         "unit_price": "43.89",
         "taxable_value": "2194.50",
-        "gst_rate": 12.0
+        "gst_rate": 5.0
       },
       {
         "description": "Printing of brochures (per 100)",

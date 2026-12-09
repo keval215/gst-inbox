@@ -16,10 +16,10 @@
     "taxable_value": "13280.77",
     "cgst": "0.00",
     "sgst": "0.00",
-    "igst": "1593.69",
+    "igst": "664.04",
     "cess": "0.00",
-    "round_off": "-0.46",
-    "total": "14874.00",
+    "round_off": "0.19",
+    "total": "13945.00",
     "line_items": [
       {
         "description": "Caustic soda flakes (per kg)",

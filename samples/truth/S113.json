@@ -16,10 +16,10 @@
     "taxable_value": "222143.05",
     "cgst": "0.00",
     "sgst": "0.00",
-    "igst": "38637.90",
+    "igst": "37086.73",
     "cess": "0.00",
-    "round_off": "0.05",
-    "total": "260781.00",
+    "round_off": "0.22",
+    "total": "259230.00",
     "line_items": [
       {
         "description": "Software support, monthly",
@@ -43,7 +43,7 @@
         "quantity": 50,
         "unit_price": "443.19",
         "taxable_value": "22159.50",
-        "gst_rate": 12.0
+        "gst_rate": 5.0
       },
       {
         "description": "Jute sacking bag",

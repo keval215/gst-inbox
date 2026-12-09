@@ -16,10 +16,10 @@
     "taxable_value": "30277.33",
     "cgst": "0.00",
     "sgst": "0.00",
-    "igst": "4819.20",
+    "igst": "4817.47",
     "cess": "0.00",
-    "round_off": "0.47",
-    "total": "35097.00",
+    "round_off": "0.20",
+    "total": "35095.00",
     "line_items": [
       {
         "description": "Assam CTC tea (per kg)",
@@ -43,7 +43,7 @@
         "quantity": 1,
         "unit_price": "24.77",
         "taxable_value": "24.77",
-        "gst_rate": 12.0
+        "gst_rate": 5.0
       },
       {
         "description": "Hex bolt M10 x 50 (box of 100)",

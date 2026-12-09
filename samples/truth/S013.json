@@ -14,12 +14,12 @@
     "place_of_supply": "29",
     "reverse_charge": false,
     "taxable_value": "10684.44",
-    "cgst": "1473.09",
-    "sgst": "1473.09",
+    "cgst": "943.12",
+    "sgst": "943.12",
     "igst": "0.00",
     "cess": "0.00",
-    "round_off": "0.38",
-    "total": "13631.00",
+    "round_off": "0.32",
+    "total": "12571.00",
     "line_items": [
       {
         "description": "A4 copier paper 75 GSM (ream)",
@@ -27,7 +27,7 @@
         "quantity": 1,
         "unit_price": "284.19",
         "taxable_value": "284.19",
-        "gst_rate": 12.0
+        "gst_rate": 5.0
       },
       {
         "description": "Portland cement 53 grade (bag)",
@@ -35,7 +35,7 @@
         "quantity": 25,
         "unit_price": "416.01",
         "taxable_value": "10400.25",
-        "gst_rate": 28.0
+        "gst_rate": 18.0
       }
     ]
   },

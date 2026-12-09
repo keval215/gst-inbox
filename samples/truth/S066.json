@@ -16,10 +16,10 @@
     "taxable_value": "24185.77",
     "cgst": "0.00",
     "sgst": "0.00",
-    "igst": "4301.07",
+    "igst": "4239.98",
     "cess": "0.00",
-    "round_off": "0.16",
-    "total": "28487.00",
+    "round_off": "0.25",
+    "total": "28426.00",
     "line_items": [
       {
         "description": "Corrugated carton 5-ply",
@@ -27,7 +27,7 @@
         "quantity": 5,
         "unit_price": "33.72",
         "taxable_value": "168.60",
-        "gst_rate": 12.0
+        "gst_rate": 5.0
       },
       {
         "description": "Caustic soda flakes (per kg)",
@@ -51,7 +51,7 @@
         "quantity": 3,
         "unit_price": "234.72",
         "taxable_value": "704.16",
-        "gst_rate": 12.0
+        "gst_rate": 5.0
       },
       {
         "description": "Copper wire 2.5 sq mm (90 m coil)",

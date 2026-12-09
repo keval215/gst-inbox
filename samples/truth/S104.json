@@ -16,10 +16,10 @@
     "taxable_value": "19236.00",
     "cgst": "0.00",
     "sgst": "0.00",
-    "igst": "5013.16",
+    "igst": "3159.48",
     "cess": "0.00",
-    "round_off": "-0.16",
-    "total": "24249.00",
+    "round_off": "-0.48",
+    "total": "22395.00",
     "line_items": [
       {
         "description": "Portland cement 53 grade (bag)",
@@ -27,7 +27,7 @@
         "quantity": 20,
         "unit_price": "395.26",
         "taxable_value": "16905.20",
-        "gst_rate": 28.0
+        "gst_rate": 18.0
       },
       {
         "description": "LED panel light 18W",
@@ -35,7 +35,7 @@
         "quantity": 5,
         "unit_price": "466.16",
         "taxable_value": "2330.80",
-        "gst_rate": 12.0
+        "gst_rate": 5.0
       }
     ]
   },

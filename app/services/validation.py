@@ -17,6 +17,13 @@ from app.services.gstin import STATE_CODES, check_gstin
 TOLERANCE = 100  # one rupee in paise, for rounding and unprinted round-off
 SPLIT_TOLERANCE = 2  # CGST and SGST may differ by a paisa or two from rounding
 GST_RATES_BP = {0, 10, 25, 100, 150, 300, 500, 1200, 1800, 2800, 4000}
+WITHDRAWN_RATES_BP = {1200, 2800}  # slabs removed on 22 Sep 2025
+GST_START = date(2017, 7, 1)
+RATE_REFORM = date(2025, 9, 22)
+TOBACCO_CESS_END = date(2026, 2, 1)
+PAN_HOLDER_TYPES = "ABCFGHJLPT"  # 4th character of a PAN
+COMPOSITION_TEXT = re.compile(r"composition\s+(taxable\s+person|dealer|scheme|levy)", re.I)
+BILL_OF_SUPPLY_TEXT = re.compile(r"bill\s+of\s+supply", re.I)
 
 
 @dataclass(frozen=True)
@@ -36,6 +43,7 @@ class Context:
     today: date
     duplicates: list[Invoice]  # earlier invoices with the same supplier GSTIN and number
     lookalikes: list[Invoice]  # earlier invoices with the same date and total from the same supplier or number
+    text: str | None = None  # text read from the document, when it was read locally
 
 
 def _ok(code: str, message: str, field: str | None = None) -> Finding:
@@ -79,7 +87,7 @@ def required_fields(c: Context) -> Finding:
     inv = c.invoice
     present = [
         ("supplier name", supplier_name_read(inv.supplier_name)),
-        ("supplier GSTIN", bool(inv.supplier_gstin)),
+        ("supplier GSTIN", bool(inv.supplier_gstin) or inv.reverse_charge),
         ("invoice number", bool(inv.invoice_number)),
         ("invoice date", inv.invoice_date is not None),
         ("taxable value", inv.taxable_paise is not None),
@@ -188,11 +196,21 @@ def gst_rates(c: Context) -> Finding | None:
     if not rated:
         return None
     odd = [line for line in rated if line.gst_rate_bp not in GST_RATES_BP]
+    old = [line for line in rated if line.gst_rate_bp in WITHDRAWN_RATES_BP] \
+        if c.invoice.invoice_date and c.invoice.invoice_date >= RATE_REFORM else []
+    problems = []
     if odd:
-        text = "; ".join(f"line {line.line_no} shows {_pct(line.gst_rate_bp)}" for line in odd)
-        return _fail("GST_RATES", "line_items", "Unusual GST rate",
-                     f"Not a standard GST rate: {text}. It may have been misread.", Severity.WARNING)
-    return _ok("GST_RATES", "All line rates are standard GST rates.", "line_items")
+        problems.append("Not a standard GST rate: " + "; ".join(
+            f"line {line.line_no} shows {_pct(line.gst_rate_bp)}" for line in odd) + ". It may have been misread.")
+    if old:
+        problems.append("The 12% and 28% slabs were withdrawn on 22 Sep 2025 (rates are now 5%, 18% and 40%, "
+                        "plus a few special rates): " + "; ".join(
+                            f"line {line.line_no} shows {_pct(line.gst_rate_bp)}" for line in old)
+                        + ". Check the rate, or the date of supply if it was before that day.")
+    if problems:
+        return _fail("GST_RATES", "line_items", "Unusual GST rate" if odd else "Withdrawn GST slab",
+                     " ".join(problems), Severity.WARNING)
+    return _ok("GST_RATES", "All line rates are current GST rates.", "line_items")
 
 
 def tax_amount(c: Context) -> Finding | None:
@@ -205,6 +223,8 @@ def tax_amount(c: Context) -> Finding | None:
         by_rate[line.gst_rate_bp] = by_rate.get(line.gst_rate_bp, 0) + line.taxable_paise
     expected = sum(_round(Decimal(amount) * bp / 10000) for bp, amount in by_rate.items())
     actual = (inv.cgst_paise or 0) + (inv.sgst_paise or 0) + (inv.igst_paise or 0)
+    if inv.reverse_charge and actual == 0:
+        return None
     if abs(expected - actual) > len(lines) + 1:
         rates = _join([_pct(bp) for bp in sorted(by_rate)])
         return _fail("TAX_AMOUNT", "igst" if inv.igst_paise else "cgst", "Tax does not match the rates",
@@ -277,7 +297,10 @@ def invoice_date(c: Context) -> Finding | None:
     if value > c.today:
         return _fail("INVOICE_DATE", "invoice_date", "Date in the future",
                      f"The invoice date {value:%d %b %Y} is after today ({c.today:%d %b %Y}).")
-    return _ok("INVOICE_DATE", "The invoice date is not in the future.", "invoice_date")
+    if value < GST_START:
+        return _fail("INVOICE_DATE", "invoice_date", "Date before GST",
+                     f"The invoice date {value:%d %b %Y} is before GST began on 1 Jul 2017; the year may be misread.")
+    return _ok("INVOICE_DATE", "The invoice date is valid.", "invoice_date")
 
 
 def _earlier(invoices: list[Invoice]) -> str:
@@ -315,10 +338,116 @@ def reader_confidence(c: Context) -> Finding | None:
     return _ok("READER_UNSURE", "The reader was confident about every field.")
 
 
+def pan_type(c: Context) -> Finding | None:
+    bad = []
+    for who, gstin in (("supplier", c.invoice.supplier_gstin), ("buyer", c.invoice.buyer_gstin)):
+        if gstin and len(gstin) == 15 and gstin[5].isalpha() and gstin[5].upper() not in PAN_HOLDER_TYPES:
+            bad.append(f"the {who}'s GSTIN {gstin} has {gstin[5]} as the holder type")
+    checked = [g for g in (c.invoice.supplier_gstin, c.invoice.buyer_gstin) if g and len(g) == 15]
+    if not checked:
+        return None
+    if bad:
+        return _fail("PAN_TYPE", "supplier_gstin", "GSTIN holder type invalid",
+                     f"The PAN inside a GSTIN has a holder type letter, one of {', '.join(PAN_HOLDER_TYPES)}; "
+                     + _join(bad) + ". The GSTIN may be misread.", Severity.WARNING)
+    return _ok("PAN_TYPE", "The PAN inside each GSTIN has a valid holder type.", "supplier_gstin")
+
+
+def reverse_charge(c: Context) -> Finding | None:
+    inv = c.invoice
+    if not inv.reverse_charge:
+        return None
+    tax = (inv.cgst_paise or 0) + (inv.sgst_paise or 0) + (inv.igst_paise or 0)
+    if tax > 0:
+        return _fail("REVERSE_CHARGE", "igst" if inv.igst_paise else "cgst", "GST charged under reverse charge",
+                     f"The invoice is marked reverse charge, so the client pays the GST, yet it shows GST of "
+                     f"{_inr(tax)}. One of the two is wrong.", Severity.WARNING)
+    return _ok("REVERSE_CHARGE", "Reverse charge: no GST is charged on the invoice. The client pays the tax "
+               "and can claim it as input tax credit.", "igst")
+
+
+def composition_supplier(c: Context) -> Finding | None:
+    text = c.text or ""
+    inv = c.invoice
+    tax = (inv.cgst_paise or 0) + (inv.sgst_paise or 0) + (inv.igst_paise or 0)
+    if COMPOSITION_TEXT.search(text):
+        if tax > 0:
+            return _fail("COMPOSITION", "igst" if inv.igst_paise else "cgst", "Composition supplier charged GST",
+                         f"The document says the supplier is under the composition scheme, which cannot collect "
+                         f"GST, but it shows GST of {_inr(tax)}.")
+        return _fail("COMPOSITION", None, "Composition supplier: no ITC",
+                     "The document says the supplier is under the composition scheme. It cannot collect GST, so "
+                     "the client cannot claim input tax credit on this purchase.", Severity.WARNING)
+    if BILL_OF_SUPPLY_TEXT.search(text) and tax > 0:
+        return _fail("COMPOSITION", None, "Bill of supply shows GST",
+                     f"The document is a bill of supply, which carries no tax, yet it shows GST of {_inr(tax)}. "
+                     "It may be an invoice-cum-bill of supply, or from a composition supplier.", Severity.WARNING)
+    return None
+
+
+def cess(c: Context) -> Finding | None:
+    amount, when = c.invoice.cess_paise, c.invoice.invoice_date
+    if not amount or when is None or when < TOBACCO_CESS_END:
+        return None
+    return _fail("CESS", "cess", "Cess after 1 Feb 2026",
+                 f"A cess of {_inr(amount)} is charged on an invoice dated {when:%d %b %Y}. The GST compensation "
+                 "cess on tobacco and pan masala ended on 1 Feb 2026 (replaced by excise duty and a health cess "
+                 "outside the GST invoice). Check the amount.", Severity.WARNING)
+
+
+def invoice_number_format(c: Context) -> Finding | None:
+    number = c.invoice.invoice_number
+    if not number:
+        return None
+    problems = []
+    if len(number) > 16:
+        problems.append(f"it has {len(number)} characters and the limit is 16")
+    if re.search(r"[^A-Za-z0-9/-]", number):
+        problems.append("it has characters other than letters, numbers, hyphen and slash")
+    if problems:
+        return _fail("INVOICE_NUMBER", "invoice_number", "Invoice number format",
+                     f"Invoice number {number} does not follow GST Rule 46: {' and '.join(problems)}.",
+                     Severity.WARNING)
+    return _ok("INVOICE_NUMBER", "The invoice number follows GST Rule 46.", "invoice_number")
+
+
+def hsn_sac_format(c: Context) -> Finding | None:
+    coded = [line for line in c.invoice.line_items if line.hsn_sac]
+    if not coded:
+        return None
+    problems = []
+    for line in coded:
+        code = re.sub(r"\s", "", line.hsn_sac)
+        if not code.isdigit() or len(code) not in (4, 6, 8):
+            problems.append(f"line {line.line_no} has {line.hsn_sac!r}, which is not a 4, 6 or 8 digit code")
+        elif code.startswith("99") and len(code) != 6:
+            problems.append(f"line {line.line_no} has {code}, but service (SAC) codes have 6 digits")
+    if problems:
+        return _fail("HSN_SAC", "line_items", "HSN/SAC code format", "; ".join(problems) + ". It may be misread.",
+                     Severity.WARNING)
+    return _ok("HSN_SAC", "Every HSN/SAC code has a valid length.", "line_items")
+
+
+def itc_time_limit(c: Context) -> Finding | None:
+    value = c.invoice.invoice_date
+    if value is None:
+        return None
+    year_start = value.year if value.month >= 4 else value.year - 1
+    deadline = date(year_start + 1, 11, 30)
+    if c.today > deadline:
+        return _fail("ITC_DEADLINE", "invoice_date", "ITC deadline passed",
+                     f"The last date to claim input tax credit on this invoice was {deadline:%d %b %Y} "
+                     "(Section 16(4): 30 November after the financial year ends, or the annual return if filed "
+                     "earlier).", Severity.WARNING)
+    return _ok("ITC_DEADLINE", f"Input tax credit on this invoice can be claimed until {deadline:%d %b %Y}.",
+               "invoice_date")
+
+
 RULES = [
-    required_fields, supplier_gstin, buyer_gstin, buyer_is_client, place_of_supply, place_matches_buyer,
-    supply_type, cgst_equals_sgst, gst_rates, tax_amount, line_amounts, lines_sum, grand_total, round_off,
-    invoice_date, duplicate_invoice, lookalike_invoice, reader_confidence,
+    required_fields, supplier_gstin, buyer_gstin, pan_type, buyer_is_client, place_of_supply, place_matches_buyer,
+    supply_type, cgst_equals_sgst, reverse_charge, composition_supplier, gst_rates, tax_amount, line_amounts,
+    lines_sum, grand_total, round_off, cess, invoice_number_format, hsn_sac_format, invoice_date, itc_time_limit,
+    duplicate_invoice, lookalike_invoice, reader_confidence,
 ]
 
 
@@ -362,7 +491,8 @@ def run_validation(session: Session, invoice: Invoice, today: date | None = None
     """Check the invoice, replace its stored results and route it to review or ready (approved stays approved)."""
     client = session.get(Client, invoice.client_id)
     exact, similar = find_duplicates(session, invoice)
-    findings = validate(Context(invoice, client, today or date.today(), exact, similar))
+    text = invoice.document.raw_text if invoice.document is not None else None
+    findings = validate(Context(invoice, client, today or date.today(), exact, similar, text))
 
     invoice.validation_results.clear()
     invoice.validation_results.extend(

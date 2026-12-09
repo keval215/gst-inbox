@@ -16,10 +16,10 @@
     "taxable_value": "172147.05",
     "cgst": "0.00",
     "sgst": "0.00",
-    "igst": "31773.73",
+    "igst": "30830.02",
     "cess": "0.00",
-    "round_off": "0.22",
-    "total": "203921.00",
+    "round_off": "-0.07",
+    "total": "202977.00",
     "line_items": [
       {
         "description": "A4 copier paper 75 GSM (ream)",
@@ -27,7 +27,7 @@
         "quantity": 5,
         "unit_price": "240.69",
         "taxable_value": "1203.45",
-        "gst_rate": 12.0
+        "gst_rate": 5.0
       },
       {
         "description": "MS steel rod 12 mm",
@@ -51,7 +51,7 @@
         "quantity": 20,
         "unit_price": "429.74",
         "taxable_value": "8594.80",
-        "gst_rate": 28.0
+        "gst_rate": 18.0
       }
     ]
   },

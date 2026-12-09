@@ -16,10 +16,10 @@
     "taxable_value": "189173.63",
     "cgst": "0.00",
     "sgst": "0.00",
-    "igst": "23187.81",
+    "igst": "10203.97",
     "cess": "0.00",
-    "round_off": "-0.44",
-    "total": "212361.00",
+    "round_off": "0.40",
+    "total": "199378.00",
     "line_items": [
       {
         "description": "Goods transport service",
@@ -27,7 +27,7 @@
         "quantity": 25,
         "unit_price": "7294.50",
         "taxable_value": "182362.50",
-        "gst_rate": 12.0
+        "gst_rate": 5.0
       },
       {
         "description": "Office chair, mesh back",
@@ -43,7 +43,7 @@
         "quantity": 5,
         "unit_price": "436.92",
         "taxable_value": "2184.60",
-        "gst_rate": 28.0
+        "gst_rate": 18.0
       },
       {
         "description": "Jute sacking bag",

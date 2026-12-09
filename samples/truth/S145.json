@@ -14,12 +14,12 @@
     "place_of_supply": "27",
     "reverse_charge": false,
     "taxable_value": "843.25",
-    "cgst": "50.60",
-    "sgst": "55.60",
+    "cgst": "21.08",
+    "sgst": "26.08",
     "igst": "0.00",
     "cess": "0.00",
-    "round_off": "-0.45",
-    "total": "949.00",
+    "round_off": "-0.41",
+    "total": "890.00",
     "line_items": [
       {
         "description": "Corrugated carton 5-ply",
@@ -27,7 +27,7 @@
         "quantity": 25,
         "unit_price": "33.73",
         "taxable_value": "843.25",
-        "gst_rate": 12.0
+        "gst_rate": 5.0
       }
     ]
   },

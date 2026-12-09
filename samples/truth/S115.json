@@ -14,12 +14,12 @@
     "place_of_supply": "24",
     "reverse_charge": false,
     "taxable_value": "19270.47",
-    "cgst": "1729.71",
-    "sgst": "1729.71",
+    "cgst": "1724.31",
+    "sgst": "1724.31",
     "igst": "0.00",
     "cess": "0.00",
-    "round_off": "0.11",
-    "total": "22730.00",
+    "round_off": "-0.09",
+    "total": "22719.00",
     "line_items": [
       {
         "description": "Corrugated carton 5-ply",
@@ -27,7 +27,7 @@
         "quantity": 5,
         "unit_price": "30.88",
         "taxable_value": "154.40",
-        "gst_rate": 12.0
+        "gst_rate": 5.0
       },
       {
         "description": "Office chair, mesh back",

@@ -14,12 +14,12 @@
     "place_of_supply": "24",
     "reverse_charge": false,
     "taxable_value": "12050.75",
-    "cgst": "1375.12",
-    "sgst": "1375.12",
+    "cgst": "908.23",
+    "sgst": "908.23",
     "igst": "0.00",
     "cess": "0.00",
-    "round_off": "0.01",
-    "total": "14801.00",
+    "round_off": "-0.21",
+    "total": "13867.00",
     "line_items": [
       {
         "description": "Portland cement 53 grade (bag)",
@@ -27,7 +27,7 @@
         "quantity": 25,
         "unit_price": "373.51",
         "taxable_value": "9337.75",
-        "gst_rate": 28.0
+        "gst_rate": 18.0
       },
       {
         "description": "Jute sacking bag",

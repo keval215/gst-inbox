@@ -16,10 +16,10 @@
     "taxable_value": "7570.02",
     "cgst": "0.00",
     "sgst": "0.00",
-    "igst": "1481.56",
+    "igst": "1161.35",
     "cess": "0.00",
-    "round_off": "0.42",
-    "total": "9052.00",
+    "round_off": "-0.37",
+    "total": "8731.00",
     "line_items": [
       {
         "description": "Caustic soda flakes (per kg)",
@@ -35,7 +35,7 @@
         "quantity": 5,
         "unit_price": "423.67",
         "taxable_value": "2118.35",
-        "gst_rate": 28.0
+        "gst_rate": 18.0
       },
       {
         "description": "A4 copier paper 75 GSM (ream)",
@@ -43,7 +43,7 @@
         "quantity": 5,
         "unit_price": "302.02",
         "taxable_value": "1510.10",
-        "gst_rate": 12.0
+        "gst_rate": 5.0
       },
       {
         "description": "PVC granules (per kg)",
@@ -59,7 +59,7 @@
         "quantity": 1,
         "unit_price": "38.03",
         "taxable_value": "38.03",
-        "gst_rate": 12.0
+        "gst_rate": 5.0
       }
     ]
   },

@@ -14,12 +14,12 @@
     "place_of_supply": "29",
     "reverse_charge": false,
     "taxable_value": "191440.45",
-    "cgst": "18222.41",
-    "sgst": "18222.42",
+    "cgst": "17229.64",
+    "sgst": "17229.64",
     "igst": "0.00",
     "cess": "0.00",
-    "round_off": "-0.28",
-    "total": "227885.00",
+    "round_off": "0.27",
+    "total": "225900.00",
     "line_items": [
       {
         "description": "Portland cement 53 grade (bag)",
@@ -27,7 +27,7 @@
         "quantity": 50,
         "unit_price": "397.11",
         "taxable_value": "19855.50",
-        "gst_rate": 28.0
+        "gst_rate": 18.0
       },
       {
         "description": "Printing of brochures (per 100)",

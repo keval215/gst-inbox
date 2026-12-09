@@ -16,10 +16,10 @@
     "taxable_value": "59833.63",
     "cgst": "0.00",
     "sgst": "0.00",
-    "igst": "10729.10",
+    "igst": "10681.33",
     "cess": "0.00",
-    "round_off": "0.27",
-    "total": "71563.00",
+    "round_off": "0.04",
+    "total": "71515.00",
     "line_items": [
       {
         "description": "MS steel rod 12 mm",
@@ -35,7 +35,7 @@
         "quantity": 1,
         "unit_price": "661.09",
         "taxable_value": "661.09",
-        "gst_rate": 12.0
+        "gst_rate": 5.0
       },
       {
         "description": "Corrugated carton 5-ply",
@@ -43,7 +43,7 @@
         "quantity": 1,
         "unit_price": "21.44",
         "taxable_value": "21.44",
-        "gst_rate": 12.0
+        "gst_rate": 5.0
       }
     ]
   },

@@ -16,10 +16,10 @@
     "taxable_value": "186349.07",
     "cgst": "0.00",
     "sgst": "0.00",
-    "igst": "33684.13",
+    "igst": "33042.11",
     "cess": "0.00",
-    "round_off": "-0.20",
-    "total": "220033.00",
+    "round_off": "-0.18",
+    "total": "219391.00",
     "line_items": [
       {
         "description": "A4 copier paper 75 GSM (ream)",
@@ -27,7 +27,7 @@
         "quantity": 1,
         "unit_price": "292.12",
         "taxable_value": "292.12",
-        "gst_rate": 12.0
+        "gst_rate": 5.0
       },
       {
         "description": "Assam CTC tea (per kg)",
@@ -43,7 +43,7 @@
         "quantity": 12,
         "unit_price": "367.47",
         "taxable_value": "4409.64",
-        "gst_rate": 28.0
+        "gst_rate": 18.0
       },
       {
         "description": "Corrugated carton 5-ply",
@@ -51,7 +51,7 @@
         "quantity": 100,
         "unit_price": "25.80",
         "taxable_value": "2580.00",
-        "gst_rate": 12.0
+        "gst_rate": 5.0
       },
       {
         "description": "Cordless drill 18V",

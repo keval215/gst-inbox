@@ -16,10 +16,10 @@
     "taxable_value": "2016063.46",
     "cgst": "0.00",
     "sgst": "0.00",
-    "igst": "241705.16",
+    "igst": "100739.62",
     "cess": "0.00",
-    "round_off": "0.38",
-    "total": "2257769.00",
+    "round_off": "-0.08",
+    "total": "2116803.00",
     "line_items": [
       {
         "description": "Software support, monthly",
@@ -43,7 +43,7 @@
         "quantity": 5,
         "unit_price": "635.59",
         "taxable_value": "3177.95",
-        "gst_rate": 12.0
+        "gst_rate": 5.0
       },
       {
         "description": "Cordless drill 18V",

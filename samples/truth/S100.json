@@ -14,12 +14,12 @@
     "place_of_supply": "24",
     "reverse_charge": false,
     "taxable_value": "54601.89",
-    "cgst": "6506.62",
-    "sgst": "6506.62",
+    "cgst": "4334.28",
+    "sgst": "4334.28",
     "igst": "0.00",
     "cess": "0.00",
-    "round_off": "-0.13",
-    "total": "67615.00",
+    "round_off": "-0.45",
+    "total": "63270.00",
     "line_items": [
       {
         "description": "Jute sacking bag",
@@ -35,7 +35,7 @@
         "quantity": 100,
         "unit_price": "393.29",
         "taxable_value": "39329.00",
-        "gst_rate": 28.0
+        "gst_rate": 18.0
       },
       {
         "description": "A4 copier paper 75 GSM (ream)",
@@ -43,7 +43,7 @@
         "quantity": 25,
         "unit_price": "231.30",
         "taxable_value": "5882.50",
-        "gst_rate": 12.0
+        "gst_rate": 5.0
       },
       {
         "description": "MS steel rod 12 mm",

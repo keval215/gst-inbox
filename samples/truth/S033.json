@@ -16,10 +16,10 @@
     "taxable_value": "143283.88",
     "cgst": "0.00",
     "sgst": "0.00",
-    "igst": "26447.82",
+    "igst": "25412.50",
     "cess": "0.00",
-    "round_off": "0.30",
-    "total": "169732.00",
+    "round_off": "-0.38",
+    "total": "168696.00",
     "line_items": [
       {
         "description": "Cordless drill 18V",
@@ -35,7 +35,7 @@
         "quantity": 20,
         "unit_price": "415.73",
         "taxable_value": "8314.60",
-        "gst_rate": 28.0
+        "gst_rate": 18.0
       },
       {
         "description": "A4 copier paper 75 GSM (ream)",
@@ -43,7 +43,7 @@
         "quantity": 12,
         "unit_price": "242.69",
         "taxable_value": "2912.28",
-        "gst_rate": 12.0
+        "gst_rate": 5.0
       }
     ]
   },

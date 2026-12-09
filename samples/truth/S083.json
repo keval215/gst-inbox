@@ -16,10 +16,10 @@
     "taxable_value": "1064273.75",
     "cgst": "0.00",
     "sgst": "0.00",
-    "igst": "129317.46",
+    "igst": "56690.34",
     "cess": "0.00",
-    "round_off": "-0.21",
-    "total": "1193591.00",
+    "round_off": "-0.09",
+    "total": "1120964.00",
     "line_items": [
       {
         "description": "Goods transport service",
@@ -27,7 +27,7 @@
         "quantity": 100,
         "unit_price": "10375.10",
         "taxable_value": "1037510.00",
-        "gst_rate": 12.0
+        "gst_rate": 5.0
       },
       {
         "description": "Corrugated carton 5-ply",
@@ -35,7 +35,7 @@
         "quantity": 1,
         "unit_price": "20.25",
         "taxable_value": "20.25",
-        "gst_rate": 12.0
+        "gst_rate": 5.0
       },
       {
         "description": "Printing of brochures (per 100)",

@@ -16,10 +16,10 @@
     "taxable_value": "253245.19",
     "cgst": "0.00",
     "sgst": "0.00",
-    "igst": "39572.43",
+    "igst": "32558.78",
     "cess": "0.00",
-    "round_off": "0.38",
-    "total": "292918.00",
+    "round_off": "0.03",
+    "total": "285904.00",
     "line_items": [
       {
         "description": "MS steel rod 12 mm",
@@ -43,7 +43,7 @@
         "quantity": 100,
         "unit_price": "268.62",
         "taxable_value": "26862.00",
-        "gst_rate": 12.0
+        "gst_rate": 5.0
       },
       {
         "description": "Office chair, mesh back",
@@ -59,7 +59,7 @@
         "quantity": 100,
         "unit_price": "733.33",
         "taxable_value": "73333.00",
-        "gst_rate": 12.0
+        "gst_rate": 5.0
       }
     ]
   },

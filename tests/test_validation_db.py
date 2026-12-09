@@ -50,7 +50,7 @@ def test_a_rejected_original_does_not_count(session):
 
 def test_another_clients_invoice_is_never_a_duplicate(session):
     client, (_, fy) = setup(session)
-    other = Client(name="Other", gstin=make_client().gstin[:2] + "AAAAA0000A1Z5", state_code="29")
+    other = Client(name="Other", gstin=make_client().gstin[:2] + "AAACA0000A1Z5", state_code="29")
     session.add(other)
     session.flush()
     other_fy = FinancialYear(client_id=other.id, label="2026-27", start_date=date(2026, 4, 1), end_date=date(2027, 3, 31))

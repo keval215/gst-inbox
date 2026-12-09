@@ -158,3 +158,89 @@ def test_lookalike_is_a_warning_and_not_shown_with_an_exact_duplicate():
     assert failed(inter_state(), lookalikes=[earlier(5)])["LOOKALIKE"].severity == Severity.WARNING
     both = failed(inter_state(), duplicates=[earlier(5)], lookalikes=[earlier(6)])
     assert "LOOKALIKE" not in both
+
+
+def test_pan_holder_type_must_be_valid():
+    bad = SUPPLIER_27[:5] + "D" + SUPPLIER_27[6:]
+    message = failed(inter_state(supplier_gstin=bad))["PAN_TYPE"].message
+    assert "holder type" in message and bad in message
+    assert "PAN_TYPE" not in failed(inter_state())
+
+
+def test_reverse_charge_invoice_without_tax_is_fine_even_from_an_unregistered_supplier():
+    invoice = inter_state(reverse_charge=True, supplier_gstin=None, igst_paise=None, total_paise=100000)
+    assert failed(invoice) == {}
+
+
+def test_reverse_charge_with_gst_charged_is_flagged():
+    result = failed(inter_state(reverse_charge=True))["REVERSE_CHARGE"]
+    assert "client pays the GST" in result.message and "₹180.00" in result.message
+
+
+def test_composition_supplier_that_charges_gst_is_an_error():
+    text = "Composition taxable person, not eligible to collect tax on supplies"
+    invoice = inter_state()
+    result = {f.code: f for f in validate(Context(invoice, make_client(), TODAY, [], [], text)) if not f.passed}
+    assert result["COMPOSITION"].severity == Severity.ERROR and "₹180.00" in result["COMPOSITION"].message
+
+
+def test_composition_supplier_without_tax_warns_that_there_is_no_itc():
+    invoice = inter_state(igst_paise=None, total_paise=100000, line_items=[line(rate=None)])
+    context = Context(invoice, make_client(), TODAY, [], [], "Bill of Supply - composition dealer")
+    result = {f.code: f for f in validate(context) if not f.passed}
+    assert result["COMPOSITION"].severity == Severity.WARNING and "input tax credit" in result["COMPOSITION"].message
+
+
+def test_bill_of_supply_that_shows_gst_is_a_warning():
+    context = Context(inter_state(), make_client(), TODAY, [], [], "BILL OF SUPPLY")
+    result = {f.code: f for f in validate(context) if not f.passed}
+    assert result["COMPOSITION"].label == "Bill of supply shows GST"
+
+
+def test_no_composition_finding_without_the_phrase():
+    context = Context(inter_state(), make_client(), TODAY, [], [], "Tax Invoice. Fabric composition: cotton")
+    assert all(f.code != "COMPOSITION" for f in validate(context))
+
+
+def test_cess_after_the_tobacco_cess_ended():
+    assert "CESS" in failed(inter_state(cess_paise=500, total_paise=118500, invoice_date=date(2026, 7, 1)))
+    assert "CESS" not in failed(inter_state(cess_paise=500, total_paise=118500, invoice_date=date(2026, 1, 31)))
+
+
+def test_invoice_number_follows_rule_46():
+    assert "INVOICE_NUMBER" not in failed(inter_state(invoice_number="SS/26-27/0001"))
+    assert "17 characters" in failed(inter_state(invoice_number="A" * 17))["INVOICE_NUMBER"].message
+    assert "other than letters" in failed(inter_state(invoice_number="INV 001#"))["INVOICE_NUMBER"].message
+
+
+def test_hsn_and_sac_lengths():
+    def codes(*values):
+        lines = [line(i + 1, qty=1, price=1, amount=1) for i in range(len(values))]
+        for item, value in zip(lines, values):
+            item.hsn_sac = value
+        return failed(inter_state(line_items=lines)).get("HSN_SAC")
+
+    assert codes("7214", "998314", "73181500") is None
+    assert "not a 4, 6 or 8 digit code" in codes("72").message
+    assert "not a 4, 6 or 8 digit code" in codes("99831").message
+    assert "6 digits" in codes("99831400").message
+
+
+def test_itc_deadline_is_30_november_after_the_financial_year():
+    ok = {f.code: f for f in run(inter_state(invoice_date=date(2026, 7, 1)))}["ITC_DEADLINE"]
+    assert ok.passed and "30 Nov 2027" in ok.message
+    late = failed(inter_state(invoice_date=date(2026, 2, 15)))["ITC_DEADLINE"]
+    assert "30 Nov 2026" in late.message and late.severity == Severity.WARNING
+    assert "30 Nov 2026" in {f.code: f for f in run(inter_state(invoice_date=date(2025, 11, 1)))}["ITC_DEADLINE"].message
+
+
+def test_withdrawn_gst_slabs_after_22_september_2025():
+    after = failed(inter_state(line_items=[line(rate=1200)], igst_paise=12000, total_paise=112000))["GST_RATES"]
+    assert after.label == "Withdrawn GST slab" and "22 Sep 2025" in after.message
+    before = inter_state(invoice_date=date(2025, 9, 21), line_items=[line(rate=1200)], igst_paise=12000,
+                         total_paise=112000)
+    assert "GST_RATES" not in failed(before)
+
+
+def test_invoice_dated_before_gst_began():
+    assert "1 Jul 2017" in failed(inter_state(invoice_date=date(2016, 5, 1)))["INVOICE_DATE"].message

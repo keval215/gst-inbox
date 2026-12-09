@@ -16,10 +16,10 @@
     "taxable_value": "4888.52",
     "cgst": "0.00",
     "sgst": "0.00",
-    "igst": "1272.56",
+    "igst": "879.93",
     "cess": "0.00",
-    "round_off": "-0.08",
-    "total": "6161.00",
+    "round_off": "-0.45",
+    "total": "5768.00",
     "line_items": [
       {
         "description": "Portland cement 53 grade (bag)",
@@ -27,7 +27,7 @@
         "quantity": 10,
         "unit_price": "392.62",
         "taxable_value": "3926.20",
-        "gst_rate": 28.0
+        "gst_rate": 18.0
       },
       {
         "description": "Hex bolt M10 x 50 (box of 100)",

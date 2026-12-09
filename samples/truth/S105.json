@@ -16,10 +16,10 @@
     "taxable_value": "7344.40",
     "cgst": "0.00",
     "sgst": "0.00",
-    "igst": "2056.43",
+    "igst": "1321.99",
     "cess": "0.00",
-    "round_off": "0.17",
-    "total": "9401.00",
+    "round_off": "-0.39",
+    "total": "8666.00",
     "line_items": [
       {
         "description": "Portland cement 53 grade (bag)",
@@ -27,7 +27,7 @@
         "quantity": 20,
         "unit_price": "367.22",
         "taxable_value": "7344.40",
-        "gst_rate": 28.0
+        "gst_rate": 18.0
       }
     ]
   },

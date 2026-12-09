@@ -16,10 +16,10 @@
     "taxable_value": "71309.95",
     "cgst": "0.00",
     "sgst": "0.00",
-    "igst": "12725.73",
+    "igst": "12622.53",
     "cess": "0.00",
-    "round_off": "0.32",
-    "total": "84036.00",
+    "round_off": "-0.48",
+    "total": "83932.00",
     "line_items": [
       {
         "description": "A4 copier paper 75 GSM (ream)",
@@ -27,7 +27,7 @@
         "quantity": 5,
         "unit_price": "288.39",
         "taxable_value": "1441.95",
-        "gst_rate": 12.0
+        "gst_rate": 5.0
       },
       {
         "description": "Copper wire 2.5 sq mm (90 m coil)",
@@ -51,7 +51,7 @@
         "quantity": 1,
         "unit_price": "32.33",
         "taxable_value": "32.33",
-        "gst_rate": 12.0
+        "gst_rate": 5.0
       }
     ]
   },

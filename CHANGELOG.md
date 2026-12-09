@@ -5,14 +5,17 @@ All notable changes to this project are listed here. Dates are in IST.
 ## [Unreleased]
 
 ### Added (9 December 2026)
-- GST validation at upload: 16 checks (required fields, GSTIN checksum, billed to the client, place of
-  supply, intra- vs inter-state tax type, CGST = SGST, tax against line rates, line amounts, totals,
-  round-off, date, reader confidence), each failure explained with the invoice's own numbers.
+- GST validation at upload: 25 checks (required fields, GSTIN checksum and PAN type, billed to the client,
+  place of supply, intra- vs inter-state tax type, CGST = SGST, reverse charge, composition suppliers, GST
+  slabs after the 22 Sep 2025 reform, tax against line rates, line amounts, totals, round-off, cess, invoice
+  number format, HSN/SAC length, dates, ITC deadline, reader confidence), each failure explained with the
+  invoice's own numbers. The rules and how well each was verified are in `docs/gst-rules.md`.
 - Duplicate detection within a client's financial year (same supplier GSTIN and invoice number, ignoring
   case and punctuation), plus a look-alike warning for the same date and total.
 - Invoices with no failed check are **Checked**; the rest are **Query**. The inbox shows why under each
   supplier, and the invoice page has a Checks panel.
 - Tests for every check and for the 150 samples: all 63 planted errors are flagged by the right check.
+- Sample invoices regenerated with 5% and 18% GST rates (12% and 28% were withdrawn on 22 Sep 2025).
 
 ### Added (8 December 2026, evening)
 - `install.py`: one-command setup (virtual environment, packages, OCR model download, `.env`).

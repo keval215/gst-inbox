@@ -16,10 +16,10 @@
     "taxable_value": "1374.65",
     "cgst": "0.00",
     "sgst": "0.00",
-    "igst": "246.04",
+    "igst": "244.41",
     "cess": "0.00",
-    "round_off": "0.31",
-    "total": "1621.00",
+    "round_off": "-0.06",
+    "total": "1619.00",
     "line_items": [
       {
         "description": "Printing of brochures (per 100)",
@@ -35,7 +35,7 @@
         "quantity": 1,
         "unit_price": "23.33",
         "taxable_value": "23.33",
-        "gst_rate": 12.0
+        "gst_rate": 5.0
       }
     ]
   },

@@ -16,10 +16,10 @@
     "taxable_value": "39233.28",
     "cgst": "0.00",
     "sgst": "0.00",
-    "igst": "7553.10",
+    "igst": "7061.99",
     "cess": "0.00",
-    "round_off": "-0.38",
-    "total": "47786.00",
+    "round_off": "-0.27",
+    "total": "47295.00",
     "line_items": [
       {
         "description": "Copper wire 2.5 sq mm (90 m coil)",
@@ -35,7 +35,7 @@
         "quantity": 12,
         "unit_price": "409.26",
         "taxable_value": "4911.12",
-        "gst_rate": 28.0
+        "gst_rate": 18.0
       }
     ]
   },

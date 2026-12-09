@@ -14,12 +14,12 @@
     "place_of_supply": "29",
     "reverse_charge": false,
     "taxable_value": "150709.83",
-    "cgst": "13555.81",
-    "sgst": "13555.82",
+    "cgst": "13546.40",
+    "sgst": "13546.41",
     "igst": "0.00",
     "cess": "0.00",
-    "round_off": "-0.46",
-    "total": "177821.00",
+    "round_off": "0.36",
+    "total": "177803.00",
     "line_items": [
       {
         "description": "Printing of brochures (per 100)",
@@ -35,7 +35,7 @@
         "quantity": 1,
         "unit_price": "268.93",
         "taxable_value": "268.93",
-        "gst_rate": 12.0
+        "gst_rate": 5.0
       },
       {
         "description": "MS steel rod 12 mm",

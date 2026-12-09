@@ -16,10 +16,10 @@
     "taxable_value": "82559.74",
     "cgst": "0.00",
     "sgst": "0.00",
-    "igst": "13886.34",
+    "igst": "13827.95",
     "cess": "0.00",
-    "round_off": "-0.08",
-    "total": "96446.00",
+    "round_off": "0.31",
+    "total": "96388.00",
     "line_items": [
       {
         "description": "Assam CTC tea (per kg)",
@@ -51,7 +51,7 @@
         "quantity": 10,
         "unit_price": "25.42",
         "taxable_value": "254.20",
-        "gst_rate": 12.0
+        "gst_rate": 5.0
       },
       {
         "description": "Portland cement 53 grade (bag)",
@@ -59,7 +59,7 @@
         "quantity": 1,
         "unit_price": "406.04",
         "taxable_value": "406.04",
-        "gst_rate": 28.0
+        "gst_rate": 18.0
       }
     ]
   },

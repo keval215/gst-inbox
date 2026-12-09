@@ -14,12 +14,12 @@
     "place_of_supply": "29",
     "reverse_charge": false,
     "taxable_value": "175985.12",
-    "cgst": "12164.37",
-    "sgst": "12164.37",
+    "cgst": "7877.70",
+    "sgst": "7877.70",
     "igst": "0.00",
     "cess": "0.00",
-    "round_off": "0.14",
-    "total": "200314.00",
+    "round_off": "0.48",
+    "total": "191741.00",
     "line_items": [
       {
         "description": "Copper wire 2.5 sq mm (90 m coil)",
@@ -35,7 +35,7 @@
         "quantity": 5,
         "unit_price": "35.40",
         "taxable_value": "177.00",
-        "gst_rate": 12.0
+        "gst_rate": 5.0
       },
       {
         "description": "Goods transport service",
@@ -43,7 +43,7 @@
         "quantity": 12,
         "unit_price": "10191.61",
         "taxable_value": "122299.32",
-        "gst_rate": 12.0
+        "gst_rate": 5.0
       }
     ]
   },

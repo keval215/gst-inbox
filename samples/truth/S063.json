@@ -14,12 +14,12 @@
     "place_of_supply": "24",
     "reverse_charge": false,
     "taxable_value": "128837.24",
-    "cgst": "11632.59",
-    "sgst": "11632.59",
+    "cgst": "11531.80",
+    "sgst": "11531.80",
     "igst": "0.00",
     "cess": "0.00",
-    "round_off": "-0.42",
-    "total": "152102.00",
+    "round_off": "0.16",
+    "total": "151901.00",
     "line_items": [
       {
         "description": "Portland cement 53 grade (bag)",
@@ -27,7 +27,7 @@
         "quantity": 5,
         "unit_price": "403.19",
         "taxable_value": "2015.95",
-        "gst_rate": 28.0
+        "gst_rate": 18.0
       },
       {
         "description": "MS steel rod 12 mm",

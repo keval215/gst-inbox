@@ -16,10 +16,10 @@
     "taxable_value": "50998.24",
     "cgst": "0.00",
     "sgst": "0.00",
-    "igst": "8135.64",
+    "igst": "6925.75",
     "cess": "0.00",
-    "round_off": "0.12",
-    "total": "59134.00",
+    "round_off": "0.01",
+    "total": "57924.00",
     "line_items": [
       {
         "description": "Hex bolt M10 x 50 (box of 100)",
@@ -35,7 +35,7 @@
         "quantity": 25,
         "unit_price": "691.37",
         "taxable_value": "17284.25",
-        "gst_rate": 12.0
+        "gst_rate": 5.0
       },
       {
         "description": "Jute sacking bag",

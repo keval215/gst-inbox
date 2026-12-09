@@ -14,12 +14,12 @@
     "place_of_supply": "29",
     "reverse_charge": false,
     "taxable_value": "304090.47",
-    "cgst": "27325.09",
-    "sgst": "27325.09",
+    "cgst": "27269.02",
+    "sgst": "27269.02",
     "igst": "0.00",
     "cess": "0.00",
-    "round_off": "0.35",
-    "total": "358741.00",
+    "round_off": "0.49",
+    "total": "358629.00",
     "line_items": [
       {
         "description": "Portland cement 53 grade (bag)",
@@ -27,7 +27,7 @@
         "quantity": 3,
         "unit_price": "373.79",
         "taxable_value": "1121.37",
-        "gst_rate": 28.0
+        "gst_rate": 18.0
       },
       {
         "description": "Software support, monthly",

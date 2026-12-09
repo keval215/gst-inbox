@@ -14,12 +14,12 @@
     "place_of_supply": "29",
     "reverse_charge": false,
     "taxable_value": "7144.64",
-    "cgst": "759.65",
-    "sgst": "759.65",
+    "cgst": "573.12",
+    "sgst": "573.12",
     "igst": "0.00",
     "cess": "0.00",
-    "round_off": "0.06",
-    "total": "8664.00",
+    "round_off": "0.12",
+    "total": "8291.00",
     "line_items": [
       {
         "description": "Printing of brochures (per 100)",
@@ -35,7 +35,7 @@
         "quantity": 10,
         "unit_price": "373.04",
         "taxable_value": "3730.40",
-        "gst_rate": 28.0
+        "gst_rate": 18.0
       },
       {
         "description": "Assam CTC tea (per kg)",

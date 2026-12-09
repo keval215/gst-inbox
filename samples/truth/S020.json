@@ -14,12 +14,12 @@
     "place_of_supply": "27",
     "reverse_charge": false,
     "taxable_value": "146722.91",
-    "cgst": "13241.60",
-    "sgst": "13291.60",
+    "cgst": "13163.87",
+    "sgst": "13213.87",
     "igst": "0.00",
     "cess": "0.00",
-    "round_off": "-0.11",
-    "total": "173256.00",
+    "round_off": "0.35",
+    "total": "173101.00",
     "line_items": [
       {
         "description": "Copper wire 2.5 sq mm (90 m coil)",
@@ -35,7 +35,7 @@
         "quantity": 3,
         "unit_price": "370.36",
         "taxable_value": "1111.08",
-        "gst_rate": 28.0
+        "gst_rate": 18.0
       },
       {
         "description": "LED panel light 18W",
@@ -43,7 +43,7 @@
         "quantity": 1,
         "unit_price": "633.83",
         "taxable_value": "633.83",
-        "gst_rate": 12.0
+        "gst_rate": 5.0
       }
     ]
   },

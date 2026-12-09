@@ -16,10 +16,10 @@
     "taxable_value": "33648.30",
     "cgst": "0.00",
     "sgst": "0.00",
-    "igst": "5980.74",
+    "igst": "5892.11",
     "cess": "0.00",
-    "round_off": "-0.04",
-    "total": "39629.00",
+    "round_off": "-0.41",
+    "total": "39540.00",
     "line_items": [
       {
         "description": "Office chair, mesh back",
@@ -35,7 +35,7 @@
         "quantity": 5,
         "unit_price": "253.21",
         "taxable_value": "1266.05",
-        "gst_rate": 12.0
+        "gst_rate": 5.0
       },
       {
         "description": "PVC granules (per kg)",

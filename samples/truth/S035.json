@@ -16,10 +16,10 @@
     "taxable_value": "1500051.83",
     "cgst": "0.00",
     "sgst": "0.00",
-    "igst": "180687.06",
+    "igst": "76477.76",
     "cess": "0.00",
-    "round_off": "0.11",
-    "total": "1680739.00",
+    "round_off": "0.41",
+    "total": "1576530.00",
     "line_items": [
       {
         "description": "Copper wire 2.5 sq mm (90 m coil)",
@@ -35,7 +35,7 @@
         "quantity": 100,
         "unit_price": "14871.62",
         "taxable_value": "1487162.00",
-        "gst_rate": 12.0
+        "gst_rate": 5.0
       },
       {
         "description": "Printing of brochures (per 100)",
@@ -51,7 +51,7 @@
         "quantity": 2,
         "unit_price": "771.18",
         "taxable_value": "1542.36",
-        "gst_rate": 12.0
+        "gst_rate": 5.0
       }
     ]
   },

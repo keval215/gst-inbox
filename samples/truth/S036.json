@@ -16,10 +16,10 @@
     "taxable_value": "15269.12",
     "cgst": "0.00",
     "sgst": "0.00",
-    "igst": "2746.49",
+    "igst": "2744.21",
     "cess": "0.00",
-    "round_off": "0.39",
-    "total": "18016.00",
+    "round_off": "-0.33",
+    "total": "18013.00",
     "line_items": [
       {
         "description": "Caustic soda flakes (per kg)",
@@ -35,7 +35,7 @@
         "quantity": 1,
         "unit_price": "32.49",
         "taxable_value": "32.49",
-        "gst_rate": 12.0
+        "gst_rate": 5.0
       },
       {
         "description": "PVC granules (per kg)",

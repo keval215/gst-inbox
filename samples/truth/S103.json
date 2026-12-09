@@ -16,10 +16,10 @@
     "taxable_value": "21492.60",
     "cgst": "0.00",
     "sgst": "0.00",
-    "igst": "2579.11",
+    "igst": "1074.63",
     "cess": "0.00",
-    "round_off": "0.29",
-    "total": "24072.00",
+    "round_off": "-0.23",
+    "total": "22567.00",
     "line_items": [
       {
         "description": "Office chair, mesh back",

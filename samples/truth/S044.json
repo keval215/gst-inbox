@@ -16,10 +16,10 @@
     "taxable_value": "244846.64",
     "cgst": "0.00",
     "sgst": "0.00",
-    "igst": "44020.58",
+    "igst": "43960.12",
     "cess": "0.00",
-    "round_off": "-0.22",
-    "total": "288867.00",
+    "round_off": "0.24",
+    "total": "288807.00",
     "line_items": [
       {
         "description": "A4 copier paper 75 GSM (ream)",
@@ -27,7 +27,7 @@
         "quantity": 3,
         "unit_price": "287.88",
         "taxable_value": "863.64",
-        "gst_rate": 12.0
+        "gst_rate": 5.0
       },
       {
         "description": "Printing of brochures (per 100)",

@@ -14,12 +14,12 @@
     "place_of_supply": "29",
     "reverse_charge": false,
     "taxable_value": "1635507.54",
-    "cgst": "98408.37",
-    "sgst": "98408.37",
+    "cgst": "41448.74",
+    "sgst": "41448.74",
     "igst": "0.00",
     "cess": "0.00",
-    "round_off": "-0.28",
-    "total": "1832324.00",
+    "round_off": "-0.02",
+    "total": "1718405.00",
     "line_items": [
       {
         "description": "Portland cement 53 grade (bag)",
@@ -27,7 +27,7 @@
         "quantity": 1,
         "unit_price": "379.26",
         "taxable_value": "379.26",
-        "gst_rate": 28.0
+        "gst_rate": 18.0
       },
       {
         "description": "Copper wire 2.5 sq mm (90 m coil)",
@@ -51,7 +51,7 @@
         "quantity": 100,
         "unit_price": "16268.76",
         "taxable_value": "1626876.00",
-        "gst_rate": 12.0
+        "gst_rate": 5.0
       }
     ]
   },

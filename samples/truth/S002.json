@@ -16,10 +16,10 @@
     "taxable_value": "561214.33",
     "cgst": "0.00",
     "sgst": "0.00",
-    "igst": "99880.92",
+    "igst": "98553.64",
     "cess": "0.00",
-    "round_off": "-0.25",
-    "total": "661095.00",
+    "round_off": "0.03",
+    "total": "659768.00",
     "line_items": [
       {
         "description": "A4 copier paper 75 GSM (ream)",
@@ -27,7 +27,7 @@
         "quantity": 50,
         "unit_price": "255.06",
         "taxable_value": "12753.00",
-        "gst_rate": 12.0
+        "gst_rate": 5.0
       },
       {
         "description": "Printing of brochures (per 100)",
@@ -43,7 +43,7 @@
         "quantity": 12,
         "unit_price": "517.34",
         "taxable_value": "6208.08",
-        "gst_rate": 12.0
+        "gst_rate": 5.0
       },
       {
         "description": "Software support, monthly",

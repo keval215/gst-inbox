@@ -16,10 +16,10 @@
     "taxable_value": "50877.81",
     "cgst": "0.00",
     "sgst": "0.00",
-    "igst": "6511.69",
+    "igst": "6234.95",
     "cess": "0.00",
-    "round_off": "0.50",
-    "total": "57390.00",
+    "round_off": "0.24",
+    "total": "57113.00",
     "line_items": [
       {
         "description": "Copper wire 2.5 sq mm (90 m coil)",
@@ -35,7 +35,7 @@
         "quantity": 2,
         "unit_price": "460.02",
         "taxable_value": "920.04",
-        "gst_rate": 12.0
+        "gst_rate": 5.0
       },
       {
         "description": "Assam CTC tea (per kg)",
@@ -51,7 +51,7 @@
         "quantity": 5,
         "unit_price": "424.67",
         "taxable_value": "2123.35",
-        "gst_rate": 28.0
+        "gst_rate": 18.0
       },
       {
         "description": "Office chair, mesh back",

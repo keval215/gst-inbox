@@ -14,12 +14,12 @@
     "place_of_supply": "27",
     "reverse_charge": false,
     "taxable_value": "109821.20",
-    "cgst": "6743.96",
-    "sgst": "6743.96",
+    "cgst": "3080.69",
+    "sgst": "3080.69",
     "igst": "0.00",
     "cess": "0.00",
-    "round_off": "-0.12",
-    "total": "123309.00",
+    "round_off": "0.42",
+    "total": "115983.00",
     "line_items": [
       {
         "description": "Goods transport service",
@@ -27,7 +27,7 @@
         "quantity": 10,
         "unit_price": "10454.82",
         "taxable_value": "104548.20",
-        "gst_rate": 12.0
+        "gst_rate": 5.0
       },
       {
         "description": "Corrugated carton 5-ply",
@@ -35,7 +35,7 @@
         "quantity": 5,
         "unit_price": "23.36",
         "taxable_value": "116.80",
-        "gst_rate": 12.0
+        "gst_rate": 5.0
       },
       {
         "description": "Cordless drill 18V",

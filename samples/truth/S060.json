@@ -16,10 +16,10 @@
     "taxable_value": "26671.77",
     "cgst": "0.00",
     "sgst": "0.00",
-    "igst": "4801.21",
+    "igst": "3678.91",
     "cess": "0.00",
-    "round_off": "0.02",
-    "total": "31573.00",
+    "round_off": "0.32",
+    "total": "30451.00",
     "line_items": [
       {
         "description": "Printing of brochures (per 100)",
@@ -35,7 +35,7 @@
         "quantity": 1,
         "unit_price": "4931.85",
         "taxable_value": "4931.85",
-        "gst_rate": 12.0
+        "gst_rate": 5.0
       },
       {
         "description": "Corrugated carton 5-ply",
@@ -43,7 +43,7 @@
         "quantity": 100,
         "unit_price": "36.99",
         "taxable_value": "3699.00",
-        "gst_rate": 12.0
+        "gst_rate": 5.0
       },
       {
         "description": "Portland cement 53 grade (bag)",
@@ -51,7 +51,7 @@
         "quantity": 12,
         "unit_price": "431.79",
         "taxable_value": "5181.48",
-        "gst_rate": 28.0
+        "gst_rate": 18.0
       }
     ]
   },

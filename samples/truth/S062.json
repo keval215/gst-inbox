@@ -16,10 +16,10 @@
     "taxable_value": "388816.32",
     "cgst": "0.00",
     "sgst": "0.00",
-    "igst": "69827.95",
+    "igst": "69642.48",
     "cess": "0.00",
-    "round_off": "-0.27",
-    "total": "458644.00",
+    "round_off": "0.20",
+    "total": "458459.00",
     "line_items": [
       {
         "description": "PVC granules (per kg)",
@@ -51,7 +51,7 @@
         "quantity": 10,
         "unit_price": "264.97",
         "taxable_value": "2649.70",
-        "gst_rate": 12.0
+        "gst_rate": 5.0
       }
     ]
   },

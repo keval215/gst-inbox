@@ -14,12 +14,12 @@
     "place_of_supply": "24",
     "reverse_charge": false,
     "taxable_value": "21434.50",
-    "cgst": "1924.20",
-    "sgst": "1929.20",
+    "cgst": "1871.44",
+    "sgst": "1876.44",
     "igst": "0.00",
     "cess": "0.00",
-    "round_off": "0.10",
-    "total": "25288.00",
+    "round_off": "-0.38",
+    "total": "25182.00",
     "line_items": [
       {
         "description": "Portland cement 53 grade (bag)",
@@ -27,7 +27,7 @@
         "quantity": 1,
         "unit_price": "434.13",
         "taxable_value": "434.13",
-        "gst_rate": 28.0
+        "gst_rate": 18.0
       },
       {
         "description": "Office chair, mesh back",
@@ -51,7 +51,7 @@
         "quantity": 3,
         "unit_price": "295.72",
         "taxable_value": "887.16",
-        "gst_rate": 12.0
+        "gst_rate": 5.0
       }
     ]
   },

@@ -16,10 +16,10 @@
     "taxable_value": "80579.52",
     "cgst": "0.00",
     "sgst": "0.00",
-    "igst": "14707.29",
+    "igst": "14064.44",
     "cess": "0.00",
-    "round_off": "0.19",
-    "total": "95287.00",
+    "round_off": "0.04",
+    "total": "94644.00",
     "line_items": [
       {
         "description": "Corrugated carton 5-ply",
@@ -27,7 +27,7 @@
         "quantity": 100,
         "unit_price": "32.63",
         "taxable_value": "3263.00",
-        "gst_rate": 12.0
+        "gst_rate": 5.0
       },
       {
         "description": "Software support, monthly",
@@ -43,7 +43,7 @@
         "quantity": 10,
         "unit_price": "414.44",
         "taxable_value": "4144.40",
-        "gst_rate": 28.0
+        "gst_rate": 18.0
       },
       {
         "description": "Hex bolt M10 x 50 (box of 100)",
