@@ -87,6 +87,38 @@ them for 8 days.
 Note for Windows: an environment variable such as `SARVAM_API_KEY` set in Windows overrides `.env`.
 If the app reports "Sarvam rejected the API key", check `[Environment]::GetEnvironmentVariable('SARVAM_API_KEY','User')`.
 
+## Review and exports
+
+Open an invoice to see the original on the left and its fields on the right.
+
+- **Edit.** Every field and line item can be corrected. Saving re-runs all the checks, and the
+  invoice moves between Query and Checked. Fields you edit lose their "Check" flag.
+- **Why a check failed.** Each failed check shows its numbers, a plain explanation and a link to
+  the field to fix.
+- **Decide.** Approve or Reject (with a reason). Approving an invoice with failing errors needs the
+  "approve anyway" box, and the failing checks are written to the history. Approved and rejected
+  invoices are locked until reopened.
+- **History.** Every edit (old and new value), approval, rejection and reopening is in the audit log
+  and shown at the bottom of the invoice.
+
+Exports use **approved invoices only**, for one client, optionally one month (`?month=2026-07`):
+
+| Export | Where |
+|---|---|
+| Invoices CSV | `/clients/{id}/export/invoices.csv` |
+| Monthly purchase register (page, and CSV with month subtotals) | `/clients/{id}/register` |
+| Tally XML | `/clients/{id}/export/tally.xml` |
+
+CSV files open correctly in Excel and spreadsheet formulas in names are defused. The Tally file has one
+Purchase voucher per invoice: the supplier credited, `Purchase` debited with the taxable value, and
+`Input CGST`, `Input SGST`, `Input IGST` or `Input Cess` debited with the tax. Any gap between the
+total and its parts goes to `Round Off`, so every voucher balances. The ledgers are created in the
+same file. The file follows the Tally Prime import format but has not been imported into a real
+Tally installation yet; the team has not said which schema they use.
+
+The **Dashboard** (left column) shows counts by status for every client, unreadable documents, the
+checks that fail most, and how many invoices were read locally or by Sarvam.
+
 ## GST checks
 
 Every invoice is checked as soon as it is read. Each failed check is explained next to the

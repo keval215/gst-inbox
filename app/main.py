@@ -19,11 +19,13 @@ from sqlalchemy.orm import Session, selectinload
 from app.attention import gst_total, low_confidence_fields, supplier_name_read
 from app.config import Settings, get_settings
 from app.db import init_db, make_engine, make_session_factory
-from app.models import Client, Document, DocumentStatus, Invoice, InvoiceStatus
+from app.models import AuditLog, Client, Document, DocumentStatus, Invoice, InvoiceStatus
 from app.money import format_inr
 from app.services.pipeline import build_pipeline
 from app.services.gstin import STATE_CODES, check_gstin
 from app.services.ingest import ingest_files
+from app.services import exports, review
+from app.services.dashboard import build_dashboard
 from app.services.ocr import build_ocr_engine
 from app.services.reader import PDF_MIME, render_pdf_page
 from app.services.validation import failed_results
@@ -60,7 +62,9 @@ templates.env.filters["inr"] = format_inr
 templates.env.filters["stampdate"] = format_stamp_date
 templates.env.filters["ist"] = format_ist
 templates.env.globals["STATE_CODES"] = STATE_CODES
-templates.env.globals.update(failed_results=failed_results, gst_total=gst_total,
+templates.env.globals.update(rule_name=lambda code: review.RULE_NAMES.get(code, code),
+                             rule_help=lambda code: review.RULE_HELP.get(code, ""),
+                             failed_results=failed_results, gst_total=gst_total,
                              low_confidence_fields=low_confidence_fields, supplier_name_read=supplier_name_read)
 
 
@@ -219,18 +223,121 @@ def _add_routes(app: FastAPI) -> None:
             query["error"] = " ".join(rejected)
         return RedirectResponse("/?" + urlencode(query), status_code=303)
 
-    @app.get("/invoices/{invoice_id}", response_class=HTMLResponse)
-    def invoice_detail(request: Request, session: SessionDep, invoice_id: int):
+    def _invoice_or_404(session: Session, invoice_id: int) -> Invoice:
         invoice = session.get(Invoice, invoice_id)
         if invoice is None:
             raise HTTPException(404, "Invoice not found")
+        return invoice
+
+    def _back(invoice_id: int, **message: str) -> RedirectResponse:
+        query = "?" + urlencode(message) if message else ""
+        return RedirectResponse(f"/invoices/{invoice_id}{query}", status_code=303)
+
+    @app.get("/invoices/{invoice_id}", response_class=HTMLResponse)
+    def invoice_detail(request: Request, session: SessionDep, invoice_id: int,
+                       error: str | None = None, notice: str | None = None):
+        invoice = _invoice_or_404(session, invoice_id)
         client = session.get(Client, invoice.client_id)
+        history = session.scalars(
+            select(AuditLog).where(AuditLog.entity_type == "invoice", AuditLog.entity_id == invoice.id,
+                                   AuditLog.action != "validate")
+            .order_by(AuditLog.at.desc(), AuditLog.id.desc()).limit(30)
+        ).all()
         return templates.TemplateResponse(
             request, "invoice.html",
             {**rail_context(session, client.id), "invoice": invoice, "client": client, "document": invoice.document,
-             "supplier_check": check_gstin(invoice.supplier_gstin),
-             "buyer_check": check_gstin(invoice.buyer_gstin)},
+             "supplier_check": check_gstin(invoice.supplier_gstin), "buyer_check": check_gstin(invoice.buyer_gstin),
+             "editable": invoice.status in review.EDITABLE_STATUSES, "history": history,
+             "error": error, "notice": notice},
         )
+
+    @app.post("/invoices/{invoice_id}/edit")
+    async def invoice_edit(request: Request, session: SessionDep, invoice_id: int):
+        invoice = _invoice_or_404(session, invoice_id)
+        form = await request.form()
+        try:
+            changed = review.edit_invoice(session, invoice, {k: str(v) for k, v in form.items()})
+        except review.ReviewError as exc:
+            session.rollback()
+            return _back(invoice_id, error=str(exc))
+        if not changed:
+            return _back(invoice_id, notice="Nothing was changed.")
+        return _back(invoice_id, notice=f"Saved and checked again: {len(changed)} field{'s' if len(changed) != 1 else ''} changed.")
+
+    @app.post("/invoices/{invoice_id}/approve")
+    def invoice_approve(session: SessionDep, invoice_id: int, override: Annotated[str, Form()] = ""):
+        invoice = _invoice_or_404(session, invoice_id)
+        try:
+            review.approve(session, invoice, override=bool(override))
+        except review.ReviewError as exc:
+            return _back(invoice_id, error=str(exc))
+        return _back(invoice_id, notice="Approved. It is now included in the exports.")
+
+    @app.post("/invoices/{invoice_id}/reject")
+    def invoice_reject(session: SessionDep, invoice_id: int, reason: Annotated[str, Form()] = ""):
+        invoice = _invoice_or_404(session, invoice_id)
+        try:
+            review.reject(session, invoice, reason)
+        except review.ReviewError as exc:
+            return _back(invoice_id, error=str(exc))
+        return _back(invoice_id, notice="Rejected. It no longer counts for duplicate checks or exports.")
+
+    @app.post("/invoices/{invoice_id}/reopen")
+    def invoice_reopen(session: SessionDep, invoice_id: int):
+        invoice = _invoice_or_404(session, invoice_id)
+        try:
+            review.reopen(session, invoice)
+        except review.ReviewError as exc:
+            return _back(invoice_id, error=str(exc))
+        return _back(invoice_id, notice="Reopened and checked again.")
+
+    @app.get("/dashboard", response_class=HTMLResponse)
+    def dashboard(request: Request, session: SessionDep):
+        return templates.TemplateResponse(
+            request, "dashboard.html", {**rail_context(session, None), "dash": build_dashboard(session)})
+
+    def _export_scope(session: Session, client_id: int, month: str | None):
+        client = _client_or_404(session, client_id)
+        parsed = exports.parse_month(month) if month else None
+        if month and not parsed:
+            raise HTTPException(400, "Month must look like 2026-04")
+        return client, exports.approved_invoices(session, client, parsed)
+
+    def _download(session: Session, client: Client, kind: str, month: str | None, count: int,
+                  body: str | bytes, media_type: str, extension: str) -> Response:
+        session.add(AuditLog(client_id=client.id, action="export", entity_type="client", entity_id=client.id,
+                             new_value=f"{kind}{' ' + month if month else ''}: {count} invoices"))
+        session.commit()
+        slug = "".join(ch if ch.isalnum() else "-" for ch in client.name.lower()).strip("-")[:40] or "client"
+        name = f"{slug}-{kind}{'-' + month if month else ''}.{extension}"
+        return Response(body, media_type=media_type, headers={"Content-Disposition": f'attachment; filename="{name}"'})
+
+    @app.get("/clients/{client_id}/export/invoices.csv")
+    def export_csv(session: SessionDep, client_id: int, month: str | None = None):
+        client, invoices = _export_scope(session, client_id, month)
+        return _download(session, client, "invoices", month, len(invoices), exports.invoices_csv(invoices),
+                         "text/csv; charset=utf-8", "csv")
+
+    @app.get("/clients/{client_id}/export/tally.xml")
+    def export_tally(session: SessionDep, client_id: int, month: str | None = None):
+        client, invoices = _export_scope(session, client_id, month)
+        return _download(session, client, "tally", month, len(invoices), exports.tally_xml(client, invoices),
+                         "application/xml", "xml")
+
+    @app.get("/clients/{client_id}/export/register.csv")
+    def export_register(session: SessionDep, client_id: int, month: str | None = None):
+        client, invoices = _export_scope(session, client_id, month)
+        return _download(session, client, "register", month, len(invoices), exports.register_csv(client, invoices),
+                         "text/csv; charset=utf-8", "csv")
+
+    @app.get("/clients/{client_id}/register", response_class=HTMLResponse)
+    def register_page(request: Request, session: SessionDep, client_id: int, month: str | None = None):
+        client, invoices = _export_scope(session, client_id, month)
+        months, grand = exports.build_register(invoices)
+        return templates.TemplateResponse(
+            request, "register.html",
+            {**rail_context(session, client.id), "client": client, "month": month or "", "months": months,
+             "grand": grand, "available_months": exports.available_months(session, client)})
 
     @app.get("/documents/{document_id}/file")
     def document_file(session: SessionDep, document_id: int):

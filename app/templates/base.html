@@ -13,6 +13,7 @@
   <symbol id="i-rail" viewBox="0 0 20 20"><rect x="2.75" y="3.75" width="14.5" height="12.5" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M7.5 4v12" stroke="currentColor" stroke-width="1.5"/></symbol>
   <symbol id="i-plus" viewBox="0 0 16 16"><path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
   <symbol id="i-back" viewBox="0 0 16 16"><path d="M10 3.5 5.5 8l4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-dash" viewBox="0 0 20 20"><path d="M3.75 16.25h12.5M6 16V9.5M10 16V4.5M14 16v-4.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
   <symbol id="i-open" viewBox="0 0 16 16"><path d="M9 3h4v4M13 3 7.5 8.5M11.5 9.5V13h-8.5V4.5H6.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
 </svg>
 <div class="shell">
@@ -24,6 +25,8 @@
         <svg aria-hidden="true"><use href="#i-rail"/></svg><span class="visually-hidden">Collapse the client list</span>
       </button>
     </div>
+    <a class="rail-link" href="/dashboard" title="Dashboard"{% if request.url.path == "/dashboard" %} aria-current="page"{% endif %}>
+      <svg class="icon" aria-hidden="true"><use href="#i-dash"/></svg><span class="rail-label">Dashboard</span></a>
     <h2 class="rail-heading rail-label" id="clients-heading">Clients</h2>
     {% if clients %}
     <ul class="rail-list" aria-labelledby="clients-heading">

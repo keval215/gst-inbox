@@ -4,6 +4,19 @@ All notable changes to this project are listed here. Dates are in IST.
 
 ## [Unreleased]
 
+### Added (10 December 2026)
+- Review screen: every field and line item on the invoice page can be edited next to the original;
+  saving re-runs the checks. Each failed check has a plain explanation and a link to its field.
+- Approve (with an override for failing errors), reject with a reason, and reopen. Approved and rejected
+  invoices are locked until reopened.
+- Audit log of every field edit (old and new value), approval, rejection, reopening and export, shown
+  as the invoice's history.
+- Exports of approved invoices, per client and optionally per month: invoices CSV, Tally XML purchase
+  vouchers with their ledgers, and a monthly purchase register with month subtotals (page and CSV).
+- Processing dashboard: counts by status per client, unreadable documents, the checks that fail most,
+  and local versus Sarvam reading.
+- 25 new tests (139 in total) for editing, decisions, every export and the pages.
+
 ### Added (9 December 2026)
 - GST validation at upload: 25 checks (required fields, GSTIN checksum and PAN type, billed to the client,
   place of supply, intra- vs inter-state tax type, CGST = SGST, reverse charge, composition suppliers, GST

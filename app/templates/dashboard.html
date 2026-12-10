@@ -1,0 +1,85 @@
+{% extends "base.html" %}
+{% from "_macros.html" import stamp %}
+{% block title %}Dashboard · GST Invoice Inbox{% endblock %}
+
+{% block content %}
+<div class="page-head">
+  <h1 class="page-title">Dashboard</h1>
+  <span class="muted">All clients</span>
+</div>
+<p class="page-sub">{{ dash.invoices }} invoice{{ "s" if dash.invoices != 1 }} read{% if dash.unreadable %}, {{ dash.unreadable }} document{{ "s" if dash.unreadable != 1 }} could not be read{% endif %}.</p>
+
+<section class="tallies" aria-label="Invoices by status">
+  {% for status, label in [("needs_review", "Query"), ("ready", "Checked"), ("approved", "Approved"), ("rejected", "Rejected")] %}
+  <div class="tally {{ status }}">
+    <b>{{ dash.totals[status] }}</b>
+    <span>{{ label }}</span>
+  </div>
+  {% endfor %}
+  <div class="tally unreadable"><b>{{ dash.unreadable }}</b><span>Unreadable</span></div>
+</section>
+
+<section class="sheet" aria-labelledby="clients-table-heading">
+  <h2 class="section-title" id="clients-table-heading">By client</h2>
+  {% if dash.rows %}
+  <div class="table-scroll">
+  <table class="table">
+    <thead><tr>
+      <th>Client</th><th class="num">Query</th><th class="num">Checked</th><th class="num">Approved</th>
+      <th class="num">Rejected</th><th class="num">Unreadable</th><th class="num">Approved total</th><th>Exports</th>
+    </tr></thead>
+    <tbody>
+    {% for row in dash.rows %}
+      <tr>
+        <td><a class="row-link" href="/?client_id={{ row.client.id }}">{{ row.client.name }}</a>
+          <span class="sub-line">{{ row.client.gstin }}</span></td>
+        <td class="num">{% if row.counts.get("needs_review") %}<a href="/?client_id={{ row.client.id }}&amp;status=needs_review">{{ row.counts["needs_review"] }}</a>{% else %}0{% endif %}</td>
+        <td class="num">{{ row.counts.get("ready", 0) }}</td>
+        <td class="num">{{ row.counts.get("approved", 0) }}</td>
+        <td class="num">{{ row.counts.get("rejected", 0) }}</td>
+        <td class="num">{% if row.unreadable %}<a href="/?client_id={{ row.client.id }}&amp;status=unreadable">{{ row.unreadable }}</a>{% else %}0{% endif %}</td>
+        <td class="num">₹{{ row.approved_total_paise|inr }}</td>
+        <td class="nowrap">{% if row.counts.get("approved") %}<a href="/clients/{{ row.client.id }}/register">Register</a>{% else %}<span class="muted">none approved</span>{% endif %}</td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  </div>
+  {% else %}
+  <div class="empty"><p>No clients yet. Add one in the left column.</p></div>
+  {% endif %}
+</section>
+
+<div class="dash-pair">
+  <section class="sheet" aria-labelledby="fail-heading">
+    <h2 class="section-title" id="fail-heading">Checks that fail most</h2>
+    {% if dash.top_failures %}
+    <table class="table">
+      <thead><tr><th>Check</th><th class="num">Errors</th><th class="num">Warnings</th></tr></thead>
+      <tbody>
+      {% for code, label, errors, warnings in dash.top_failures %}
+        <tr>
+          <td>{{ rule_name(code) }}<span class="sub-line">e.g. {{ label }}</span></td>
+          <td class="num">{{ errors }}</td><td class="num">{{ warnings }}</td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+    {% else %}<p class="muted sheet-note">No invoice has a failing check.</p>{% endif %}
+  </section>
+
+  <section class="sheet" aria-labelledby="how-heading">
+    <h2 class="section-title" id="how-heading">How invoices were read</h2>
+    {% if dash.methods %}
+    <table class="table">
+      <thead><tr><th>Method</th><th class="num">Invoices</th></tr></thead>
+      <tbody>
+      {% for method, n in dash.methods %}
+        <tr><td>{{ "Local rules (free)" if method == "rules" else ("Sarvam Document AI (paid)" if method.startswith("sarvam") else method) }}</td><td class="num">{{ n }}</td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+    {% else %}<p class="muted sheet-note">Nothing has been read yet.</p>{% endif %}
+  </section>
+</div>
+{% endblock %}

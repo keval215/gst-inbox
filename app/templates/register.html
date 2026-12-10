@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% block title %}Purchase register · {{ client.name }} · GST Invoice Inbox{% endblock %}
+
+{% block content %}
+<div class="crumbs">
+  <a class="back" href="/?client_id={{ client.id }}"><svg class="icon" aria-hidden="true"><use href="#i-back"/></svg>{{ client.name }}</a>
+</div>
+<div class="page-head">
+  <h1 class="page-title">Purchase register</h1>
+  <span class="mono muted">{{ client.gstin }}</span>
+</div>
+<p class="page-sub">Approved invoices only, grouped by month of invoice date.</p>
+
+<form class="register-filter" method="get" action="/clients/{{ client.id }}/register">
+  <label for="month">Month</label>
+  <select id="month" name="month">
+    <option value="">All months</option>
+    {% for m in available_months %}<option value="{{ m }}" {% if m == month %}selected{% endif %}>{{ m }}</option>{% endfor %}
+  </select>
+  <button class="button outline" type="submit">Show</button>
+  <span class="export-links">
+    <a class="button outline" href="/clients/{{ client.id }}/export/register.csv{{ '?month=' ~ month if month }}">Register CSV</a>
+    <a class="button outline" href="/clients/{{ client.id }}/export/invoices.csv{{ '?month=' ~ month if month }}">Invoices CSV</a>
+    <a class="button outline" href="/clients/{{ client.id }}/export/tally.xml{{ '?month=' ~ month if month }}">Tally XML</a>
+  </span>
+</form>
+
+{% if months %}
+{% for m in months %}
+<section class="sheet register-month" aria-labelledby="m-{{ m.key }}">
+  <h2 class="section-title" id="m-{{ m.key }}">{{ m.label }} <span class="muted small">{{ m.totals.count }} invoice{{ "s" if m.totals.count != 1 }}</span></h2>
+  <div class="table-scroll">
+  <table class="table">
+    <thead><tr><th>Date</th><th>Invoice no.</th><th>Supplier</th><th class="num">Taxable</th><th class="num">CGST</th><th class="num">SGST</th><th class="num">IGST</th><th class="num">Cess</th><th class="num">Total</th></tr></thead>
+    <tbody>
+    {% for inv in m.invoices %}
+      <tr>
+        <td class="nowrap">{{ inv.invoice_date.strftime("%d %b") if inv.invoice_date else "—" }}</td>
+        <td class="mono"><a href="/invoices/{{ inv.id }}">{{ inv.invoice_number or "—" }}</a></td>
+        <td>{{ inv.supplier_name or "—" }}<span class="sub-line">{{ inv.supplier_gstin or "" }}</span></td>
+        <td class="num">{{ inv.taxable_paise|inr }}</td><td class="num">{{ inv.cgst_paise|inr }}</td>
+        <td class="num">{{ inv.sgst_paise|inr }}</td><td class="num">{{ inv.igst_paise|inr }}</td>
+        <td class="num">{{ inv.cess_paise|inr }}</td><td class="num">{{ inv.total_paise|inr }}</td>
+      </tr>
+    {% endfor %}
+    </tbody>
+    <tfoot><tr><th colspan="3">Total {{ m.label }}</th>
+      <th class="num">{{ m.totals.taxable|inr }}</th><th class="num">{{ m.totals.cgst|inr }}</th><th class="num">{{ m.totals.sgst|inr }}</th>
+      <th class="num">{{ m.totals.igst|inr }}</th><th class="num">{{ m.totals.cess|inr }}</th><th class="num">{{ m.totals.total|inr }}</th></tr></tfoot>
+  </table>
+  </div>
+</section>
+{% endfor %}
+<section class="sheet register-grand">
+  <dl class="grand">
+    <div><dt>Invoices</dt><dd>{{ grand.count }}</dd></div>
+    <div><dt>Taxable value</dt><dd>₹{{ grand.taxable|inr }}</dd></div>
+    <div><dt>GST (input credit)</dt><dd>₹{{ grand.gst|inr }}</dd></div>
+    <div><dt>Total</dt><dd>₹{{ grand.total|inr }}</dd></div>
+  </dl>
+</section>
+{% else %}
+<div class="sheet empty"><p>No approved invoices{{ " in " ~ month if month }} yet. Approve invoices from the inbox and they appear here.</p></div>
+{% endif %}
+{% endblock %}

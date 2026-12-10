@@ -16,6 +16,13 @@
 </div>
 <p class="page-sub">{{ STATE_CODES.get(current.state_code, "") }} · purchase invoices</p>
 
+<div class="export-bar">
+  <span class="muted small">Approved invoices</span>
+  <a class="button outline" href="/clients/{{ current.id }}/register">Purchase register</a>
+  <a class="button outline" href="/clients/{{ current.id }}/export/invoices.csv">CSV</a>
+  <a class="button outline" href="/clients/{{ current.id }}/export/tally.xml">Tally XML</a>
+</div>
+
 <nav class="tabs" aria-label="Filter by status">
   {% for key, label in tabs %}
   <a href="/?client_id={{ current.id }}&amp;status={{ key }}"

@@ -3,15 +3,26 @@
 {% block title %}{{ invoice.invoice_number or "Invoice" }} · {{ client.name }} · GST Invoice Inbox{% endblock %}
 
 {% set unsure = low_confidence_fields(invoice) %}
+{% set checks = invoice.validation_results %}
+{% set failed = failed_results(invoice) %}
+{% set blocking = failed|selectattr("severity", "equalto", "error")|list %}
+{% set problems = failed|map(attribute="field")|list %}
 {% macro flag(field) -%}
   {%- if field in unsure %}<span class="unsure">Check: {{ (unsure[field] * 100)|round|int }}% sure</span>{% endif -%}
 {%- endmacro %}
 
-{% macro gstin_field(value, check) -%}
-  {%- if value -%}
-    <span class="mono">{{ value }}</span>
-    <span class="check {{ 'ok' if check.ok else 'bad' }}">{{ "Valid GSTIN" if check.ok else check.message }}</span>
+{# A text box while the invoice can be edited, plain text once it is approved or rejected. #}
+{% macro entry(name, value, label, kind="text", cls="", placeholder="") -%}
+  {%- if editable -%}
+    <input id="f_{{ name }}" class="entry {{ cls }}{{ ' problem' if name in problems }}" type="{{ 'text' if kind == 'money' else kind }}" name="{{ name }}"
+           value="{{ value if value is not none else '' }}" aria-label="{{ label }}" placeholder="{{ placeholder }}"
+           {% if kind == "money" %}inputmode="decimal" autocomplete="off"{% endif %} spellcheck="false">
+  {%- elif value not in (none, "") -%}{{ value }}
   {%- else -%}<span class="not-read">not read</span>{%- endif -%}
+{%- endmacro %}
+
+{% macro gstin_note(value, check) -%}
+  {%- if value %}<span class="check {{ 'ok' if check.ok else 'bad' }}">{{ "Valid GSTIN" if check.ok else check.message }}</span>{% endif -%}
 {%- endmacro %}
 
 {% block content %}
@@ -21,7 +32,7 @@
 
 <div class="invoice-head">
   <div>
-    <h1 class="page-title">{{ invoice.supplier_name or "Supplier not read" }}</h1>
+    <h1 class="page-title">{{ invoice.supplier_name if supplier_name_read(invoice.supplier_name) else "Supplier not read" }}</h1>
     <p class="muted"><span class="mono">{{ invoice.invoice_number or "No invoice number read" }}</span>
       {% if invoice.invoice_date %} · {{ invoice.invoice_date.strftime("%d %b %Y") }}{% endif %}</p>
   </div>
@@ -47,15 +58,17 @@
   </div>
 
   <div class="fields">
-    {% set checks = invoice.validation_results %}
-    {% set failed = failed_results(invoice) %}
     <section class="sheet" aria-labelledby="checks-heading">
       <h2 class="section-title" id="checks-heading">Checks
         <span class="muted small">{% if failed %}{{ failed|length }} of {{ checks|length }} need attention{% else %}all {{ checks|length }} passed{% endif %}</span></h2>
       {% if failed %}
       <ul class="check-list">
         {% for r in failed %}
-        <li class="{{ r.severity }}"><strong>{{ r.label }}</strong><span>{{ r.message }}</span></li>
+        <li class="{{ r.severity }}">
+          <strong>{{ r.label }}</strong><span>{{ r.message }}</span>
+          {% if rule_help(r.rule_code) %}<small class="why">{{ rule_help(r.rule_code) }}</small>{% endif %}
+          {% if editable and r.field %}<a class="fix" href="#f_{{ r.field }}">Go to the field</a>{% endif %}
+        </li>
         {% endfor %}
       </ul>
       {% endif %}
@@ -67,55 +80,143 @@
       {% endif %}
     </section>
 
-    <section class="sheet" aria-labelledby="parties-heading">
-      <h2 class="section-title" id="parties-heading">Parties</h2>
-      <dl class="field-list">
-        <dt>Supplier</dt><dd>{% if supplier_name_read(invoice.supplier_name) %}{{ invoice.supplier_name }}{% else %}<span class="not-read">not read</span>{% endif %}{{ flag("supplier_name") }}</dd>
-        <dt>Supplier GSTIN</dt><dd>{{ gstin_field(invoice.supplier_gstin, supplier_check) }}{{ flag("supplier_gstin") }}</dd>
-        <dt>Buyer</dt><dd>{{ invoice.buyer_name or "" }}{% if not invoice.buyer_name %}<span class="not-read">not read</span>{% endif %}</dd>
-        <dt>Buyer GSTIN</dt><dd>{{ gstin_field(invoice.buyer_gstin, buyer_check) }}{{ flag("buyer_gstin") }}</dd>
-        <dt>Place of supply</dt>
-        <dd>{% if invoice.place_of_supply %}{{ invoice.place_of_supply }} – {{ STATE_CODES.get(invoice.place_of_supply, "not a GST state code") }}{% else %}<span class="not-read">not read</span>{% endif %}{{ flag("place_of_supply") }}</dd>
-        <dt>Reverse charge</dt><dd>{{ "Yes" if invoice.reverse_charge else "No" }}</dd>
-      </dl>
-    </section>
-
-    <section class="sheet" aria-labelledby="amounts-heading">
-      <h2 class="section-title" id="amounts-heading">Amounts in ₹</h2>
-      <dl class="field-list">
-        <dt>Taxable value</dt><dd class="num">{{ flag("taxable_value") }} {{ amount(invoice.taxable_paise) }}</dd>
-        <dt>CGST</dt><dd class="num">{{ flag("cgst") }} {{ invoice.cgst_paise|inr or "—" }}</dd>
-        <dt>SGST / UTGST</dt><dd class="num">{{ flag("sgst") }} {{ invoice.sgst_paise|inr or "—" }}</dd>
-        <dt>IGST</dt><dd class="num">{{ flag("igst") }} {{ invoice.igst_paise|inr or "—" }}</dd>
-        <dt>Cess</dt><dd class="num">{{ invoice.cess_paise|inr or "—" }}</dd>
-        <dt>Round off</dt><dd class="num">{{ flag("round_off") }} {{ invoice.round_off_paise|inr or "—" }}</dd>
-        <div class="total"><dt>Grand total</dt><dd class="num">{{ flag("total") }} {{ amount(invoice.total_paise) }}</dd></div>
-      </dl>
-    </section>
-
-    <section class="sheet" aria-labelledby="lines-heading">
-      <h2 class="section-title" id="lines-heading">Line items <span class="muted small">({{ invoice.line_items|length }})</span>{{ flag("line_items") }}</h2>
-      {% if invoice.line_items %}
-      <div class="table-scroll">
-      <table class="table">
-        <thead><tr><th>Description</th><th>HSN/SAC</th><th class="num">Qty</th><th class="num">Rate</th><th class="num">GST</th><th class="num">Amount</th></tr></thead>
-        <tbody>
-        {% for l in invoice.line_items %}
-          <tr>
-            <td>{{ l.description }}</td>
-            <td class="mono">{{ l.hsn_sac or "" }}</td>
-            <td class="num">{{ "%g"|format(l.quantity) if l.quantity is not none else "" }}</td>
-            <td class="num">{{ l.unit_price_paise|inr }}</td>
-            <td class="num">{{ "%g%%"|format(l.gst_rate_bp / 100) if l.gst_rate_bp is not none else "" }}</td>
-            <td class="num">{{ l.taxable_paise|inr }}</td>
-          </tr>
-        {% endfor %}
-        </tbody>
-      </table>
+    <section class="sheet decision" aria-labelledby="decision-heading">
+      <h2 class="section-title" id="decision-heading">Decision</h2>
+      {% if editable %}
+      <p class="muted small">Save any edits first, then approve or reject. Approved invoices go into the exports.</p>
+      <div class="decision-row">
+        <form method="post" action="/invoices/{{ invoice.id }}/approve" class="decision-form">
+          {% if blocking %}
+          <label class="override"><input type="checkbox" name="override" value="1">
+            Approve anyway, {{ blocking|length }} check{{ "s" if blocking|length != 1 }} still failing</label>
+          {% endif %}
+          <button class="button approve" type="submit">Approve</button>
+        </form>
+        <form method="post" action="/invoices/{{ invoice.id }}/reject" class="decision-form">
+          <label class="visually-hidden" for="reason">Reason for rejecting</label>
+          <input id="reason" class="entry" type="text" name="reason" maxlength="200" placeholder="Reason, for example duplicate bill">
+          <button class="button outline" type="submit">Reject</button>
+        </form>
       </div>
       {% else %}
-      <p class="muted sheet-note">No line items were read from this document. The totals above can still be checked against it.</p>
+      <p class="muted small">This invoice is {{ invoice.status|replace("_", " ") }}. Reopen it to edit the fields or decide again.</p>
+      <form method="post" action="/invoices/{{ invoice.id }}/reopen"><button class="button outline" type="submit">Reopen</button></form>
       {% endif %}
+    </section>
+
+    <form method="post" action="/invoices/{{ invoice.id }}/edit" class="edit-form">
+      <input type="hidden" name="has_form" value="1">
+      <section class="sheet" aria-labelledby="parties-heading">
+        <h2 class="section-title" id="parties-heading">Parties</h2>
+        <dl class="field-list">
+          <dt><label for="f_supplier_name">Supplier</label></dt>
+          <dd>{{ entry("supplier_name", invoice.supplier_name if supplier_name_read(invoice.supplier_name) else "", "Supplier") }}{{ flag("supplier_name") }}</dd>
+          <dt><label for="f_supplier_gstin">Supplier GSTIN</label></dt>
+          <dd>{{ entry("supplier_gstin", invoice.supplier_gstin, "Supplier GSTIN", cls="mono") }}{{ gstin_note(invoice.supplier_gstin, supplier_check) }}{{ flag("supplier_gstin") }}</dd>
+          <dt><label for="f_buyer_name">Buyer</label></dt>
+          <dd>{{ entry("buyer_name", invoice.buyer_name, "Buyer") }}</dd>
+          <dt><label for="f_buyer_gstin">Buyer GSTIN</label></dt>
+          <dd>{{ entry("buyer_gstin", invoice.buyer_gstin, "Buyer GSTIN", cls="mono") }}{{ gstin_note(invoice.buyer_gstin, buyer_check) }}{{ flag("buyer_gstin") }}</dd>
+          <dt><label for="f_invoice_number">Invoice number</label></dt>
+          <dd>{{ entry("invoice_number", invoice.invoice_number, "Invoice number", cls="mono") }}{{ flag("invoice_number") }}</dd>
+          <dt><label for="f_invoice_date">Invoice date</label></dt>
+          <dd>{{ entry("invoice_date", invoice.invoice_date.isoformat() if invoice.invoice_date else "", "Invoice date", kind="date") }}{{ flag("invoice_date") }}</dd>
+          <dt><label for="f_place_of_supply">Place of supply</label></dt>
+          <dd>{{ entry("place_of_supply", invoice.place_of_supply, "Place of supply state code", cls="short mono", placeholder="29") }}
+            {% if invoice.place_of_supply %}<span class="check">{{ STATE_CODES.get(invoice.place_of_supply, "not a GST state code") }}</span>{% endif %}{{ flag("place_of_supply") }}</dd>
+          <dt>Reverse charge</dt>
+          <dd>{% if editable %}<label class="toggle"><input type="checkbox" name="reverse_charge" {% if invoice.reverse_charge %}checked{% endif %}> Tax is payable by the buyer</label>
+            {% else %}{{ "Yes" if invoice.reverse_charge else "No" }}{% endif %}</dd>
+        </dl>
+      </section>
+
+      <section class="sheet" aria-labelledby="amounts-heading">
+        <h2 class="section-title" id="amounts-heading">Amounts in ₹</h2>
+        <dl class="field-list">
+          {% for name, label, value in [("taxable_value", "Taxable value", invoice.taxable_paise), ("cgst", "CGST", invoice.cgst_paise), ("sgst", "SGST / UTGST", invoice.sgst_paise), ("igst", "IGST", invoice.igst_paise), ("cess", "Cess", invoice.cess_paise), ("round_off", "Round off", invoice.round_off_paise)] %}
+          <dt><label for="f_{{ name }}">{{ label }}</label></dt>
+          <dd class="num">{{ flag(name) }} {% if editable %}{{ entry(name, value|inr, label, kind="money", cls="num") }}{% else %}{{ value|inr or "—" }}{% endif %}</dd>
+          {% endfor %}
+          <div class="total"><dt><label for="f_total">Grand total</label></dt>
+            <dd class="num">{{ flag("total") }} {% if editable %}{{ entry("total", invoice.total_paise|inr, "Grand total", kind="money", cls="num") }}{% else %}{{ amount(invoice.total_paise) }}{% endif %}</dd></div>
+        </dl>
+      </section>
+
+      <section class="sheet" aria-labelledby="lines-heading">
+        <h2 class="section-title" id="lines-heading">Line items <span class="muted small">({{ invoice.line_items|length }})</span>{{ flag("line_items") }}</h2>
+        {% if editable %}
+        {% set rows = invoice.line_items|list + [none, none] %}
+        <input type="hidden" name="line_count" value="{{ rows|length }}">
+        <div class="table-scroll">
+        <table class="table line-edit {{ 'problem-table' if 'line_items' in problems }}">
+          <thead><tr><th>Description</th><th>HSN/SAC</th><th class="num">Qty</th><th class="num">Price</th><th class="num">GST %</th><th class="num">Amount</th></tr></thead>
+          <tbody>
+          {% for l in rows %}
+            {% set i = loop.index0 %}
+            <tr>
+              <td><input class="entry" name="line_{{ i }}_description" value="{{ l.description if l else '' }}" aria-label="Line {{ loop.index }} description"></td>
+              <td><input class="entry mono hsn" name="line_{{ i }}_hsn" value="{{ (l.hsn_sac or '') if l else '' }}" aria-label="Line {{ loop.index }} HSN or SAC"></td>
+              <td><input class="entry num qty" name="line_{{ i }}_qty" inputmode="decimal" value="{{ ('%g'|format(l.quantity)) if l and l.quantity is not none else '' }}" aria-label="Line {{ loop.index }} quantity"></td>
+              <td><input class="entry num" name="line_{{ i }}_price" inputmode="decimal" value="{{ l.unit_price_paise|inr if l else '' }}" aria-label="Line {{ loop.index }} price"></td>
+              <td><input class="entry num qty" name="line_{{ i }}_rate" inputmode="decimal" value="{{ ('%g'|format(l.gst_rate_bp / 100)) if l and l.gst_rate_bp is not none else '' }}" aria-label="Line {{ loop.index }} GST rate in percent"></td>
+              <td><input class="entry num" name="line_{{ i }}_amount" inputmode="decimal" value="{{ l.taxable_paise|inr if l else '' }}" aria-label="Line {{ loop.index }} amount"></td>
+            </tr>
+          {% endfor %}
+          </tbody>
+        </table>
+        </div>
+        <p class="muted small sheet-note">Two spare rows are at the end for lines the reader missed. Rows left empty are ignored.</p>
+        {% elif invoice.line_items %}
+        <div class="table-scroll">
+        <table class="table">
+          <thead><tr><th>Description</th><th>HSN/SAC</th><th class="num">Qty</th><th class="num">Rate</th><th class="num">GST</th><th class="num">Amount</th></tr></thead>
+          <tbody>
+          {% for l in invoice.line_items %}
+            <tr>
+              <td>{{ l.description }}</td>
+              <td class="mono">{{ l.hsn_sac or "" }}</td>
+              <td class="num">{{ "%g"|format(l.quantity) if l.quantity is not none else "" }}</td>
+              <td class="num">{{ l.unit_price_paise|inr }}</td>
+              <td class="num">{{ "%g%%"|format(l.gst_rate_bp / 100) if l.gst_rate_bp is not none else "" }}</td>
+              <td class="num">{{ l.taxable_paise|inr }}</td>
+            </tr>
+          {% endfor %}
+          </tbody>
+        </table>
+        </div>
+        {% else %}
+        <p class="muted sheet-note">No line items were read from this document.</p>
+        {% endif %}
+      </section>
+
+      {% if editable %}
+      <div class="save-bar">
+        <button class="button" type="submit">Save and check again</button>
+        <span class="muted small">Every change is recorded in the history below.</span>
+      </div>
+      {% endif %}
+    </form>
+
+    <section class="sheet" aria-labelledby="history-heading">
+      <h2 class="section-title" id="history-heading">History</h2>
+      {% if history %}
+      <ul class="history">
+        {% for h in history %}
+        <li>
+          <time class="muted small" datetime="{{ h.at.isoformat() }}">{{ h.at|ist }}</time>
+          <span>
+            {% if h.action == "edit_field" and h.field == "line_items" %}Line items changed
+            {% elif h.action == "edit_field" %}<strong>{{ h.field|replace("_", " ")|capitalize }}</strong> changed from <span class="mono">{{ h.old_value or "empty" }}</span> to <span class="mono">{{ h.new_value or "empty" }}</span>
+            {% elif h.action == "approve" %}Approved{% if h.new_value and h.new_value != "approved" %} ({{ h.new_value }}){% endif %}
+            {% elif h.action == "reject" %}Rejected: {{ h.new_value }}
+            {% elif h.action == "reopen" %}Reopened
+            {% elif h.action == "extract" %}Fields read: {{ h.new_value }}
+            {% else %}{{ h.action|capitalize }}{% endif %}
+          </span>
+        </li>
+        {% endfor %}
+      </ul>
+      {% else %}<p class="muted sheet-note">Nothing has happened to this invoice yet.</p>{% endif %}
     </section>
 
     <p class="provenance">Fields read by {{ {"sarvam": "Sarvam Document AI", "pdf_text": "the PDF text layer", "ocr": "OCR"}.get(document.text_source, "the extractor") }} ({{ invoice.extraction_method }}). Uploaded {{ document.uploaded_at|ist }} IST.</p>
