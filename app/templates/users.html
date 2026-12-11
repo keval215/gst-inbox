@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% block title %}Users · GST Invoice Inbox{% endblock %}
+{% block content %}
+<div class="page-head"><h1 class="page-title">Users</h1></div>
+<p class="page-sub">Staff see only the clients ticked for them. Administrators see every client and these pages.</p>
+
+<section class="sheet" aria-labelledby="people-heading">
+  <h2 class="section-title" id="people-heading">People</h2>
+  <div class="table-scroll">
+  <table class="table users">
+    <thead><tr><th>Person</th><th>Role</th><th>Clients</th><th>Account</th></tr></thead>
+    <tbody>
+    {% for p in people %}
+      <tr{% if not p.is_active %} class="inactive"{% endif %}>
+        <td><strong>{{ p.full_name }}</strong><span class="sub-line">{{ p.username }}</span></td>
+        <td>{{ "Administrator" if p.role == "admin" else "Staff" }}</td>
+        <td>
+          {% if p.role == "admin" %}<span class="muted">All clients</span>
+          {% else %}
+          <form method="post" action="/admin/users/{{ p.id }}/clients" class="access">
+            {% for c in all_clients %}
+            <label class="toggle"><input type="checkbox" name="client_ids" value="{{ c.id }}" {% if c.id in access.get(p.id, []) %}checked{% endif %}> {{ c.name }}</label>
+            {% endfor %}
+            <button class="button outline" type="submit">Save clients</button>
+          </form>
+          {% endif %}
+        </td>
+        <td class="account-actions">
+          <form method="post" action="/admin/users/{{ p.id }}/password" class="inline">
+            <label class="visually-hidden" for="pw{{ p.id }}">New password for {{ p.username }}</label>
+            <input id="pw{{ p.id }}" class="entry" type="password" name="password" placeholder="New password" minlength="8" autocomplete="new-password" required>
+            <button class="button outline" type="submit">Set</button>
+          </form>
+          {% if p.id != user.id %}
+          <form method="post" action="/admin/users/{{ p.id }}/active" class="inline">
+            <button class="button outline" type="submit">{{ "Deactivate" if p.is_active else "Activate" }}</button>
+          </form>
+          {% endif %}
+        </td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<section class="sheet form-sheet" aria-labelledby="new-user-heading">
+  <h2 class="section-title" id="new-user-heading">Add a person</h2>
+  <form method="post" action="/admin/users" class="stack">
+    <div><label for="full_name">Full name</label><input id="full_name" class="entry" name="full_name" required maxlength="120"></div>
+    <div><label for="username">Username</label><input id="username" class="entry" name="username" required maxlength="64" autocomplete="off" autocapitalize="none"></div>
+    <div><label for="password">Password</label><input id="password" class="entry" type="password" name="password" required minlength="{{ min_password }}" autocomplete="new-password"></div>
+    <div><label for="role">Role</label>
+      <select id="role" name="role" class="entry"><option value="staff">Staff</option><option value="admin">Administrator</option></select></div>
+    <fieldset class="access"><legend>Clients a staff member can see</legend>
+      {% for c in all_clients %}<label class="toggle"><input type="checkbox" name="client_ids" value="{{ c.id }}"> {{ c.name }}</label>{% endfor %}
+      {% if not all_clients %}<span class="muted">No clients yet.</span>{% endif %}
+    </fieldset>
+    <button class="button" type="submit">Add person</button>
+  </form>
+</section>
+{% endblock %}

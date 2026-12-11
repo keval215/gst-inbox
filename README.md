@@ -5,8 +5,8 @@ client's purchase invoices; the app reads the fields (GSTINs, invoice number, da
 supply, taxable value, CGST/SGST/IGST, total, line items), checks them against GST rules, and
 sends doubtful ones to a review queue before export to CSV and Tally.
 
-> **Status: work in progress (Day 2 of 5).** Upload, reading, extraction, GST checks and duplicate
-> detection work. The review queue with editing, exports and logins come next; see
+> **Status: work in progress (Day 4 of 5).** Upload, reading, GST checks, review with editing,
+> exports, dashboard, logins and per-client access work. Release polish is next; see
 > [CHANGELOG.md](CHANGELOG.md).
 
 ## Run with Docker (recommended)
@@ -18,7 +18,9 @@ cp .env.example .env        # optional: add SARVAM_API_KEY
 docker compose up --build
 ```
 
-Open http://localhost:8000. Data is kept in the `gst_data` Docker volume.
+Open http://localhost:8000 and sign in (see "Sign in and clients" below). The first start loads the
+demo data. Data is kept in the `gst_data` Docker volume. The Docker files have not been built on the
+author's machine, which has no Docker; `python install.py` is the tested route.
 
 ## Run without Docker
 
@@ -32,6 +34,10 @@ This creates `.venv`, installs the packages, downloads the OCR model (about 80 M
 `models/`), looks for Tesseract, and writes `.env`. It prints the command that starts the app,
 or add `--run` to start it straight away. Use `--models-dir D:\models\liteparse` to keep the
 model on another drive. Running it again is safe.
+
+It also loads the demo data (3 clients, the 150 sample invoices read locally, 3 logins), which takes
+about three minutes. Use `--no-demo` to skip it, then create the first administrator with
+`python -m app.cli create-user NAME --name "Full Name" --role admin`.
 
 ### OCR engines
 
@@ -86,6 +92,35 @@ them for 8 days.
 
 Note for Windows: an environment variable such as `SARVAM_API_KEY` set in Windows overrides `.env`.
 If the app reports "Sarvam rejected the API key", check `[Environment]::GetEnvironmentVariable('SARVAM_API_KEY','User')`.
+
+## Sign in and clients
+
+Everything except `/login` and `/health` needs a login. The demo data comes with three accounts
+(demo only: change or deactivate them before real use):
+
+| Username | Password | Sees |
+|---|---|---|
+| `admin` | `Admin@demo1` | every client, plus the Users and Audit log pages |
+| `asha` | `Asha@demo1` | Kaveri Hardware and Sabarmati Textiles |
+| `ravi` | `Ravi@demo1` | Deccan Office Supplies |
+
+- **Per-client isolation.** Staff see only the clients an administrator ticked for them. Every page
+  and download checks this; a client someone may not see answers 404, the same as one that does not
+  exist. This covers invoices, original documents, exports, the register and the dashboard counts.
+- **Administrators** add clients, add people, choose which clients each person sees, reset passwords,
+  deactivate accounts and read the audit log (filter by client or action).
+- **Passwords** are stored as salted scrypt hashes, at least 8 characters with a digit or capital.
+  Changing a password signs that person out everywhere. Five wrong attempts for one username from one
+  address lock it for five minutes (kept in memory, so a restart clears it).
+- **Sessions** are signed, HTTP-only, same-site cookies that last 12 hours (`SESSION_HOURS`). The signing
+  key is generated into `data/secret.key`, or set `SECRET_KEY`. Set `COOKIE_SECURE=true` behind https.
+  Signing out clears the cookie; a copy of the cookie stays valid until it expires or the password changes.
+- **Forms** refuse posts from other sites. Responses send `nosniff`, `X-Frame-Options` and `no-store`.
+- **Uploads** are identified by their bytes, not their name, and refused when empty, over
+  `MAX_UPLOAD_MB`, not a PDF/JPEG/PNG/TIFF/WebP, unreadable, password protected, over `MAX_PDF_PAGES`
+  pages or over `MAX_IMAGE_PIXELS` pixels. Files are stored under a hash, never under the uploaded name.
+- **Audit log.** Uploads, extraction, checks, every field edit with old and new value, approvals,
+  rejections, exports, logins, failed logins, and user changes, each with who did it.
 
 ## Review and exports
 
@@ -170,6 +205,11 @@ All settings are in `.env` (see `.env.example`):
 | `DATABASE_URL` | `sqlite:///./data/gst_inbox.db` | SQLite database file |
 | `UPLOAD_DIR` | `./data/uploads` | Where uploaded files are stored |
 | `MAX_UPLOAD_MB` | `15` | Largest file accepted |
+| `MAX_PDF_PAGES` | `30` | Most pages in one PDF |
+| `MAX_IMAGE_PIXELS` | `60000000` | Largest photo, width times height |
+| `SECRET_KEY` | empty | Signs login cookies; empty means a key is generated in `data/secret.key` |
+| `SESSION_HOURS` | `12` | How long a login lasts |
+| `COOKIE_SECURE` | `false` | Set `true` when served over https |
 | `EXTRACTOR` | `auto` | `auto` (local first, Sarvam for doubtful documents), `local` or `sarvam` |
 | `SARVAM_API_KEY` | empty | Sarvam Document AI key, for the paid second reading |
 | `SARVAM_MODE` | `basic` | `basic` (about Rs 1 per page) or `advanced` (Rs 2.50 per page) |
@@ -202,7 +242,14 @@ python -m bench.run_extraction_bench     # field-level accuracy against the trut
 python -m bench.run_ocr_bench            # OCR time and recall on the sample images
 python -m bench.run_ocr_bench --engine ocria-nano
 python -m bench.run_extraction_bench --ocr ocria-nano --report bench/accuracy.md
+python -m bench.run_report --report docs/accuracy-report.md   # the whole path, uploads included
 ```
+
+The [accuracy report](docs/accuracy-report.md) uploads all 150 samples through the app with the local
+reader only and compares the stored fields and the checks' findings with the truth files: 98.9% of
+fields stored correctly, 62 of 63 planted errors found. There is a test for every GST rule
+(`tests/test_validation.py`, `test_validation_db.py`, `test_rule_coverage.py`), for logins and per-client
+isolation (`tests/test_auth.py`) and for the command line (`tests/test_cli.py`).
 
 ## Project layout
 

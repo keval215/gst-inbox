@@ -15,7 +15,7 @@ from app.models import AuditLog, Client, Document, DocumentStatus, FinancialYear
 from app.money import to_paise
 from app.services.extraction import ExtractedInvoice
 from app.services.pipeline import Pipeline, ReadOutcome
-from app.services.reader import IMAGE_MIMES, PDF_MIME, count_pages, sniff_mime
+from app.services.reader import IMAGE_MIMES, PDF_MIME, count_pages, problem_with, sniff_mime
 from app.services.validation import run_validation
 
 log = logging.getLogger(__name__)
@@ -102,7 +102,8 @@ class Checked:
     sha: str
 
 
-def check_upload(session: Session, client: Client, filename: str, data: bytes, max_bytes: int) -> Checked | Document:
+def check_upload(session: Session, client: Client, filename: str, data: bytes, max_bytes: int,
+                 max_pages: int = 30, max_pixels: int = 60_000_000) -> Checked | Document:
     """Reject bad files; return the existing Document when the same file was uploaded before."""
     if not data:
         raise UploadRejected(f"{filename} is empty.")
@@ -111,6 +112,8 @@ def check_upload(session: Session, client: Client, filename: str, data: bytes, m
     mime = sniff_mime(data)
     if mime not in ALLOWED_MIMES:
         raise UploadRejected(f"{filename} is not a PDF, JPEG, PNG, TIFF or WebP file.")
+    if problem := problem_with(data, mime, max_pages, max_pixels):
+        raise UploadRejected(f"{filename} {problem}.")
     sha = hashlib.sha256(data).hexdigest()
     existing = session.scalar(select(Document).where(Document.client_id == client.id, Document.sha256 == sha))
     return existing if existing is not None else Checked(filename, data, mime, sha)
@@ -176,6 +179,8 @@ def ingest_files(
     pipeline: Pipeline,
     user_id: int | None = None,
     workers: int = 4,
+    max_pages: int = 30,
+    max_pixels: int = 60_000_000,
 ) -> tuple[list[IngestResult], list[str]]:
     """Check every file, read and extract the new ones in parallel, then save them in order."""
     results: list[IngestResult] = []
@@ -184,7 +189,7 @@ def ingest_files(
     seen: set[str] = set()
     for filename, data in files:
         try:
-            checked = check_upload(session, client, filename, data, max_bytes)
+            checked = check_upload(session, client, filename, data, max_bytes, max_pages, max_pixels)
         except UploadRejected as exc:
             rejected.append(str(exc))
             continue

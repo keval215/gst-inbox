@@ -68,6 +68,7 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--models-dir", type=Path, default=ROOT / "models" / "liteparse",
                         help="where the OCR model is stored (default: ./models/liteparse)")
+    parser.add_argument("--no-demo", action="store_true", help="skip the demo users, clients and sample invoices")
     parser.add_argument("--run", action="store_true", help="start the app when setup finishes")
     args = parser.parse_args()
     models_dir = args.models_dir.resolve()
@@ -127,8 +128,18 @@ def main() -> int:
         print("The app could not be imported; see the error above.")
         return 1
 
+    if not args.no_demo:
+        step("Loading the demo data: 3 clients, 150 sample invoices, 3 logins (about 3 minutes)")
+        if run([PYTHON, "-m", "app.cli", "seed-demo"], env={**os.environ, "EXTRACTOR": "local"}).returncode:
+            print("The demo data could not be loaded; the app still works. Retry: python -m app.cli seed-demo")
+
     start = f"{PYTHON} -m uvicorn app.main:app --port 8000"
     print(f"\nSetup finished. Start the app with:\n    {start}\nthen open http://localhost:8000")
+    if not args.no_demo:
+        print("Sign in as admin / Admin@demo1 (sees every client), asha / Asha@demo1 (two clients) or "
+              "ravi / Ravi@demo1 (one client). These are demo accounts: change them before real use.")
+    else:
+        print("Create the first administrator: python -m app.cli create-user NAME --name \"Full Name\" --role admin")
     print("Optional: add SARVAM_API_KEY to .env for the paid second reading of doubtful invoices.")
     if args.run:
         return run([PYTHON, "-m", "uvicorn", "app.main:app", "--port", "8000"]).returncode

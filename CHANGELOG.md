@@ -4,6 +4,21 @@ All notable changes to this project are listed here. Dates are in IST.
 
 ## [Unreleased]
 
+### Added (11 December 2026)
+- Logins: scrypt password hashes, signed HTTP-only session cookies, sign out, change password, a lock after
+  five failed attempts, refusal of cross-site form posts, and security headers.
+- Per-client isolation: staff see only the clients an administrator gave them. Invoices, documents,
+  exports, the register, uploads and dashboard counts all check it; other clients answer 404.
+- Administrator pages: users (add, client access, reset password, deactivate) and the audit log with
+  filters. The audit log now records who did each action, including logins and failed logins.
+- Upload checks beyond type and size: password-protected PDFs, page limit, image pixel limit, unreadable
+  files; the type comes from the file's bytes.
+- `python -m app.cli`: `seed-demo`, `create-user`, `reset-password`. `install.py` now loads the demo
+  clients, the 150 sample invoices and three logins; the Docker image does so on first start.
+- Accuracy report on the whole path (`docs/accuracy-report.md`, `python -m bench.run_report`): 98.9% of
+  fields correct, 62 of 63 planted errors found.
+- Tests: logins, isolation, upload limits, the command line, and a test that every rule is exercised.
+
 ### Added (10 December 2026)
 - Review screen: every field and line item on the invoice page can be edited next to the original;
   saving re-runs the checks. Each failed check has a plain explanation and a link to its field.

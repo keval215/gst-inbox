@@ -10,7 +10,7 @@ from app.main import create_app
 from app.models import AuditLog, Client, FinancialYear, InvoiceStatus
 from app.services import exports
 from app.services.validation import run_validation
-from tests.helpers import BUYER_29, add_invoice, inter_state, intra_state
+from tests.helpers import BUYER_29, add_invoice, inter_state, intra_state, make_user, sign_in
 
 
 def approved(session, client, fy, name, status=InvoiceStatus.APPROVED, **changes):
@@ -130,6 +130,9 @@ def web(tmp_path):
                         sarvam_api_key="", extractor="local", ocr_engine="tesseract", _env_file=None)
     app = create_app(settings)
     with TestClient(app) as client:
+        with app.state.sessions() as s:
+            make_user(s)
+        sign_in(client)
         yield client, app
 
 

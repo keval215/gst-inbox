@@ -58,3 +58,23 @@ def add_invoice(session, client: Client, invoice: Invoice, fy: FinancialYear, na
     session.add(invoice)
     session.flush()
     return invoice
+
+
+PASSWORD = "Test-pass-1"
+
+
+def make_user(session, username="admin", role="admin", clients=()):
+    """A user with the shared test password, able to see the given clients."""
+    from app.accounts import hash_password
+    from app.models import User, UserClient
+
+    user = User(username=username, full_name=username.title(), password_hash=hash_password(PASSWORD), role=role)
+    session.add(user)
+    session.flush()
+    session.add_all(UserClient(user_id=user.id, client_id=c.id) for c in clients)
+    session.commit()
+    return user
+
+
+def sign_in(http, username="admin", password=PASSWORD):
+    return http.post("/login", data={"username": username, "password": password}, follow_redirects=False)

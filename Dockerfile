@@ -22,4 +22,4 @@ COPY samples ./samples
 ENV DATABASE_URL=sqlite:////app/data/gst_inbox.db \
     UPLOAD_DIR=/app/data/uploads
 EXPOSE 8000
-CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000"]
+CMD ["sh", "-c", "EXTRACTOR=local python -m app.cli seed-demo --if-empty && uvicorn app.main:app --host 0.0.0.0 --port 8000"]

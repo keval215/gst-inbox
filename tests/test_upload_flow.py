@@ -12,6 +12,7 @@ from app.main import create_app
 from app.models import AuditLog, Client, Invoice
 from app.money import to_paise
 from generator.make_samples import generate
+from tests.helpers import make_user, sign_in
 
 
 @pytest.fixture(scope="module")
@@ -29,6 +30,9 @@ def app_client(tmp_path):
     )
     app = create_app(settings)
     with TestClient(app) as client:
+        with app.state.sessions() as s:
+            make_user(s)
+        sign_in(client)
         yield client, app
 
 
@@ -70,7 +74,7 @@ def test_upload_pdf_shows_extracted_fields(app_client, samples):
         assert len(inv.line_items) == len(record["fields"]["line_items"])
         assert inv.financial_year_id is not None
         actions = [a.action for a in s.scalars(select(AuditLog)).all()]
-        assert actions == ["upload", "extract", "validate"]
+        assert actions == ["login", "upload", "extract", "validate"]
 
 
 def test_same_file_twice_is_stored_once(app_client, samples):
@@ -97,6 +101,9 @@ def test_rejects_oversized_files(tmp_path, samples):
                         max_upload_mb=1, extractor="local", ocr_engine="tesseract", _env_file=None)
     app = create_app(settings)
     with TestClient(app) as client:
+        with app.state.sessions() as s:
+            make_user(s)
+        sign_in(client)
         record = json.loads(sorted((samples / "truth").glob("*.json"))[0].read_text())
         client_id = _add_client(app, record)
         big = b"%PDF-1.4\n" + b"0" * (1024 * 1024 + 10)

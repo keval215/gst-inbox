@@ -203,7 +203,7 @@
       <ul class="history">
         {% for h in history %}
         <li>
-          <time class="muted small" datetime="{{ h.at.isoformat() }}">{{ h.at|ist }}</time>
+          <span class="muted small"><time datetime="{{ h.at.isoformat() }}">{{ h.at|ist }}</time><br>{{ names.get(h.user_id, "system") }}</span>
           <span>
             {% if h.action == "edit_field" and h.field == "line_items" %}Line items changed
             {% elif h.action == "edit_field" %}<strong>{{ h.field|replace("_", " ")|capitalize }}</strong> changed from <span class="mono">{{ h.old_value or "empty" }}</span> to <span class="mono">{{ h.new_value or "empty" }}</span>

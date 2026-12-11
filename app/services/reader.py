@@ -57,6 +57,30 @@ def _page_lines(page: pymupdf.Page) -> str:
     return "\n".join(out)
 
 
+def problem_with(data: bytes, mime: str, max_pages: int, max_pixels: int) -> str | None:
+    """Why a file of the right type still cannot be used, or None when it is fine."""
+    if mime == PDF_MIME:
+        try:
+            with pymupdf.open(stream=data, filetype="pdf") as doc:
+                if doc.needs_pass:
+                    return "is password protected"
+                if doc.page_count == 0:
+                    return "has no pages"
+                if doc.page_count > max_pages:
+                    return f"has {doc.page_count} pages; the limit is {max_pages}"
+        except (RuntimeError, ValueError):
+            return "is not a readable PDF"
+        return None
+    try:
+        with Image.open(io.BytesIO(data)) as image:
+            width, height = image.size
+            if width * height > max_pixels:
+                return f"is {width} x {height} pixels; the limit is {max_pixels // 1_000_000} million pixels"
+    except (OSError, ValueError, Image.DecompressionBombError):
+        return "is not a readable image"
+    return None
+
+
 def count_pages(data: bytes, mime: str) -> int | None:
     if mime != PDF_MIME:
         return 1

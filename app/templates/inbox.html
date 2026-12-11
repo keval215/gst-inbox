@@ -5,8 +5,9 @@
 {% block content %}
 {% if not current %}
 <div class="sheet empty">
-  <h1 class="section-title">Add your first client</h1>
-  <p>Each client gets its own inbox. Use <strong>Add a client</strong> in the left column with the client's business name and GSTIN.</p>
+  <h1 class="section-title">{{ "Add your first client" if is_admin else "No clients yet" }}</h1>
+  {% if is_admin %}<p>Each client gets its own inbox. Use <strong>Add a client</strong> in the left column with the client's business name and GSTIN.</p>
+  {% else %}<p>No client has been assigned to you yet. Ask an administrator to give you access.</p>{% endif %}
 </div>
 {% else %}
 

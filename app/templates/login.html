@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sign in · GST Invoice Inbox</title>
+  <link rel="stylesheet" href="/static/app.css">
+</head>
+<body class="plain">
+<main class="login" id="main">
+  <div class="login-brand"><span class="rail-mark" aria-hidden="true">GST</span> Invoice Inbox</div>
+  <form class="sheet login-card" method="post" action="/login">
+    <h1 class="section-title">Sign in</h1>
+    {% if error %}<div class="message error" role="alert">{{ error }}</div>{% endif %}
+    {% if notice %}<div class="message notice" role="status">{{ notice }}</div>{% endif %}
+    <input type="hidden" name="next" value="{{ next }}">
+    <div class="login-field">
+      <label for="username">Username</label>
+      <input id="username" class="entry" type="text" name="username" value="{{ username or '' }}" required
+             autocomplete="username" autocapitalize="none" spellcheck="false" autofocus>
+    </div>
+    <div class="login-field">
+      <label for="password">Password</label>
+      <input id="password" class="entry" type="password" name="password" required autocomplete="current-password">
+    </div>
+    <button class="button" type="submit">Sign in</button>
+  </form>
+</main>
+</body>
+</html>
