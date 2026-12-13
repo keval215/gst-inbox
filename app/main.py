@@ -16,6 +16,7 @@ from fastapi.templating import Jinja2Templates
 from sqlalchemy import func, select, text
 from sqlalchemy.orm import Session, selectinload
 
+from app import __version__
 from app.access import LoginRequired, authenticate, client_for, client_ids_for, is_admin, login_redirect_url, \
     visible_clients
 from app.accounts import load_secret
@@ -105,7 +106,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         yield
         engine.dispose()
 
-    app = FastAPI(title="GST Invoice Inbox", lifespan=lifespan, dependencies=[Depends(authenticate)])
+    app = FastAPI(title="GST Invoice Inbox", version=__version__, lifespan=lifespan, dependencies=[Depends(authenticate)])
     app.state.settings = settings
     app.mount("/static", StaticFiles(directory=APP_DIR / "static"), name="static")
 
@@ -167,6 +168,7 @@ def _add_routes(app: FastAPI) -> None:
         session.execute(text("SELECT 1"))
         return {
             "status": "ok",
+            "version": __version__,
             "database": "ok",
             "ocr": request.app.state.ocr.name if request.app.state.ocr.is_available() else "not installed",
             "extraction": request.app.state.pipeline.description,

@@ -160,7 +160,7 @@ def main() -> None:
         lines.append(f"| {field} | " + " | ".join(f"{100 * hits[f][field] / counts[f]:.1f}%" for f in sorted(counts)) + " |")
     right = sum(sum(h.values()) for h in hits.values())
     lines += ["", f"Overall: **{right} of {total_docs * len(FIELDS)} fields correct "
-                  f"({100 * right / max(total_docs * len(FIELDS), 1):.1f}%)**. Amounts compare equal in paise; "
+                  f"({100 * right / max(total_docs * len(FIELDS), 1):.2f}%)**. Amounts compare equal in paise; "
                   "a tax line that is not printed counts as 0.00; line items are correct when the count, every "
                   "taxable value and every HSN/SAC match."]
     if unread:
@@ -189,6 +189,13 @@ def main() -> None:
                   "These go to a person: a wrong GSTIN fails its checksum and a wrong amount fails the totals check, "
                   "and with a Sarvam key the document is read again by Sarvam first (see the README).", "",
                   f"{len(misses)} fields: " + ", ".join(misses[:120]) + (" ..." if len(misses) > 120 else "")]
+    lines += ["", "## Limits of this measurement", "",
+              "- The invoices are synthetic, made by this project's generator in 4 layouts, and the reader's rules "
+              "were developed against them. Real invoices from real suppliers will be harder; treat these figures "
+              "as a floor for the layouts covered, not a promise for all invoices.",
+              "- Photos are rendered with skew, blur and noise but are not real camera images.",
+              "- The paid Sarvam reader is not part of this run. With a key set, documents the local reader doubts "
+              "are read again by Sarvam; `python -m bench.run_escalation_bench` counts how many that would be."]
     report = "\n".join(lines) + "\n"
     print(report)
     if args.report:

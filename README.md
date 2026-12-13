@@ -5,9 +5,8 @@ client's purchase invoices; the app reads the fields (GSTINs, invoice number, da
 supply, taxable value, CGST/SGST/IGST, total, line items), checks them against GST rules, and
 sends doubtful ones to a review queue before export to CSV and Tally.
 
-> **Status: work in progress (Day 4 of 5).** Upload, reading, GST checks, review with editing,
-> exports, dashboard, logins and per-client access work. Release polish is next; see
-> [CHANGELOG.md](CHANGELOG.md).
+> **Version 1.0.0.** Upload, reading, GST checks, review with editing, exports, dashboard, logins and
+> per-client access. See [CHANGELOG.md](CHANGELOG.md) and [Known limits](#known-limits).
 
 ## Run with Docker (recommended)
 
@@ -80,10 +79,11 @@ Free local reading comes first; a paid reader is used only when the local result
    original file and returns a confidence for every field. Fields below 85% are marked "Check".
    Without a `SARVAM_API_KEY`, or with `EXTRACTOR=local`, nothing is ever sent out.
 
-On the 150 samples with OCRia-nano: 104 are settled locally at no cost and 46 go to Sarvam
-(about Rs 46). Of those 46, 32 are invoices with a real planted error (Sarvam confirms what is
-printed) and 14 are photos where OCR dropped a value. No sample is kept locally with a wrong
-field. Measure it yourself with `python -m bench.run_escalation_bench`; it calls no paid service.
+On the 150 samples with OCRia-nano: 123 are settled locally at no cost and 27 go to Sarvam
+(about Rs 27). All 27 are invoices with a planted error, where Sarvam confirms what is printed. No
+sample is kept locally with a wrong field. These samples are synthetic and the rules were built
+against them, so real invoices will send more documents to Sarvam. Measure it yourself with
+`python -m bench.run_escalation_bench`; it calls no paid service.
 
 `EXTRACTOR=sarvam` sends every document to Sarvam. If a Sarvam call fails, the local result is
 kept and its doubts are shown.
@@ -246,10 +246,25 @@ python -m bench.run_report --report docs/accuracy-report.md   # the whole path, 
 ```
 
 The [accuracy report](docs/accuracy-report.md) uploads all 150 samples through the app with the local
-reader only and compares the stored fields and the checks' findings with the truth files: 98.9% of
-fields stored correctly, 62 of 63 planted errors found. There is a test for every GST rule
+reader only and compares the stored fields and the checks' findings with the truth files: 2085 of
+2086 fields stored correctly (99.95%), 63 of 63 planted errors found, no clean invoice flagged. The
+report lists its limits: synthetic invoices, rules tuned on them. There is a test for every GST rule
 (`tests/test_validation.py`, `test_validation_db.py`, `test_rule_coverage.py`), for logins and per-client
 isolation (`tests/test_auth.py`) and for the command line (`tests/test_cli.py`).
+
+## Known limits
+
+- **Synthetic data.** The 150 sample invoices come from this project's generator in four layouts. The
+  accuracy figures describe those layouts; real suppliers' invoices will need more review and more
+  Sarvam reads.
+- **Tally XML** follows the Tally Prime import format but was not imported into a real Tally installation,
+  and the ledger names (`Purchase`, `Input CGST` ...) are fixed.
+- **Docker** files are provided but were not built on the author's machine.
+- **GST rules** that depend on dates or policy are warnings, not errors; `docs/gst-rules.md` lists how
+  well each was verified. Reverse charge, composition suppliers and cess are checked in a basic way.
+- **One server, SQLite.** Fine for one firm's team; the login lock is kept in memory.
+- **No email.** Password resets are done by an administrator.
+- **Release zip:** `python release.py` (after committing) builds `dist/gst-inbox-v1.0.0.zip`.
 
 ## Project layout
 

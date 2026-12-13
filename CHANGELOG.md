@@ -2,7 +2,23 @@
 
 All notable changes to this project are listed here. Dates are in IST.
 
-## [Unreleased]
+## [1.0.0] - 13 December 2026
+
+First release: upload, local reading with a paid fallback, 25 GST checks, review with editing, exports,
+dashboard, logins with per-client access, audit log, demo install and an accuracy report.
+
+### Changed (13 December 2026)
+- Reading accuracy on the 150 samples rose from 98.9% to 99.95% of fields (2085 of 2086), and every
+  planted error is now found (63 of 63, was 62). Photos: line items 68% to 98%, GSTINs 90-96% to 100%.
+  - GSTINs misread by OCR are repaired by position (a letter where a digit cannot be, and the reverse) and
+    kept only if the repaired GSTIN passes its checksum, so a GSTIN that is wrong on the invoice is never
+    changed.
+  - Table rows are read when OCR drops the serial number or the quantity, or splits a row over three lines.
+- Fewer documents go to the paid reader: 27 of 150 (was 46), all with planted errors.
+- `release.py` builds `dist/gst-inbox-v1.0.0.zip` from the committed files and refuses to include `.env`,
+  data or models. `/health` reports the version.
+- The accuracy report states its limits: synthetic invoices, rules tuned on them.
+
 
 ### Added (11 December 2026)
 - Logins: scrypt password hashes, signed HTTP-only session cookies, sign out, change password, a lock after

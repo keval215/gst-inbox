@@ -17,6 +17,9 @@ __pycache__/
 venv/
 .pytest_cache/
 
+# Release builds
+dist/
+
 # Editors and OS
 .vscode/
 .idea/

@@ -3,9 +3,9 @@
 | Field | image (n=50) | pdf (n=100) |
 |---|---|---|
 | supplier_name | 38.0% | 100.0% |
-| supplier_gstin | 50.0% | 100.0% |
+| supplier_gstin | 56.0% | 100.0% |
 | buyer_name | 56.0% | 100.0% |
-| buyer_gstin | 36.0% | 100.0% |
+| buyer_gstin | 76.0% | 100.0% |
 | invoice_number | 86.0% | 100.0% |
 | place_of_supply | 98.0% | 100.0% |
 | invoice_date | 96.0% | 100.0% |
@@ -17,8 +17,8 @@
 | total | 94.0% | 100.0% |
 | line_items | 90.0% | 100.0% |
 
-Overall: 1950/2100 fields correct (92.9%).
-Average time per image: 0.43 s.
+Overall: 1973/2100 fields correct (94.0%).
+Average time per image: 0.47 s.
 Average time per pdf: 0.00 s.
 
 ## Misses
@@ -27,15 +27,12 @@ Average time per pdf: 0.00 s.
 - S002 buyer_name: expected 'Kaveri Hardware Mart Pvt Ltd', got 'Invoice Details'
 - S002 taxable_value: expected '561214.33', got None
 - S002 line_items: expected [{'description': 'A4 copier paper 75 GSM (ream)', 'hsn_sac': '4802', 'quantity': 50, 'unit_price': '255.06', 'taxable_value': '12753.00', 'gst_rate': 5.0}, {'description': 'Printing of brochures (per 100)', 'hsn_sac': '998912', 'quantity': 25, 'unit_price': '1440.06', 'taxable_value': '36001.50', 'gst_rate': 18.0}, {'description': 'LED panel light 18W', 'hsn_sac': '9405', 'quantity': 12, 'unit_price': '517.34', 'taxable_value': '6208.08', 'gst_rate': 5.0}, {'description': 'Software support, monthly', 'hsn_sac': '998314', 'quantity': 25, 'unit_price': '20250.07', 'taxable_value': '506251.75', 'gst_rate': 18.0}], got [ExtractedLine(description='A4 copier paper 75 GSM (ream)', hsn_sac='4802', quantity=50.0, unit_price=255.06, taxable_value=12753.0, gst_rate=5.0), ExtractedLine(description='Printing of brochures (per 100)', hsn_sac='998912', quantity=25.0, unit_price=1440.06, taxable_value=36001.5, gst_rate=18.0), ExtractedLine(description='LED panel light 18W', hsn_sac='9405', quantity=12.0, unit_price=517.34, taxable_value=6208.08, gst_rate=5.0)]
-- S007 supplier_gstin: expected '32KGMFM5696L1Z0', got '32KGMFM5696L120'
 - S007 buyer_gstin: expected '27XYYFD9609O1ZB', got None
 - S010 supplier_gstin: expected '09OEUPY9460J1ZU', got '24TTRFS9380R1ZD'
 - S010 buyer_name: expected 'Sabarmati Textiles LLP', got '| Invoice Details'
 - S010 buyer_gstin: expected '24TTRFS9380R1ZD', got None
 - S012 supplier_gstin: expected '36CMSPG8166D1ZO', got '36CMSPG8166D1Z0'
-- S012 buyer_gstin: expected '27XYYFD9609O1ZB', got '27XYYFD9609012B'
-- S012 line_items: expected [{'description': 'PVC granules (per kg)', 'hsn_sac': '3904', 'quantity': 50, 'unit_price': '108.98', 'taxable_value': '5449.00', 'gst_rate': 18.0}, {'description': 'Cordless drill 18V', 'hsn_sac': '8467', 'quantity': 2, 'unit_price': '7899.91', 'taxable_value': '15799.82', 'gst_rate': 18.0}, {'description': 'Printing of brochures (per 100)', 'hsn_sac': '998912', 'quantity': 25, 'unit_price': '1171.30', 'taxable_value': '29282.50', 'gst_rate': 18.0}], got [ExtractedLine(description='PVC granules (per kg)', hsn_sac='3904', quantity=50.0, unit_price=108.98, taxable_value=5449.0, gst_rate=18.0), ExtractedLine(description='Cordless drill 18V', hsn_sac='8467', quantity=2.0, unit_price=7899.91, taxable_value=15799.82, gst_rate=18.0)]
-- S017 supplier_gstin: expected '18QINPB7851Q1Z1', got '18QINPB7851Q121'
+- S012 line_items: expected [{'description': 'PVC granules (per kg)', 'hsn_sac': '3904', 'quantity': 50, 'unit_price': '108.98', 'taxable_value': '5449.00', 'gst_rate': 18.0}, {'description': 'Cordless drill 18V', 'hsn_sac': '8467', 'quantity': 2, 'unit_price': '7899.91', 'taxable_value': '15799.82', 'gst_rate': 18.0}, {'description': 'Printing of brochures (per 100)', 'hsn_sac': '998912', 'quantity': 25, 'unit_price': '1171.30', 'taxable_value': '29282.50', 'gst_rate': 18.0}], got [ExtractedLine(description='PVC granules (per kg)', hsn_sac='3904', quantity=50.0, unit_price=108.98, taxable_value=5449.0, gst_rate=18.0), ExtractedLine(description='Cordless drill 18V', hsn_sac='8467', quantity=2.0, unit_price=7899.91, taxable_value=15799.82, gst_rate=18.0), ExtractedLine(description='Printing of brochures (per 100)', hsn_sac='99891225', quantity=None, unit_price=1171.3, taxable_value=29282.5, gst_rate=18.0)]
 - S017 buyer_gstin: expected '27XYYFD9609O1ZB', got None
 - S017 invoice_number: expected 'BTE/26-27/0279', got 'BTE/26'
 - S017 invoice_date: expected '2026-05-11', got None
@@ -48,7 +45,6 @@ Average time per pdf: 0.00 s.
 - S022 buyer_name: expected 'Kaveri Hardware Mart Pvt Ltd', got '| | Invoice Details |'
 - S023 supplier_name: expected 'Western Ghats Printing Press', got '|'
 - S023 buyer_name: expected 'Deccan Office Supplies', got '[ Invoice Details |'
-- S023 buyer_gstin: expected '27XYYFD9609O1ZB', got '27XYYFD960901ZB'
 - S029 supplier_name: expected 'Kaveri Logistics', got 'Kaveri Logistics |'
 - S029 buyer_name: expected 'Kaveri Hardware Mart Pvt Ltd', got 'Invoice Details'
 - S029 line_items: expected [{'description': 'Caustic soda flakes (per kg)', 'hsn_sac': '2815', 'quantity': 10, 'unit_price': '52.24', 'taxable_value': '522.40', 'gst_rate': 18.0}, {'description': 'Hex bolt M10 x 50 (box of 100)', 'hsn_sac': '7318', 'quantity': 1, 'unit_price': '971.12', 'taxable_value': '971.12', 'gst_rate': 18.0}, {'description': 'Cordless drill 18V', 'hsn_sac': '8467', 'quantity': 2, 'unit_price': '4914.15', 'taxable_value': '9828.30', 'gst_rate': 18.0}], got [ExtractedLine(description='Caustic soda flakes (per kg)', hsn_sac='2815', quantity=10.0, unit_price=52.24, taxable_value=522.4, gst_rate=18.0), ExtractedLine(description='Hex bolt M10 x 50 (box of 100)', hsn_sac='7318', quantity=1.0, unit_price=971.12, taxable_value=971.12, gst_rate=18.0)]
@@ -60,51 +56,40 @@ Average time per pdf: 0.00 s.
 - S033 igst: expected '25412.50', got None
 - S033 round_off: expected '-0.38', got 0.38
 - S039 supplier_name: expected 'Brahmaputra Tea Exports', got ')'
-- S039 supplier_gstin: expected '18QINPB7851Q1Z1', got '27XYYFD960901ZB'
+- S039 supplier_gstin: expected '18QINPB7851Q1Z1', got '27XYYFD9609O1ZB'
 - S039 buyer_name: expected 'Deccan Office Supplies', got 'Invoice Details'
-- S039 buyer_gstin: expected '27XYYFD9609O1ZB', got None
 - S039 taxable_value: expected '198549.56', got 798549.56
 - S042 taxable_value: expected '389286.63', got None
-- S043 supplier_gstin: expected '09OEUPY9460J1ZU', got '29DKQPK1681H12M'
-- S043 buyer_gstin: expected '29DKQPK1681H1ZM', got None
+- S043 supplier_gstin: expected '09OEUPY9460J1ZU', got '29DKQPK1681H1ZM'
 - S045 supplier_name: expected 'Golconda IT Services', got '|'
 - S045 buyer_name: expected 'Deccan Office Supplies', got '| | Invoice Details |'
-- S045 buyer_gstin: expected '27XYYFD9609O1ZB', got '27XYYFD960901ZB'
 - S045 taxable_value: expected '11572.09', got None
 - S045 igst: expected '2082.98', got None
 - S045 round_off: expected '-0.07', got 0.07
 - S045 total: expected '13655.00', got 143655.0
 - S046 supplier_name: expected 'Aravalli Cement Traders', got 'Aravalli Cement Traders |'
-- S046 supplier_gstin: expected '08NQZPA8045M1ZQ', got '27XYYFD960901ZB'
+- S046 supplier_gstin: expected '08NQZPA8045M1ZQ', got '27XYYFD9609O1ZB'
 - S046 buyer_name: expected 'Deccan Office Supplies', got 'Invoice Details'
-- S046 buyer_gstin: expected '27XYYFD9609O1ZB', got None
 - S050 supplier_name: expected 'Brahmaputra Tea Exports', got 'Brahmaputra Tea Exports Invoice No.: BTE/26-27/0296'
-- S051 supplier_gstin: expected '07DUWFI7690W1ZH', got '24TTRFS9380R12D'
+- S051 supplier_gstin: expected '07DUWFI7690W1ZH', got '24TTRFS9380R1ZD'
 - S051 buyer_name: expected 'Sabarmati Textiles LLP', got 'Sabarmati Textiles Lup'
-- S051 buyer_gstin: expected '24TTRFS9380R1ZD', got None
 - S055 supplier_name: expected 'Golconda IT Services', got '|'
 - S055 buyer_name: expected 'Deccan Office Supplies', got 'Invoice Details'
-- S055 buyer_gstin: expected '27XYYFD9609O1ZB', got '27XYYFD960901ZB'
 - S055 igst: expected '62.75', got None
 - S066 supplier_name: expected 'Brahmaputra Tea Exports', got 'Brahmaputra Tea Exports Invoice No.: BTE/26-27/0306'
 - S070 supplier_name: expected 'Kaveri Logistics', got 'Kaveri Logistics Invoice No.: KL/26-27/0148'
-- S072 supplier_gstin: expected '09OEUPY9460J1ZU', got '24TTRFS9380R12D'
-- S072 buyer_gstin: expected '24TTRFS9380R1ZD', got None
+- S072 supplier_gstin: expected '09OEUPY9460J1ZU', got '24TTRFS9380R1ZD'
 - S072 line_items: expected [{'description': 'Office chair, mesh back', 'hsn_sac': '9401', 'quantity': 1, 'unit_price': '4109.35', 'taxable_value': '4109.35', 'gst_rate': 18.0}, {'description': 'Cordless drill 18V', 'hsn_sac': '8467', 'quantity': 50, 'unit_price': '6304.63', 'taxable_value': '315231.50', 'gst_rate': 18.0}], got [ExtractedLine(description='Cordless drill 18V', hsn_sac='8467', quantity=50.0, unit_price=6304.63, taxable_value=315231.5, gst_rate=18.0)]
-- S078 supplier_gstin: expected '09OEUPY9460J1ZU', got '27XYYFD9609012B'
-- S078 buyer_gstin: expected '27XYYFD9609O1ZB', got None
+- S078 supplier_gstin: expected '09OEUPY9460J1ZU', got '27XYYFD9609O1ZB'
 - S079 supplier_name: expected 'Tungabhadra Tools', got 'Tungabhadra Tools Invoice No.: TT/26-27/0278'
 - S079 buyer_gstin: expected '29DKQPK1681H1ZM', got None
 - S079 invoice_date: expected '2026-07-18', got None
 - S086 supplier_gstin: expected '18QINPB7851Q1Z1', got '18QINPB78510121'
 - S086 buyer_name: expected 'Kaveri Hardware Mart Pvt Ltd', got 'Invoice Details'
 - S087 supplier_name: expected 'Sahyadri Steel Works', got '|'
-- S087 supplier_gstin: expected '27HATCS1814J1ZR', got '27XYYFD960901ZB'
+- S087 supplier_gstin: expected '27HATCS1814J1ZR', got '27XYYFD9609O1ZB'
 - S087 buyer_name: expected 'Deccan Office Supplies', got 'Invoice Details'
-- S087 buyer_gstin: expected '27XYYFD9609O1ZB', got None
-- S088 supplier_gstin: expected '29TNPCK7898H1Z5', got '29TNPCK7898H125'
 - S088 buyer_name: expected 'Deccan Office Supplies', got '| Invoice Details'
-- S088 buyer_gstin: expected '27XYYFD9609O1ZB', got '27XYYFD960901ZB'
 - S088 invoice_number: expected 'KL/26-27/0115', got 'KL/26-27/01'
 - S093 supplier_name: expected 'Sahyadri Steel Works', got 'Sahyadri Steel Works Invoice No.: SSW/26-27/0066'
 - S093 buyer_gstin: expected '24TTRFS9380R1ZD', got None
@@ -113,8 +98,7 @@ Average time per pdf: 0.00 s.
 - S094 supplier_gstin: expected '07DUWFI7690W1ZH', got '29DKQPK1681H1ZM'
 - S094 buyer_gstin: expected '29DKQPK1681H1ZM', got None
 - S094 invoice_number: expected 'IOF/26-27/0074', got '1OF/26-27/0074'
-- S097 supplier_gstin: expected '09OEUPY9460J1ZU', got '29DKQPK1681H12M'
-- S097 buyer_gstin: expected '29DKQPK1681H1ZM', got None
+- S097 supplier_gstin: expected '09OEUPY9460J1ZU', got '29DKQPK1681H1ZM'
 - S097 taxable_value: expected '1542867.60', got None
 - S097 round_off: expected '-0.44', got 0.44
 - S097 total: expected '1633781.00', got None
@@ -143,33 +127,26 @@ Average time per pdf: 0.00 s.
 - S119 supplier_name: expected 'Saurashtra Chemicals', got 'Saurashtra Chemicals Invoice No.: SC/26-27/0146'
 - S123 supplier_name: expected 'Aravalli Cement Traders', got 'Aravalli Cement Traders |'
 - S123 buyer_name: expected 'Deccan Office Supplies', got 'Invoice Details'
-- S123 buyer_gstin: expected '27XYYFD9609O1ZB', got '27XYYFD960901ZB'
-- S129 supplier_gstin: expected '09OEUPY9460J1ZU', got '27XYYFD960901ZB'
-- S129 buyer_gstin: expected '27XYYFD9609O1ZB', got None
+- S129 supplier_gstin: expected '09OEUPY9460J1ZU', got '27XYYFD9609O1ZB'
 - S129 total: expected '3196385.00', got None
 - S131 supplier_name: expected 'Western Ghats Printing Press', got '|'
 - S131 buyer_name: expected 'Deccan Office Supplies', got 'Invoice Details'
-- S131 buyer_gstin: expected '27XYYFD9609O1ZB', got '27XYYFD960901ZB'
 - S133 supplier_name: expected 'Saurashtra Chemicals', got '|'
 - S133 buyer_name: expected 'Sabarmati Textiles LLP', got 'Invoice Details'
 - S133 round_off: expected '-0.19', got 0.19
 - S137 supplier_gstin: expected '18QINPB7851Q1Z1', got '18QINPB78510121'
-- S137 buyer_gstin: expected '29DKQPK1681H1ZM', got '29DKQPK1681H12M'
 - S137 line_items: expected [{'description': 'Goods transport service', 'hsn_sac': '996511', 'quantity': 25, 'unit_price': '7294.50', 'taxable_value': '182362.50', 'gst_rate': 5.0}, {'description': 'Office chair, mesh back', 'hsn_sac': '9401', 'quantity': 1, 'unit_price': '3548.39', 'taxable_value': '3548.39', 'gst_rate': 18.0}, {'description': 'Portland cement 53 grade (bag)', 'hsn_sac': '2523', 'quantity': 5, 'unit_price': '436.92', 'taxable_value': '2184.60', 'gst_rate': 18.0}, {'description': 'Jute sacking bag', 'hsn_sac': '6305', 'quantity': 12, 'unit_price': '39.82', 'taxable_value': '477.84', 'gst_rate': 5.0}, {'description': 'Assam CTC tea (per kg)', 'hsn_sac': '0902', 'quantity': 2, 'unit_price': '300.15', 'taxable_value': '600.30', 'gst_rate': 5.0}], got [ExtractedLine(description='Office chair, mesh back', hsn_sac='9401', quantity=1.0, unit_price=3548.39, taxable_value=3548.39, gst_rate=18.0), ExtractedLine(description='Portland cement 53 grade (bag)', hsn_sac='2523', quantity=5.0, unit_price=436.92, taxable_value=2184.6, gst_rate=18.0), ExtractedLine(description='Jute sacking bag', hsn_sac='6305', quantity=12.0, unit_price=39.82, taxable_value=477.84, gst_rate=5.0), ExtractedLine(description='Assam CTC tea (per kg)', hsn_sac='0902', quantity=2.0, unit_price=300.15, taxable_value=600.3, gst_rate=5.0)]
 - S139 supplier_name: expected 'Yamuna Paper Mills', got '|'
-- S139 supplier_gstin: expected '09OEUPY9460J1ZU', got '27XYYFD960901ZB'
+- S139 supplier_gstin: expected '09OEUPY9460J1ZU', got '27XYYFD9609O1ZB'
 - S139 buyer_name: expected 'Deccan Office Supplies', got 'Invoice Details'
-- S139 buyer_gstin: expected '27XYYFD9609O1ZB', got None
 - S139 igst: expected '237606.75', got None
 - S140 supplier_name: expected 'Indus Office Furniture', got 'Indus Office Furniture Invoice No.: |OF/26-27/0093'
 - S140 supplier_gstin: expected '07DUWFI7690W1ZH', got '24TTRFS9380R1ZD'
 - S140 buyer_gstin: expected '24TTRFS9380R1ZD', got None
 - S140 invoice_number: expected 'IOF/26-27/0093', got None
 - S143 supplier_name: expected 'Yamuna Paper Mills', got 'Yamuna Paper Mills Invoice No.: YPM/26-27/0305'
-- S143 supplier_gstin: expected '09OEUPY9460J1ZU', got '27XYYFD960901ZB'
-- S143 buyer_gstin: expected '27XYYFD9609O1ZB', got None
+- S143 supplier_gstin: expected '09OEUPY9460J1ZU', got '27XYYFD9609O1ZB'
 - S146 supplier_name: expected 'Coromandel Fasteners', got 'Coromandel Fasteners Invoice No.: CF/26-27/0263'
 - S146 buyer_gstin: expected '29DKQPK1681H1ZM', got None
-- S149 supplier_gstin: expected '09OEUPY9460J1ZU', got '27XYYFD960901ZB'
+- S149 supplier_gstin: expected '09OEUPY9460J1ZU', got '27XYYFD9609O1ZB'
 - S149 buyer_name: expected 'Deccan Office Supplies', got 'Invoice Details |'
-- S149 buyer_gstin: expected '27XYYFD9609O1ZB', got None

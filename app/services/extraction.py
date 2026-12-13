@@ -6,7 +6,7 @@ from typing import NamedTuple, Protocol
 
 from pydantic import BaseModel, Field
 
-from app.services.gstin import STATE_CODES
+from app.services.gstin import STATE_CODES, check_gstin
 
 
 class ExtractedLine(BaseModel):
@@ -60,16 +60,41 @@ _DATE = re.compile(
     re.I,
 )
 _POS = re.compile(r"place\s+of\s+supply\s*[:.]?\s*(\d{2})?\s*[-–]?\s*([A-Za-z &]+)?", re.I)
+# The serial number and the quantity are optional: OCR often drops a lone digit at the edge of a column.
 _LINE_ROW = re.compile(
-    r"^\s*(\d{1,3})\s*(\D.*?)\s+(\d{4,8})\s+(\d+(?:\.\d+)?)\s+([\d,]+\.\d{2})\s+(\d+(?:\.\d+)?)\s*%\s+([\d,]+\.\d{2})\s*$"
+    r"^\s*(?:(\d{1,3})\s*)?(\D.*?)\s+(\d{4,8})\s+(?:(\d+(?:\.\d+)?)\s+)?([\d,]+\.\d{2})\s+(\d+(?:\.\d+)?)\s*%\s+([\d,]+\.\d{2})\s*$"
 )
 _TOTAL_LABELS = ["grand total", "total amount payable", "net amount", "invoice total", "total amount", "amount payable"]
 
 
-_ROW_HEAD = re.compile(r"^\s*\d{1,3}\s*\D.*?\s+\d{4,8}\s*$")
+_ROW_HEAD = re.compile(r"^\s*(?:\d{1,3}\s*)?\D.*?\s+\d{4,8}(?:\s+\d+(?:\.\d+)?)?\s*$")
 _ROW_TAIL = re.compile(
-    r"^\s*(?:\d{1,3}\s+)?(\d+(?:\.\d+)?\s+[\d,]+\.\d{2}\s+\d+(?:\.\d+)?\s*%\s+[\d,]+\.\d{2})\s*$"
+    r"^\s*(?:\d{1,3}\s+)?((?:\d+(?:\.\d+)?\s+)?[\d,]+\.\d{2}\s+\d+(?:\.\d+)?\s*%\s+[\d,]+\.\d{2})\s*$"
 )
+
+# What OCR confuses inside a GSTIN: letters read as digits and the reverse.
+_AS_DIGIT = {"O": "0", "D": "0", "Q": "0", "I": "1", "L": "1", "Z": "2", "S": "5", "G": "6", "B": "8"}
+_AS_LETTER = {"0": "O", "1": "I", "2": "Z", "5": "S", "6": "G", "8": "B"}
+
+
+def repair_gstin(gstin: str | None) -> str | None:
+    """Fix OCR confusions by position (digit where a digit belongs, letter where a letter belongs).
+
+    The fix is kept only when the repaired GSTIN passes the checksum, so a GSTIN that is wrong on the
+    invoice itself, with a valid shape, is never changed.
+    """
+    if not gstin or len(gstin) != 15 or check_gstin(gstin).ok:
+        return gstin
+    chars = list(gstin)
+    for i, c in enumerate(chars):
+        if i < 2 or 7 <= i <= 10:
+            chars[i] = _AS_DIGIT.get(c, c)
+        elif i < 7 or i == 11:
+            chars[i] = _AS_LETTER.get(c, c)
+        elif i == 13 and c == "2":
+            chars[i] = "Z"
+    repaired = "".join(chars)
+    return repaired if check_gstin(repaired).ok else gstin
 
 
 def _join_split_rows(lines: list[str]) -> list[str]:
@@ -140,8 +165,8 @@ class RuleExtractor:
         gstins = [(m.start(), m.group(0)) for m in _GSTIN_LOOSE.finditer(text)]
         before = [g for pos, g in gstins if pos < cut]
         after = [g for pos, g in gstins if pos >= cut]
-        out.supplier_gstin = before[0] if before else (gstins[0][1] if gstins else None)
-        out.buyer_gstin = next((g for g in after if g != out.supplier_gstin), None)
+        out.supplier_gstin = repair_gstin(before[0] if before else (gstins[0][1] if gstins else None))
+        out.buyer_gstin = repair_gstin(next((g for g in after if g != out.supplier_gstin), None))
 
         for line in lines:
             first = _first_column(line)
