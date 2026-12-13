@@ -14,7 +14,8 @@ import zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
-FORBIDDEN = (".env", "data/", "models/", ".venv/", ".claude/", "secret.key", ".db")
+FORBIDDEN_PREFIX = ("data/", "models/", ".venv/", ".claude/", "dist/")
+FORBIDDEN_SUFFIX = (".db", ".db-wal", "secret.key")
 REQUIRED = ("README.md", "CHANGELOG.md", "install.py", "requirements.txt", ".env.example", "app/main.py",
             "samples/manifest.csv", "docs/accuracy-report.md", "docs/gst-rules.md")
 
@@ -38,12 +39,12 @@ def main() -> int:
 
     with zipfile.ZipFile(out) as archive:
         names = [n.split("/", 1)[1] for n in archive.namelist() if "/" in n and not n.endswith("/")]
-        bad = [n for n in names if any(n == f or n.startswith(f) or n.endswith(f) for f in FORBIDDEN)]
+        bad = [n for n in names if n == ".env" or n.startswith(FORBIDDEN_PREFIX) or n.endswith(FORBIDDEN_SUFFIX)]
         missing = [r for r in REQUIRED if r not in names]
-        if bad or missing:
-            out.unlink()
-            print("Not built. Forbidden files:", bad, "Missing files:", missing)
-            return 1
+    if bad or missing:
+        out.unlink()
+        print("Not built. Forbidden files:", bad, "Missing files:", missing)
+        return 1
     digest = hashlib.sha256(out.read_bytes()).hexdigest()
     print(f"Built {out.relative_to(ROOT)}: {len(names)} files, {out.stat().st_size / 1_048_576:.1f} MB, "
           f"version {__version__}, commit {commit}")
