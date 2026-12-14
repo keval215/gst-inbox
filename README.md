@@ -6,7 +6,7 @@ supply, taxable value, CGST/SGST/IGST, total, line items), checks them against G
 sends doubtful ones to a review queue before export to CSV and Tally.
 
 > **Version 1.0.0.** Upload, reading, GST checks, review with editing, exports, dashboard, logins and
-> per-client access. See [CHANGELOG.md](CHANGELOG.md) and [Known limits](#known-limits).
+> per-client access. See [Known limits](#known-limits).
 
 ## Run with Docker (recommended)
 
@@ -190,8 +190,8 @@ check puts it in **Query** for review. Errors and warnings both route to review.
 Duplicates compare invoice numbers ignoring case, spaces and punctuation, only within one client
 and one financial year, and ignore rejected invoices. Cess is included in the total check.
 Composition and bill-of-supply checks read phrases in the document text, so they work only when the
-document was read locally. [docs/gst-rules.md](docs/gst-rules.md) lists the rule behind each check,
-how well it was verified (several official pages could not be opened) and what is not covered.
+document was read locally. The rules are listed in `app/services/validation.py`; several official pages could not be opened,
+so some checks are warnings, and some cases are not covered.
 
 On the 150 samples, each of the 63 planted errors is flagged by the check for that error and none
 of the 87 clean invoices raises a flag (`tests/test_validation_samples.py`).
@@ -242,10 +242,10 @@ python -m bench.run_extraction_bench     # field-level accuracy against the trut
 python -m bench.run_ocr_bench            # OCR time and recall on the sample images
 python -m bench.run_ocr_bench --engine ocria-nano
 python -m bench.run_extraction_bench --ocr ocria-nano --report bench/accuracy.md
-python -m bench.run_report --report docs/accuracy-report.md   # the whole path, uploads included
+python -m bench.run_report   # the whole path, uploads included
 ```
 
-The [accuracy report](docs/accuracy-report.md) uploads all 150 samples through the app with the local
+The accuracy run uploads all 150 samples through the app with the local
 reader only and compares the stored fields and the checks' findings with the truth files: 2085 of
 2086 fields stored correctly (99.95%), 63 of 63 planted errors found, no clean invoice flagged. The
 report lists its limits: synthetic invoices, rules tuned on them. There is a test for every GST rule
@@ -260,8 +260,8 @@ isolation (`tests/test_auth.py`) and for the command line (`tests/test_cli.py`).
 - **Tally XML** follows the Tally Prime import format but was not imported into a real Tally installation,
   and the ledger names (`Purchase`, `Input CGST` ...) are fixed.
 - **Docker** files are provided but were not built on the author's machine.
-- **GST rules** that depend on dates or policy are warnings, not errors; `docs/gst-rules.md` lists how
-  well each was verified. Reverse charge, composition suppliers and cess are checked in a basic way.
+- **GST rules** that depend on dates or policy are warnings, not errors.
+Reverse charge, composition suppliers and cess are checked in a basic way.
 - **One server, SQLite.** Fine for one firm's team; the login lock is kept in memory.
 - **No email.** Password resets are done by an administrator.
 - **Release zip:** `python release.py` (after committing) builds `dist/gst-inbox-v1.0.0.zip`.

@@ -147,7 +147,7 @@ def main() -> None:
              f"{total_docs} sample invoices ({', '.join(f'{n} {f}' for f, n in sorted(counts.items()))}) uploaded through the "
              f"app's own upload path with the **local reader only** (no paid service), OCR engine: **{ocr.name}**. "
              f"Read time for all {total_docs}: {elapsed:.0f} s on a CPU.", "",
-             "Regenerate with `python -m bench.run_report --report docs/accuracy-report.md`.", "",
+             "Regenerate with `python -m bench.run_report --report accuracy-report.md`.", "",
              "## 1. Fields stored correctly", "",
              "| Field | " + " | ".join(f"{fmt} (n={counts[fmt]})" for fmt in sorted(counts)) + " |",
              "|---|" + "---|" * len(counts)]

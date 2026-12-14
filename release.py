@@ -9,8 +9,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 FORBIDDEN_PREFIX = ("data/", "models/", ".venv/", ".claude/", "dist/")
 FORBIDDEN_SUFFIX = (".db", ".db-wal", "secret.key")
-REQUIRED = ("README.md", "CHANGELOG.md", "install.py", "requirements.txt", ".env.example", "app/main.py",
-            "samples/manifest.csv", "docs/accuracy-report.md", "docs/gst-rules.md")
+REQUIRED = ("README.md", "install.py", "requirements.txt", ".env.example", "app/main.py",
+            "samples/manifest.csv")
 
 
 def git(*args: str) -> str:
