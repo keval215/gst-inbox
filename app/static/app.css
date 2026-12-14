@@ -66,8 +66,6 @@ h1, h2, h3, p { margin: 0; }
 .icon-sprite { position: absolute; width: 0; height: 0; }
 .icon { width: 16px; height: 16px; flex: none; }
 
-/* Shell */
-
 .shell {
   display: grid;
   grid-template-columns: var(--rail-width) minmax(0, 1fr);
@@ -201,7 +199,6 @@ h1, h2, h3, p { margin: 0; }
 .rail-add input::placeholder { color: #7d869c; }
 .gstin-input { text-transform: uppercase; }
 
-/* Collapsed rail: monograms only; details are in the tooltip. */
 .rail-collapsed .rail-label { display: none; }
 .rail-collapsed .rail-top { flex-direction: column; padding: var(--gap-3) 0; gap: var(--gap-2); }
 .rail-collapsed .rail-list { margin-top: var(--gap-3); }
@@ -211,8 +208,6 @@ h1, h2, h3, p { margin: 0; }
 .rail-collapsed .rail-add form { display: none; }
 
 .work { padding: var(--gap-5) var(--gap-6) var(--gap-6); min-width: 0; }
-
-/* Type */
 
 .page-head { display: flex; align-items: baseline; flex-wrap: wrap; gap: var(--gap-2) var(--gap-4); margin-bottom: var(--gap-1); }
 .page-title { font-size: var(--size-title); font-weight: 700; line-height: 1.25; }
@@ -225,13 +220,9 @@ h1, h2, h3, p { margin: 0; }
 .back { display: inline-flex; align-items: center; gap: var(--gap-1); color: var(--muted); text-decoration: none; }
 .back:hover { color: var(--ink); text-decoration: underline; }
 
-/* Messages */
-
 .message { border: 1px solid; padding: var(--gap-3) var(--gap-4); margin-bottom: var(--gap-4); background: var(--sheet); }
 .message.error { border-color: var(--ink-query); color: var(--ink-query); }
 .message.notice { border-color: var(--ink-approved); color: var(--ink-approved); }
-
-/* Controls */
 
 label { display: block; font-size: var(--size-small); font-weight: 600; color: var(--muted); margin-bottom: var(--gap-1); }
 input[type=text] {
@@ -267,8 +258,6 @@ input.mono { font-family: var(--mono); }
 .button.outline { background: var(--sheet); color: var(--ink); border-color: #b9bdb4; padding: 7px 12px; }
 .button.outline:hover { background: var(--sheet-tint); border-color: var(--ink); }
 
-/* Status tabs */
-
 .tabs { display: flex; gap: var(--gap-5); border-bottom: 1px solid var(--rule); margin-bottom: var(--gap-4); overflow-x: auto; overflow-y: hidden; scrollbar-width: thin; }
 .tabs a {
   display: block;
@@ -283,8 +272,6 @@ input.mono { font-family: var(--mono); }
 .tabs a:hover { color: var(--ink); }
 .tabs a[aria-current="page"] { color: var(--ink); font-weight: 600; border-bottom-color: var(--ink); }
 .tabs a.alert b { color: var(--ink-query); }
-
-/* Upload strip */
 
 .upload {
   display: grid;
@@ -310,8 +297,6 @@ input.mono { font-family: var(--mono); }
 }
 .upload input[type=file]::file-selector-button:hover { background: var(--sheet-tint); }
 .upload .hint { grid-column: 1 / -1; }
-
-/* Tables */
 
 .sheet { background: var(--sheet); border: 1px solid var(--rule); }
 .table-scroll { overflow-x: auto; }
@@ -344,8 +329,6 @@ input.mono { font-family: var(--mono); }
 .empty { padding: var(--gap-6) var(--gap-5); text-align: center; color: var(--muted); }
 .empty .section-title { color: var(--ink); margin-bottom: var(--gap-2); }
 
-/* The stamp */
-
 .stamp {
   display: inline-block;
   transform: rotate(var(--tilt, -2deg));
@@ -370,12 +353,9 @@ input.mono { font-family: var(--mono); }
 .stamp.large { font-size: var(--size-body); padding: 4px 10px 3px; }
 .stamp.large time { font-size: var(--size-small); }
 
-/* Invoice page */
-
 .invoice-head { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--gap-5); margin-bottom: var(--gap-5); }
 .invoice-head .stamp { margin-top: var(--gap-1); }
 
-/* Document and fields keep the same place on every invoice. */
 .registration { display: grid; grid-template-columns: minmax(0, 11fr) minmax(0, 10fr); gap: var(--gap-5); align-items: start; }
 .document { position: sticky; top: var(--gap-5); display: grid; gap: var(--gap-2); }
 .document-frame { height: calc(100vh - 2 * var(--gap-5) - 40px); background: #e6e8e3; border: 1px solid var(--rule); overflow: auto; }
@@ -410,7 +390,6 @@ input.mono { font-family: var(--mono); }
 .passed-checks ul { margin: var(--gap-2) 0 0; padding-left: var(--gap-4); }
 .provenance { color: var(--muted); font-size: var(--size-small); }
 
-/* Review: editable fields, decision, history */
 .rail-link {
   display: flex; align-items: center; gap: var(--gap-3); margin: var(--gap-4) var(--gap-3) 0; padding: var(--gap-2) var(--gap-3);
   color: var(--rail-text); text-decoration: none; border-radius: 4px; white-space: nowrap;
@@ -455,7 +434,6 @@ input.mono { font-family: var(--mono); }
 .history li { display: grid; grid-template-columns: 11em minmax(0, 1fr); gap: var(--gap-3); padding: var(--gap-2) 0; border-top: 1px solid var(--rule); overflow-wrap: anywhere; }
 .history li:first-child { border-top: 0; }
 
-/* Exports, register, dashboard */
 .export-bar { display: flex; align-items: center; gap: var(--gap-2); flex-wrap: wrap; margin: 0 0 var(--gap-4); }
 .export-bar .muted { margin-right: var(--gap-2); }
 .button { text-decoration: none; }
@@ -480,8 +458,6 @@ input.mono { font-family: var(--mono); }
 .dash-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gap-4); margin-top: var(--gap-4); }
 .dash-pair .table { margin-bottom: var(--gap-2); }
 .sheet .section-title + .table-scroll, .sheet .section-title + .table { margin-top: var(--gap-2); }
-
-/* Smaller screens */
 
 @media (max-width: 1100px) {
   .registration { grid-template-columns: 1fr; }
@@ -508,7 +484,6 @@ input.mono { font-family: var(--mono); }
 .fields > *, .edit-form { min-width: 0; }
 .decision-form .entry { flex: 1 1 10em; min-width: 0; }
 
-/* Sign-in, account and administrator pages */
 .rail-foot { border-top: 1px solid var(--rail-line); padding: var(--gap-2) 0 var(--gap-3); }
 .rail-foot:not(.rail-add + .rail-foot) { margin-top: auto; }
 .rail-add + .rail-foot { border-top: 0; padding-top: 0; }

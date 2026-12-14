@@ -2,7 +2,6 @@ import pytest
 
 from app.services.gstin import check_gstin, checksum_char, is_valid_gstin, make_gstin
 
-# Published examples whose check character is known to be correct.
 KNOWN_VALID = [
     "27AAPFU0939F1ZV",
     "29AAGCB7383J1Z4",
@@ -27,7 +26,7 @@ def test_make_gstin_round_trips():
 
 
 def test_wrong_check_character_is_reported():
-    bad = "27AAPFU0939F1ZW"  # correct last character is V
+    bad = "27AAPFU0939F1ZW"
     result = check_gstin(bad)
     assert not result.ok
     assert result.code == "checksum"
@@ -36,19 +35,19 @@ def test_wrong_check_character_is_reported():
 
 def test_single_typo_in_pan_breaks_checksum():
     good = "27AAPFU0939F1ZV"
-    typo = good[:7] + "8" + good[8:]  # 0939 -> 0839
+    typo = good[:7] + "8" + good[8:]
     assert check_gstin(typo).code == "checksum"
 
 
 @pytest.mark.parametrize(
     "gstin",
     [
-        "27AAPFU0939F1Z",  # 14 characters
-        "27AAPFU0939F1ZVX",  # 16 characters
-        "2AAAPFU0939F1ZV",  # letter in state code
-        "27AAPF10939F1ZV",  # digit inside the PAN letters
-        "27AAPFU0939F0ZV",  # entity number 0 is not allowed
-        "27AAPFU0939F1YV",  # 14th character must be Z
+        "27AAPFU0939F1Z",
+        "27AAPFU0939F1ZVX",
+        "2AAAPFU0939F1ZV",
+        "27AAPF10939F1ZV",
+        "27AAPFU0939F0ZV",
+        "27AAPFU0939F1YV",
     ],
 )
 def test_format_errors(gstin):
@@ -58,7 +57,7 @@ def test_format_errors(gstin):
 
 
 def test_unknown_state_code():
-    first14 = "28AAPFU0939F1Z"  # 28 was old Andhra Pradesh, no longer issued
+    first14 = "28AAPFU0939F1Z"
     result = check_gstin(first14 + checksum_char(first14))
     assert result.code == "state_code"
 

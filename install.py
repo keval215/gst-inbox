@@ -1,8 +1,4 @@
-"""One-command setup: virtual environment, dependencies, OCR model and .env.
-
-Usage:
-    python install.py [--models-dir DIR] [--run]
-"""
+"""One-command setup: virtual environment, dependencies, OCR model and .env."""
 
 import argparse
 import os

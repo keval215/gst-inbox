@@ -10,14 +10,14 @@ from app.services.ocr import OcrEngine, OcrUnavailable
 
 PDF_MIME = "application/pdf"
 IMAGE_MIMES = {"image/jpeg", "image/png", "image/tiff", "image/webp"}
-MIN_TEXT_CHARS = 40  # below this, a PDF page is treated as a scan
+MIN_TEXT_CHARS = 40
 OCR_DPI = 300
 
 
 @dataclass
 class ReadResult:
     text: str
-    source: str  # "pdf_text" or "ocr"
+    source: str
     page_count: int
 
 
@@ -38,7 +38,7 @@ def sniff_mime(data: bytes) -> str | None:
 
 def _page_lines(page: pymupdf.Page) -> str:
     """Rebuild visual lines from word positions; PDF text order is not always reading order."""
-    words = page.get_text("words")  # x0, y0, x1, y1, text, block, line, word
+    words = page.get_text("words")
     rows: list[list[tuple]] = []
     for w in sorted(words, key=lambda w: ((w[1] + w[3]) / 2, w[0])):
         mid = (w[1] + w[3]) / 2

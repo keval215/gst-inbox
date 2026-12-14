@@ -25,19 +25,17 @@ class Company:
 class Item:
     description: str
     hsn_sac: str
-    gst_rate_bp: int  # 1800 = 18%
+    gst_rate_bp: int
     min_price_paise: int
     max_price_paise: int
 
 
-# The CA firm's clients (buyers on the sample invoices).
 CLIENT_SPECS = [
     ("Kaveri Hardware Mart Pvt Ltd", "29", "14, 3rd Cross, Peenya Industrial Area, Bengaluru 560058"),
     ("Sabarmati Textiles LLP", "24", "Plot 22, Naroda GIDC, Ahmedabad 382330"),
     ("Deccan Office Supplies", "27", "Shop 5, Laxmi Road, Pune 411030"),
 ]
 
-# Suppliers in several states, giving both intra-state and inter-state invoices.
 SUPPLIER_SPECS = [
     ("Sahyadri Steel Works", "27", "Gat No. 41, Chakan MIDC, Pune 410501"),
     ("Konkan Packaging Co.", "27", "B-12, Taloja MIDC, Navi Mumbai 410208"),
@@ -75,7 +73,7 @@ ITEMS = [
     Item("Caustic soda flakes (per kg)", "2815", 1800, 42_00, 66_00),
 ]
 
-_PAN_TYPES = "CFP"  # company, firm, proprietor (4th character of a PAN)
+_PAN_TYPES = "CFP"
 
 
 def _random_pan(rng: random.Random, name: str) -> str:

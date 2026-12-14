@@ -50,11 +50,7 @@ STATE_CODES: dict[str, str] = {
 
 
 def checksum_char(first14: str) -> str:
-    """Check character for the first 14 characters of a GSTIN.
-
-    Weights alternate 1, 2; each product adds quotient + remainder by 36; the check
-    character brings the total to a multiple of 36.
-    """
+    """Check character for the first 14 characters of a GSTIN."""
     if len(first14) != 14:
         raise ValueError("Need exactly 14 characters to compute a GSTIN checksum")
     total = 0
@@ -68,7 +64,7 @@ def checksum_char(first14: str) -> str:
 @dataclass(frozen=True)
 class GstinCheck:
     ok: bool
-    code: str  # "ok", "empty", "format", "state_code", "checksum"
+    code: str
     message: str
 
 

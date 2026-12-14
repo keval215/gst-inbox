@@ -1,8 +1,4 @@
-"""How one document becomes fields: local first, paid reader only when in doubt.
-
-EXTRACTOR: auto (local, Sarvam for doubtful documents), local (never paid)
-or sarvam (Sarvam for every document).
-"""
+"""How one document becomes fields: local first, paid reader only when in doubt."""
 
 import logging
 from dataclasses import dataclass, field
@@ -30,11 +26,11 @@ class ReadOutcome:
     """What reading and extraction produced for one file."""
 
     text: str | None = None
-    source: str | None = None  # "pdf_text", "ocr" or "sarvam"
+    source: str | None = None
     page_count: int | None = None
     extraction: Extraction | None = None
     confidence: dict[str, float] = field(default_factory=dict)
-    doubts: list[str] = field(default_factory=list)  # why the local result was sent on, if it was
+    doubts: list[str] = field(default_factory=list)
     error: str | None = None
 
 
@@ -99,7 +95,7 @@ class Pipeline:
 
 def build_pipeline(settings, ocr: OcrEngine | None) -> Pipeline:
     mode = settings.extractor.lower()
-    if mode == "rules":  # older name for "local"
+    if mode == "rules":
         mode = "local"
     if mode not in MODES:
         raise ValueError(f"EXTRACTOR must be auto, local or sarvam, not {settings.extractor!r}")

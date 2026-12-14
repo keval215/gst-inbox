@@ -1,11 +1,4 @@
-"""Build the versioned release zip from the committed files.
-
-Usage:
-    python release.py            # writes dist/gst-inbox-v<version>.zip
-
-Only files tracked by git go in, so .env, data/, models/ and local tooling folders never do.
-Commit everything first; the script refuses to build from a dirty tree.
-"""
+"""Build the versioned release zip from the committed files."""
 
 import hashlib
 import subprocess

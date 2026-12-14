@@ -4,7 +4,7 @@ from app.money import to_paise
 from app.services.extraction import ExtractedInvoice
 from app.services.gstin import check_gstin
 
-TOLERANCE_PAISE = 100  # one rupee, for rounding
+TOLERANCE_PAISE = 100
 
 
 def doubts(fields: ExtractedInvoice) -> list[str]:

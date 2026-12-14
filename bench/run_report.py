@@ -1,9 +1,4 @@
-"""End-to-end accuracy on the 150 samples: upload every file the way the app does, then compare what was
-stored and flagged with the truth files. Calls no paid service (the local reader only).
-
-Usage:
-    python -m bench.run_report [--report docs/accuracy-report.md] [--limit N]
-"""
+"""End-to-end accuracy on the 150 samples: upload every file the way the app does, then compare what was"""
 
 import argparse
 import json

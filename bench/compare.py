@@ -18,7 +18,6 @@ def field_matches(field: str, truth: dict, got: ExtractedInvoice) -> bool:
     expected = truth[field]
     actual = getattr(got, field)
     if field in AMOUNT_FIELDS:
-        # A zero tax line is often not printed at all, so "not read" equals 0.00.
         return (to_paise(actual) or 0) == (to_paise(expected) or 0)
     if field == "invoice_date":
         return actual is not None and actual.isoformat() == expected

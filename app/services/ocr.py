@@ -49,7 +49,6 @@ class TesseractEngine:
         return True
 
     def ocr(self, image: Image.Image) -> str:
-        # psm 6: treat the page as one uniform block of text, which keeps table rows together.
         return self._pt.image_to_string(prepare_for_ocr(image), lang=self.lang, config="--psm 6")
 
 
@@ -68,7 +67,6 @@ class OcriaNanoEngine:
             import liteparse  # noqa: F401
         except ImportError:
             return False
-        # LiteParse's own default when LITEPARSE_MODEL_DIR is not set.
         default = Path(os.environ.get("LOCALAPPDATA", Path.home() / ".cache")) / "liteparse" / "models"
         model_root = Path(os.environ.get("LITEPARSE_MODEL_DIR") or default)
         return (model_root / "ocria-nano" / "manifest.json").exists()

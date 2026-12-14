@@ -67,7 +67,7 @@ def _gst_total(inv: Invoice) -> int:
 def _csv(rows: list[list[str]]) -> str:
     buffer = io.StringIO(newline="")
     csv.writer(buffer, lineterminator="\r\n").writerows(rows)
-    return "﻿" + buffer.getvalue()  # the byte-order mark makes Excel read ₹ and Indian names correctly
+    return "﻿" + buffer.getvalue()
 
 
 INVOICE_COLUMNS = ["Invoice date", "Invoice number", "Supplier", "Supplier GSTIN", "Place of supply",
@@ -114,8 +114,8 @@ class Totals:
 
 @dataclass
 class RegisterMonth:
-    label: str  # "April 2026"
-    key: str  # "2026-04"
+    label: str
+    key: str
     invoices: list[Invoice] = field(default_factory=list)
     totals: Totals = field(default_factory=Totals)
 
@@ -222,7 +222,7 @@ def tally_xml(client: Client, invoices: list[Invoice]) -> bytes:
             if paise:
                 _voucher_ledger(voucher, ledger, paise, debit=True)
                 booked += paise
-        residue = total - booked  # keeps the voucher balanced; normally the invoice's round off
+        residue = total - booked
         if residue:
             _voucher_ledger(voucher, ROUND_OFF_LEDGER, abs(residue), debit=residue > 0)
 

@@ -1,8 +1,4 @@
-"""Field-level extraction accuracy on the sample set.
-
-Usage:
-    python -m bench.run_extraction_bench [--ocr ocria-nano] [--report FILE]
-"""
+"""Field-level extraction accuracy on the sample set."""
 
 import argparse
 import json

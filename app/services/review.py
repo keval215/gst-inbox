@@ -17,7 +17,7 @@ EDITABLE_STATUSES = (InvoiceStatus.NEEDS_REVIEW, InvoiceStatus.READY)
 
 TEXT_FIELDS = ("supplier_name", "buyer_name", "invoice_number")
 GSTIN_FIELDS = ("supplier_gstin", "buyer_gstin")
-MONEY_FIELDS = {  # form name -> invoice column
+MONEY_FIELDS = {
     "taxable_value": "taxable_paise", "cgst": "cgst_paise", "sgst": "sgst_paise", "igst": "igst_paise",
     "cess": "cess_paise", "round_off": "round_off_paise", "total": "total_paise",
 }
@@ -190,7 +190,7 @@ def edit_invoice(session: Session, invoice: Invoice, form: Mapping[str, str], us
         invoice.financial_year_id = get_or_create_fy(session, invoice.client_id, invoice.invoice_date).id
     confidence = confidence_map(invoice)
     for name in edited:
-        confidence.pop(name, None)  # a person has now read this field
+        confidence.pop(name, None)
     invoice.field_confidence = json.dumps(confidence) if confidence else None
     session.add_all(audit)
     session.flush()

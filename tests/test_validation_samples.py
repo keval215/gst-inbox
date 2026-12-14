@@ -87,4 +87,4 @@ def test_each_error_type_has_a_specific_message(outcomes, error):
     hits = [codes[EXPECTED_RULE[error]] for truth, codes in outcomes.values() if truth["planted_errors"] == [error]]
     assert len(hits) == 9
     assert all(f.message and f.label for f in hits)
-    assert len({f.message for f in hits}) > 1  # messages carry the invoice's own numbers
+    assert len({f.message for f in hits}) > 1

@@ -15,7 +15,7 @@ RESULT = {
     "total": 535691, "line_items": [
         {"description": "Office chair", "hsn_sac": 9401, "quantity": 100, "unit_price": 4535.3,
          "taxable_value": 453530, "gst_rate": 18},
-        {"description": ""},  # empty rows are dropped
+        {"description": ""},
     ],
 }
 

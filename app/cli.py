@@ -1,9 +1,4 @@
-"""Command line: create users, reset passwords, load the demo data.
-
-    python -m app.cli seed-demo [--count N] [--if-empty]
-    python -m app.cli create-user USERNAME --name "Full Name" [--role admin|staff] [--clients 1,2]
-    python -m app.cli reset-password USERNAME
-"""
+"""Command line: create users, reset passwords, load the demo data."""
 
 import argparse
 import csv

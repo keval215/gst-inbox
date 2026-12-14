@@ -3,12 +3,12 @@ import pytest
 from app.services.extraction import RuleExtractor, repair_gstin
 from app.services.gstin import check_gstin, make_gstin
 
-GOOD = make_gstin("27", "XYYFD9609O")  # a letter O sits at position 11
+GOOD = make_gstin("27", "XYYFD9609O")
 
 
 @pytest.mark.parametrize("misread", [
-    GOOD[:11] + "0" + GOOD[12:],      # the letter O read as zero
-    GOOD[:11] + "O" + GOOD[12:],      # already right
+    GOOD[:11] + "0" + GOOD[12:],
+    GOOD[:11] + "O" + GOOD[12:],
 ])
 def test_ocr_confusions_in_a_gstin_are_repaired_by_position(misread):
     assert check_gstin(GOOD).ok

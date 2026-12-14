@@ -8,7 +8,6 @@ from decimal import ROUND_HALF_UP, Decimal
 from app.services.gstin import CHARSET, checksum_char
 from generator.catalog import ITEMS, Company
 
-# Planted error types and the validation rule each one should trigger.
 ERROR_TYPES = {
     "gstin_checksum": "Supplier GSTIN has a wrong check character.",
     "tax_split_mismatch": "CGST and SGST are not equal on an intra-state invoice.",
@@ -93,7 +92,6 @@ def make_clean_invoice(
         price = rng.randint(item.min_price_paise, item.max_price_paise)
         lines.append(Line(item.description, item.hsn_sac, qty, price, qty * price, item.gst_rate_bp))
 
-    # Goods are delivered to the buyer, so the place of supply is the buyer's state.
     pos = buyer.state_code
     cgst, sgst, igst = compute_taxes(lines, intra_state=supplier.state_code == pos)
     inv = PrintedInvoice(
@@ -134,7 +132,6 @@ def plant_error(inv: PrintedInvoice, error: str, rng: random.Random) -> bool:
         finish_totals(inv)
 
     elif error == "tax_amount_mismatch":
-        # Tax worked out at a lower slab than the rate printed on the lines.
         wrong_rate = {4000: 1800, 1800: 500, 500: 300}
         wrong_lines = [replace(l, gst_rate_bp=wrong_rate[l.gst_rate_bp]) for l in inv.lines]
         inv.cgst_paise, inv.sgst_paise, inv.igst_paise = compute_taxes(wrong_lines, intra)
@@ -142,9 +139,7 @@ def plant_error(inv: PrintedInvoice, error: str, rng: random.Random) -> bool:
 
     elif error == "line_total_mismatch":
         line = rng.choice(inv.lines)
-        # Off by a round amount, as when a digit is mistyped.
         line.taxable_paise += rng.choice([100, 1000, 9000]) * 100
-        # The invoice totals follow the wrong line, as a careless biller would.
         inv.taxable_paise = sum(l.taxable_paise for l in inv.lines)
         inv.cgst_paise, inv.sgst_paise, inv.igst_paise = compute_taxes(inv.lines, intra)
         finish_totals(inv)

@@ -1,8 +1,4 @@
-"""Database tables.
-
-Money is stored in whole paise and GST rates in basis points (18% = 1800), so sums are exact.
-Every table holding client data has client_id, so all queries can be scoped to one client.
-"""
+"""Database tables."""
 
 from datetime import date, datetime, timezone
 from enum import StrEnum
@@ -99,7 +95,7 @@ class FinancialYear(Base):
 
     id: Mapped[int] = mapped_column(primary_key=True)
     client_id: Mapped[int] = mapped_column(ForeignKey("clients.id", ondelete="CASCADE"), index=True)
-    label: Mapped[str] = mapped_column(String(7))  # for example "2026-27"
+    label: Mapped[str] = mapped_column(String(7))
     start_date: Mapped[date] = mapped_column(Date)
     end_date: Mapped[date] = mapped_column(Date)
     is_locked: Mapped[bool] = mapped_column(Boolean, default=False)
@@ -122,7 +118,7 @@ class Document(Base):
     size_bytes: Mapped[int] = mapped_column(Integer)
     page_count: Mapped[int | None] = mapped_column(Integer)
     status: Mapped[str] = mapped_column(String(16), default=DocumentStatus.RECEIVED, index=True)
-    text_source: Mapped[str | None] = mapped_column(String(16))  # "pdf_text" or "ocr"
+    text_source: Mapped[str | None] = mapped_column(String(16))
     raw_text: Mapped[str | None] = mapped_column(Text)
     error: Mapped[str | None] = mapped_column(Text)
     uploaded_by_id: Mapped[int | None] = mapped_column(ForeignKey("users.id", ondelete="SET NULL"))
@@ -150,7 +146,7 @@ class Invoice(Base):
     buyer_gstin: Mapped[str | None] = mapped_column(String(15))
     invoice_number: Mapped[str | None] = mapped_column(String(32))
     invoice_date: Mapped[date | None] = mapped_column(Date)
-    place_of_supply: Mapped[str | None] = mapped_column(String(2))  # state code, for example "27"
+    place_of_supply: Mapped[str | None] = mapped_column(String(2))
     reverse_charge: Mapped[bool] = mapped_column(Boolean, default=False)
 
     taxable_paise: Mapped[int | None] = mapped_column(Integer)
@@ -162,8 +158,7 @@ class Invoice(Base):
     total_paise: Mapped[int | None] = mapped_column(Integer)
 
     status: Mapped[str] = mapped_column(String(16), default=InvoiceStatus.NEEDS_REVIEW, index=True)
-    extraction_method: Mapped[str | None] = mapped_column(String(40))  # "rules" or "sarvam:basic"
-    # JSON object: field name -> confidence 0..1, when the extractor reports one (Sarvam does).
+    extraction_method: Mapped[str | None] = mapped_column(String(40))
     field_confidence: Mapped[str | None] = mapped_column(Text)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
     updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow, onupdate=utcnow)
@@ -221,7 +216,7 @@ class AuditLog(Base):
     id: Mapped[int] = mapped_column(primary_key=True)
     client_id: Mapped[int | None] = mapped_column(ForeignKey("clients.id", ondelete="SET NULL"), index=True)
     user_id: Mapped[int | None] = mapped_column(ForeignKey("users.id", ondelete="SET NULL"))
-    action: Mapped[str] = mapped_column(String(32))  # upload, extract, edit_field, approve, export ...
+    action: Mapped[str] = mapped_column(String(32))
     entity_type: Mapped[str] = mapped_column(String(32))
     entity_id: Mapped[int | None] = mapped_column(Integer)
     field: Mapped[str | None] = mapped_column(String(48))

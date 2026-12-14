@@ -15,15 +15,15 @@ class Settings(BaseSettings):
     max_pdf_pages: int = 30
     max_image_pixels: int = 60_000_000
 
-    secret_key: str = ""  # signs login cookies; when empty one is generated and kept next to the data
+    secret_key: str = ""
     session_hours: int = 12
-    cookie_secure: bool = False  # set true when the app is served over https
+    cookie_secure: bool = False
 
-    extractor: str = "auto"  # auto, local or sarvam (see app/services/pipeline.py)
+    extractor: str = "auto"
     sarvam_api_key: str = ""
-    sarvam_mode: str = "basic"  # basic (about Rs 1 per page) or advanced (Rs 2.50)
+    sarvam_mode: str = "basic"
 
-    ocr_engine: str = "auto"  # auto, ocria-nano or tesseract
+    ocr_engine: str = "auto"
     tesseract_cmd: str = ""
     liteparse_model_dir: str = ""
 

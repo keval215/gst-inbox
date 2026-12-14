@@ -1,8 +1,4 @@
-"""How many documents the local path would send to Sarvam, and why. Calls no paid service.
-
-Usage:
-    python -m bench.run_escalation_bench [--ocr tesseract]
-"""
+"""How many documents the local path would send to Sarvam, and why. Calls no paid service."""
 
 import argparse
 import json

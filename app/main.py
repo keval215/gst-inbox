@@ -234,7 +234,6 @@ def _add_routes(app: FastAPI) -> None:
                      files: Annotated[list[UploadFile], File()]):
         client = _client_or_404(session, request, client_id)
         settings: Settings = request.app.state.settings
-        # One byte past the limit is enough to detect an oversized file.
         received = [(f.filename or "upload", await f.read(settings.max_upload_bytes + 1)) for f in files]
         results, rejected = await run_in_threadpool(
             ingest_files, session, client=client, files=received, upload_dir=settings.upload_dir,

@@ -1,8 +1,4 @@
-"""OCR time per image, and how many key printed values the OCR text contains.
-
-Usage:
-    python -m bench.run_ocr_bench [--engine ocria-nano] [--limit 5]
-"""
+"""OCR time per image, and how many key printed values the OCR text contains."""
 
 import argparse
 import json
@@ -29,7 +25,7 @@ def key_values(fields: dict) -> dict[str, str]:
     for name in KEY_FIELDS:
         value = fields[name]
         if name in ("taxable_value", "total"):
-            value = format_inr(to_paise(value))  # as printed: 1,23,456.70
+            value = format_inr(to_paise(value))
         out[name] = value
     return out
 

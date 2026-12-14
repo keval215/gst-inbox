@@ -14,14 +14,14 @@ from app.models import AuditLog, Client, Invoice, InvoiceStatus, Severity, Valid
 from app.money import format_inr
 from app.services.gstin import STATE_CODES, check_gstin
 
-TOLERANCE = 100  # one rupee in paise, for rounding and unprinted round-off
-SPLIT_TOLERANCE = 2  # CGST and SGST may differ by a paisa or two from rounding
+TOLERANCE = 100
+SPLIT_TOLERANCE = 2
 GST_RATES_BP = {0, 10, 25, 100, 150, 300, 500, 1200, 1800, 2800, 4000}
 WITHDRAWN_RATES_BP = {1200, 2800}  # slabs removed on 22 Sep 2025
 GST_START = date(2017, 7, 1)
 RATE_REFORM = date(2025, 9, 22)
 TOBACCO_CESS_END = date(2026, 2, 1)
-PAN_HOLDER_TYPES = "ABCFGHJLPT"  # 4th character of a PAN
+PAN_HOLDER_TYPES = "ABCFGHJLPT"
 COMPOSITION_TEXT = re.compile(r"composition\s+(taxable\s+person|dealer|scheme|levy)", re.I)
 BILL_OF_SUPPLY_TEXT = re.compile(r"bill\s+of\s+supply", re.I)
 
@@ -32,8 +32,8 @@ class Finding:
     passed: bool
     severity: str
     field: str | None
-    label: str  # short, shown in the inbox
-    message: str  # full explanation
+    label: str
+    message: str
 
 
 @dataclass
@@ -41,9 +41,9 @@ class Context:
     invoice: Invoice
     client: Client
     today: date
-    duplicates: list[Invoice]  # earlier invoices with the same supplier GSTIN and number
-    lookalikes: list[Invoice]  # earlier invoices with the same date and total from the same supplier or number
-    text: str | None = None  # text read from the document, when it was read locally
+    duplicates: list[Invoice]
+    lookalikes: list[Invoice]
+    text: str | None = None
 
 
 def _ok(code: str, message: str, field: str | None = None) -> Finding:

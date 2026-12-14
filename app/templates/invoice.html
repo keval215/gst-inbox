@@ -11,7 +11,6 @@
   {%- if field in unsure %}<span class="unsure">Check: {{ (unsure[field] * 100)|round|int }}% sure</span>{% endif -%}
 {%- endmacro %}
 
-{# A text box while the invoice can be edited, plain text once it is approved or rejected. #}
 {% macro entry(name, value, label, kind="text", cls="", placeholder="") -%}
   {%- if editable -%}
     <input id="f_{{ name }}" class="entry {{ cls }}{{ ' problem' if name in problems }}" type="{{ 'text' if kind == 'money' else kind }}" name="{{ name }}"

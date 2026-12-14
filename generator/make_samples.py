@@ -1,11 +1,4 @@
-"""Generate the synthetic sample set (PDFs, photo-like JPEGs and truth files).
-
-Usage:
-    python -m generator.make_samples [--count 150] [--seed 2026] [--out samples]
-
-Writes samples/invoices/<client>/<id>.pdf|.jpg, samples/truth/<id>.json,
-samples/manifest.csv and samples/clients.json. The same seed gives the same files.
-"""
+"""Generate the synthetic sample set (PDFs, photo-like JPEGs and truth files)."""
 
 import argparse
 import csv
@@ -29,8 +22,8 @@ from generator.invoices import (
 from generator.render import LAYOUTS, photograph, render_pdf, save_jpeg
 
 FY_START, FY_END = date(2026, 4, 1), date(2026, 11, 30)
-ERROR_SHARE = 0.42  # share of invoices that carry a planted error
-IMAGE_SHARE = 0.33  # share delivered as a photo instead of a PDF
+ERROR_SHARE = 0.42
+IMAGE_SHARE = 0.33
 NEEDS_INTRA_STATE = {"tax_split_mismatch"}
 
 
@@ -95,7 +88,7 @@ def plan_errors(rng: random.Random, count: int) -> list[str | None]:
         if plan[i] is not None:
             j = next((k for k in range(head, count) if plan[k] is None), None)
             if j is None:
-                plan[i] = None  # tiny sets: not enough clean invoices, drop this error
+                plan[i] = None
             else:
                 plan[i], plan[j] = None, plan[i]
     return plan

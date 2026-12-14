@@ -196,7 +196,7 @@ def ingest_files(
         if isinstance(checked, Document):
             results.append(IngestResult(checked, checked.invoice, already_uploaded=True))
         elif checked.sha in seen:
-            continue  # the same file twice in one batch
+            continue
         else:
             seen.add(checked.sha)
             todo.append(checked)

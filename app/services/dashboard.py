@@ -31,7 +31,7 @@ class Dashboard:
     totals: dict[str, int]
     unreadable: int
     rows: list[ClientRow]
-    top_failures: list[tuple[str, str, int, int]]  # rule code, label, errors, warnings
+    top_failures: list[tuple[str, str, int, int]]
     methods: list[tuple[str, int]]
 
     @property
